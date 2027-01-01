@@ -87,3 +87,8 @@ def test_build_tts_uses_sarvam_when_the_key_exists(cfg, monkeypatch):
     raw["pipeline"]["stages"]["tts"] = "sarvam"
     built = build_tts(JarvisConfig.from_dict(raw))
     assert isinstance(built, SarvamTts)
+
+def test_every_name_in_stages_all_exists():
+    from jarvis import stages
+
+    assert [name for name in stages.__all__ if not hasattr(stages, name)] == []
