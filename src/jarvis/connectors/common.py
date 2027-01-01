@@ -193,7 +193,9 @@ def _dial(ip: str, port: int, host: str, timeout: float):
     """TCP to the already validated ``ip``; TLS verifies the certificate against ``host`` (SNI too)."""
     raw = socket.create_connection((ip, port), timeout=timeout)
     try:
-        return ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+        context = ssl.create_default_context()
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        return context.wrap_socket(raw, server_hostname=host)
     except BaseException:
         raw.close()
         raise

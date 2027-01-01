@@ -477,6 +477,7 @@ def test_server_reloads_a_regenerated_certificate_and_uses_its_fingerprint(env):
     new = env.service.fingerprint
     assert new != old
     ctx = ssl.create_default_context(cafile=str(env.tmp_path / "phone" / "tls" / "cert.pem"))
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     with socket.create_connection(("127.0.0.1", env.port), timeout=5) as raw_sock:
         with ctx.wrap_socket(raw_sock, server_hostname="127.0.0.1") as conn:
             assert hashlib.sha256(conn.getpeercert(binary_form=True)).hexdigest() == new
