@@ -1,6 +1,5 @@
 """Row 2426 in the window: mic warnings, mic choice, "What I heard". Offscreen; no device is opened."""
 
-import copy
 import os
 
 import numpy as np
@@ -14,7 +13,6 @@ import yaml  # noqa: E402
 from test_desktop_qt import BASE, pump, qapp, win  # noqa: E402,F401
 
 from jarvis import heard, mic  # noqa: E402
-from jarvis.config import JarvisConfig  # noqa: E402
 from jarvis.pipeline import PipelineError, VoicePipeline  # noqa: E402
 from jarvis.stages.base import AudioClip, SpeechSegment, Transcript  # noqa: E402
 

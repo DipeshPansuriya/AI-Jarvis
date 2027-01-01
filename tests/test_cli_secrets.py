@@ -7,7 +7,6 @@ test lets a value reach stdout or stderr.
 from __future__ import annotations
 
 import json
-import os
 import stat
 
 import pytest

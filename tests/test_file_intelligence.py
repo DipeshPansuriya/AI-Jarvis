@@ -1,6 +1,5 @@
 """Tests for file intelligence: reading, chunking, summary, facts, Q&A, tools."""
 
-import io
 import json
 import sys
 import zipfile

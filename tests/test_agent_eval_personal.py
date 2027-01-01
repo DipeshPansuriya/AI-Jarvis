@@ -7,7 +7,7 @@ import stat
 import pytest
 
 from jarvis import agent_eval, cli
-from jarvis.agent_eval import AgentOutput, EvalTask, check_output
+from jarvis.agent_eval import EvalTask, check_output
 from jarvis.feedback import FeedbackStore
 
 

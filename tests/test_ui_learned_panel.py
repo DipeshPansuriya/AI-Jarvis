@@ -2,7 +2,7 @@
 
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -10,7 +10,7 @@ import pytest
 
 pytest.importorskip("PySide6")
 
-from jarvis import i18n, learning  # noqa: E402
+from jarvis import learning  # noqa: E402
 from jarvis.fact_extractor import FactStore  # noqa: E402
 from jarvis.memory import Fts5MemoryBackend, MemoryFiles, MemoryService  # noqa: E402
 from jarvis.ui.learned_panel import LearnedPanel  # noqa: E402

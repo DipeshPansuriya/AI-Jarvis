@@ -17,7 +17,6 @@ Everything here is injectable: the Qt adapter passes ``FakePlayer`` /
 from __future__ import annotations
 
 import threading
-import time
 from collections import deque
 from typing import Callable, Protocol, runtime_checkable
 

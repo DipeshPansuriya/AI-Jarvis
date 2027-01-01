@@ -28,7 +28,6 @@ tool layer marks the body as data before it enters LLM context.
 import email
 import email.utils
 import imaplib
-import os
 import re
 from abc import ABC, abstractmethod
 from contextlib import contextmanager

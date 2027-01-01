@@ -5,7 +5,6 @@ leak() (returns a secret-shaped string), big(n) (n chars), slow(seconds), boom()
 """
 
 import os
-import sys
 import time
 
 from mcp.server.mcpserver import MCPServer

@@ -13,7 +13,7 @@ pytest.importorskip("PySide6")
 
 from PySide6.QtWidgets import QAbstractItemView, QLabel, QLineEdit, QPushButton, QTableWidget  # noqa: E402
 
-from jarvis import i18n, secrets  # noqa: E402
+from jarvis import i18n  # noqa: E402
 from jarvis.ui.keys_panel import KeysPanel  # noqa: E402
 from fakes import FakeKeychain  # noqa: E402
 from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401

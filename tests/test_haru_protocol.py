@@ -6,7 +6,6 @@ import pytest
 from jarvis.haru.protocol import (
     FRAME_SAMPLES,
     PROTOCOL,
-    SAMPLE_RATE,
     ProtocolError,
     audio_to_b64,
     b64_to_audio,

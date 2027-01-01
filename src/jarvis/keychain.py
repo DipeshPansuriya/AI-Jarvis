@@ -21,7 +21,6 @@ no Keychain). Tests inject a fake backend; the suite never reads a real key.
 from __future__ import annotations
 
 import base64
-import os
 import re
 import subprocess
 from typing import Protocol, runtime_checkable

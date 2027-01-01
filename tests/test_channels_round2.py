@@ -1,6 +1,5 @@
 """Round-2 review F20, F21, F22 (channels). Local fake servers only; nothing leaves the machine."""
 
-import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -9,7 +8,7 @@ import pytest
 from jarvis.channels import telegram
 from jarvis.channels.base import ChannelError, ChannelGateway, ChannelPolicy, InboundMessage
 
-from tests.test_channels import TOKEN, Clock, FakeChannel, policy
+from tests.test_channels import TOKEN, FakeChannel, policy
 
 
 # ---------------- F20: no redirects ----------------

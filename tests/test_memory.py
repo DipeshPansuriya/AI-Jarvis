@@ -11,7 +11,6 @@ recall_memory returns it through the tool loop.
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 from jarvis.memory import (
     MAX_QUERY_TERMS,
@@ -23,13 +22,7 @@ from jarvis.memory import (
     query_terms,
 )
 from jarvis.pipeline import VoicePipeline
-from jarvis.stages.base import (
-    AudioClip,
-    ChatMessage,
-    LlmReply,
-    SpeechSegment,
-    Transcript,
-)
+from jarvis.stages.base import AudioClip, LlmReply, SpeechSegment, Transcript
 from jarvis.tools import ToolRegistry, build_memory_tools
 
 MEMORY_FILES = ("SOUL.md", "MEMORY.md", "USER.md")

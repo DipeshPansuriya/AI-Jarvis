@@ -2,7 +2,6 @@
 deps and never trusts the state file. Local temp git pair, no network."""
 
 import json
-import os
 import subprocess
 
 import pytest

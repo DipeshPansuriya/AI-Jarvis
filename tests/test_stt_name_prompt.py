@@ -4,11 +4,6 @@ prompt. Fakes only: no model load, no audio."""
 
 from __future__ import annotations
 
-import os
-
-import pytest
-
-from jarvis.config import JarvisConfig
 from jarvis.stages import _stt_name_list, _stt_prompt_section, build_stt
 
 

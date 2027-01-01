@@ -3,7 +3,6 @@
 The VAD probability is injected (``prob_fn``), so no model and no device.
 """
 
-import queue
 import sys
 import threading
 import types

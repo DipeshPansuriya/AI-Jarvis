@@ -17,14 +17,12 @@ import pytest
 import yaml
 
 from jarvis import cli, email_setup
-from jarvis.config import JarvisConfig
 from jarvis.email_setup import (
     ImapSettings,
     run_check,
     run_setup,
     write_email_settings,
 )
-from jarvis.mail import EmailError, ImapEmailBackend
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = REPO_ROOT / "config" / "jarvis.yaml"

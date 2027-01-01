@@ -36,14 +36,14 @@ from __future__ import annotations
 
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 from typing import Callable
 
 import numpy as np
 
 from .client import HaruClient
-from .errors import HaruCrashed, HaruError, HaruResourceGuard
+from .errors import HaruError
 from .protocol import FRAME_SAMPLES, SAMPLE_RATE, parse_frame
 
 

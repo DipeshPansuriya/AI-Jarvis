@@ -10,7 +10,6 @@ pytest.importorskip("PySide6")
 
 from PySide6.QtWidgets import QPushButton  # noqa: E402
 
-from jarvis import desktop_qt  # noqa: E402
 from jarvis.ui import orb as orb_mod  # noqa: E402
 from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 

@@ -33,7 +33,6 @@ import time
 import unicodedata
 import zipfile
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Callable
 
 from .shell_policy import PolicyError, _has_bad_chars

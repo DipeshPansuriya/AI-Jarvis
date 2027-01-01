@@ -4,7 +4,6 @@ No real process is ever started: the runner takes an injected ``popen`` that ret
 backed by os.pipe() (so output cap and hang handling are real code paths), and ``killpg`` is a recorder.
 """
 
-import io
 import os
 import sys
 import threading

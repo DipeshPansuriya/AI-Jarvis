@@ -35,7 +35,7 @@ from .engine import MlxHaruEngine
 from .errors import HaruError
 from .protocol import FRAME_SAMPLES, SAMPLE_RATE
 from .server import HaruServer, make_engine_factory
-from .settings import HaruSettings, fetch_model, settings_from_config
+from .settings import HaruSettings, fetch_model
 from .session import HaruSession, HaruState
 
 

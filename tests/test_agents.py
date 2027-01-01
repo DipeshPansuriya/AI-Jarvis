@@ -12,11 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from jarvis.agents import (  # noqa: E402
-    BackgroundAgentManager,
-    EchoRunner,
-    LLMRunner,
-)
+from jarvis.agents import BackgroundAgentManager, LLMRunner  # noqa: E402
 
 
 def wait_status(manager: BackgroundAgentManager, task_id: str, wanted: set[str], timeout=5.0):

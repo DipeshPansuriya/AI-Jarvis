@@ -5,7 +5,6 @@ Everything runs against 127.0.0.1 with a real local TLS client: no LAN bind, no 
 
 import hashlib
 import json
-import select
 import socket
 import ssl
 import threading

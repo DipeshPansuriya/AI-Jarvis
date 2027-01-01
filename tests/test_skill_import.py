@@ -7,7 +7,6 @@ import io
 import json
 import os
 import stat
-import sys
 import zipfile
 from pathlib import Path
 
@@ -665,7 +664,6 @@ def test_install_does_not_copy_symlink_targets(tmp_path):
 # lane X1 (row 2394): wave-1 review fixes: git install/sync, collisions, default-disabled
 # --------------------------------------------------------------------------
 
-import unicodedata  # noqa: E402
 import shutil  # noqa: E402
 import subprocess  # noqa: E402
 

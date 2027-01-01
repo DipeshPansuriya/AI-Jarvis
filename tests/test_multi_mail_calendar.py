@@ -9,7 +9,6 @@ var name.
 
 from __future__ import annotations
 
-import os
 import datetime as dt
 from pathlib import Path
 
@@ -22,7 +21,6 @@ from jarvis.calendar import (
     CalendarQuery,
     build_calendar_manager,
     build_calendar_tools,
-    CalendarInfo,
 )
 from jarvis.config import ConfigError, JarvisConfig
 from jarvis.mail import (

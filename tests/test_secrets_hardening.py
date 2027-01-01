@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from fakes import FakeKeychain
 
-from jarvis import doctor_secrets, keychain, secrets
+from jarvis import doctor_secrets, keychain
 from jarvis import settings as st
 from jarvis.media import FalMediaBackend, MediaError
 

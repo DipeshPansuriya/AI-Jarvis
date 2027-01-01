@@ -54,7 +54,6 @@ import binascii
 import contextlib
 import ipaddress
 import json
-import os
 import re
 import secrets
 import shutil
@@ -67,7 +66,7 @@ import tempfile
 import threading
 import time
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime
 from email import policy as _email_policy
 from email.parser import BytesParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -77,7 +76,6 @@ from urllib.parse import parse_qs, quote, unquote
 from . import phone as phone_module, presets as presets_module, proactive, scheduler, skills, tls_util
 from .config import ConfigError, JarvisConfig
 from .io import read_wav, write_wav
-from .memory import MemoryHit, search_memory_fts
 from .stages.base import StageError
 
 from .dashboard_data import (  # noqa: F401 - re-exported for callers/tests

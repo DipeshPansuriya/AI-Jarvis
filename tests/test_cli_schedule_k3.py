@@ -1,7 +1,5 @@
 """Row 2399 (lane K3): `jarvis schedule add --when`, `parse`, `delete`, status. Temp DB, no real ~/.jarvis."""
 
-import json
-
 from jarvis import cli, scheduler
 
 

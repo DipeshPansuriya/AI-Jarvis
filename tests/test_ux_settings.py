@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from PySide6.QtWidgets import QComboBox
-
 from jarvis import desktop_qt
 from jarvis.settings import TTS_MODEL_KEY
 from test_desktop_qt import qapp, pump  # noqa: F401

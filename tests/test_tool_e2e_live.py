@@ -9,7 +9,6 @@ server is absent.
 Memory writes go to a tmp dir, never ~/.jarvis.
 """
 
-import json
 import urllib.request
 
 import pytest

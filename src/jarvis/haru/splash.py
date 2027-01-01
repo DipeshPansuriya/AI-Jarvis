@@ -18,8 +18,6 @@ already unloaded or for someone who does not want the app touching it.
 
 from __future__ import annotations
 
-import os
-import shutil
 import socket
 import subprocess
 import time

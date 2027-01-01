@@ -9,7 +9,6 @@ from __future__ import annotations
 import os
 
 import pytest
-from fakes import FakeKeychain
 
 from jarvis import keychain, secrets
 from jarvis.channels.base import ChannelError, load_secret

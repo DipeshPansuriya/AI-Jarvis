@@ -1,7 +1,6 @@
 """Row 2368 H4: `jarvis phone pair|devices|revoke` through the real cli.main entry point."""
 
 import json
-import os
 from pathlib import Path
 
 import pytest

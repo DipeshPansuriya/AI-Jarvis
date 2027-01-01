@@ -2,8 +2,6 @@
 
 import json
 
-import pytest
-
 from jarvis import cli, doctor_updates as du
 
 OLLAMA = {"stage": "ollama_native", "base_url": "http://localhost:11434", "model": "qwen3:8b"}

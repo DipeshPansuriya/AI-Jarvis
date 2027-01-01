@@ -14,7 +14,7 @@ stdlib (and yaml for that one read); pure functions (``now`` is injectable).
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 
 DEFAULT_MAX_AGE_MIN = 30
 _FMT = "%Y-%m-%d %H:%M %z"
