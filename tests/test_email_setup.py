@@ -304,3 +304,15 @@ def test_a_rejected_env_var_name_is_not_echoed_back(tmp_path):
     assert code == 1
     assert "invalid password env-var name" in "\n".join(lines)
     assert typed not in "\n".join(lines)
+
+
+@pytest.mark.parametrize("typed", ["abcdefghijklmnop", "Hunter2_x", "ABCDEFGHIJKL"])
+def test_a_password_that_looks_like_an_identifier_is_not_accepted_as_a_name(typed):
+    with pytest.raises(email_setup.SetupError) as err:
+        email_setup.validate_env_name(typed)
+    assert typed not in str(err.value)
+
+
+@pytest.mark.parametrize("name", ["JARVIS_EMAIL_PASSWORD", "MAIL_PASS_WORK_V2", "_MAIL_PW"])
+def test_usual_env_var_names_are_accepted(name):
+    assert email_setup.validate_env_name(name) == name

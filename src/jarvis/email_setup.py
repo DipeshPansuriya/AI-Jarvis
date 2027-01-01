@@ -115,10 +115,11 @@ def validate_username(value: str) -> str:
 
 def validate_env_name(value: str) -> str:
     name = str(value or "").strip()
-    if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", name):
+    # Upper case with an underscore: a pasted password (letters only) is not a name.
+    if not re.fullmatch(r"(?=[A-Z0-9_]*_)[A-Z_][A-Z0-9_]*", name):
         raise SetupError(
             f"invalid password env-var name: use a NAME such as "
-            f"JARVIS_EMAIL_PASSWORD (not the password itself)"
+            f"JARVIS_EMAIL_PASSWORD: upper case with an underscore (not the password itself)"
         )
     return name
 
