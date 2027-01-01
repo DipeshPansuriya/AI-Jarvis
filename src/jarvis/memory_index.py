@@ -190,7 +190,7 @@ def export_facts_daily(
         try:
             os.unlink(tmp)
         except OSError:
-            pass
+            pass  # best-effort cleanup; the original error is re-raised
         raise
     return target
 

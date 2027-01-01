@@ -1061,7 +1061,7 @@ class HudCommandPage(QWidget):
         try:
             self._toast.show_message("Done", message)
         except RuntimeError:
-            pass
+            pass  # the toast widget was already deleted
         self._tell_window(message, bad=False)
         refresh = getattr(getattr(self.window_ref, "panels", {}).get("hud-calendar"), "refresh", None)
         if kind == "event" and callable(refresh):

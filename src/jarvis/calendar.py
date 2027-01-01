@@ -662,7 +662,7 @@ class AppleCalendarBackend(CalendarBackend, CalendarWriteBackend):
             if nstz is not None:
                 tz_name = str(nstz.name())
         except Exception:
-            pass
+            pass  # optional field; leave it empty
         calendar = ""
         calendar_id = ""
         try:
@@ -671,7 +671,7 @@ class AppleCalendarBackend(CalendarBackend, CalendarWriteBackend):
                 calendar = str(cal.title() or "")
                 calendar_id = str(cal.calendarIdentifier() or "")
         except Exception:
-            pass
+            pass  # optional field; leave it empty
         event_id = ""
         for attr in ("eventIdentifier", "calendarItemIdentifier"):
             try:

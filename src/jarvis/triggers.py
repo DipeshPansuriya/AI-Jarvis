@@ -547,7 +547,7 @@ def _write_json_atomic(path: Path, data: Mapping) -> None:
         try:
             os.unlink(tmp)
         except OSError:
-            pass
+            pass  # best-effort cleanup; the original error is re-raised
         raise
 
 

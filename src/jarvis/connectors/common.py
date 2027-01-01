@@ -283,7 +283,7 @@ class HttpFetcher:
             try:
                 setter(max(0.1, seconds))
             except OSError:
-                pass
+                pass  # the socket may already be closed
 
 
 def _split_entry(entry: str) -> tuple[str, int | None]:

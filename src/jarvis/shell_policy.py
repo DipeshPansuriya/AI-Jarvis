@@ -779,11 +779,11 @@ def _signal(proc, sig: int, killpg: Callable) -> None:
         try:
             killpg(pid, sig)
         except (ProcessLookupError, PermissionError, OSError):
-            pass
+            pass  # the process already exited or is not ours
     try:
         (proc.kill if sig == signal.SIGKILL else proc.terminate)()
     except (OSError, ProcessLookupError):
-        pass
+        pass  # the process already exited or is not ours
 
 
 def _sweep_group(proc, killpg: Callable) -> None:
@@ -793,7 +793,7 @@ def _sweep_group(proc, killpg: Callable) -> None:
         try:
             killpg(pid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError, OSError):
-            pass
+            pass  # the process already exited or is not ours
 
 
 def _stop(proc, killpg: Callable, grace_s: float) -> None:

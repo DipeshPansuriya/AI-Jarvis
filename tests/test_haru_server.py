@@ -99,7 +99,7 @@ def _raw(port, lines: list[bytes], read_timeout=3.0):
             if b"error" in data:
                 break
     except OSError:
-        pass
+        pass  # the server closed the connection
     sock.close()
     return data.decode(errors="replace")
 

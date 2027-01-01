@@ -121,7 +121,7 @@ class HaruServer:
             try:
                 self._server_sock.close()
             except OSError:
-                pass
+                pass  # already closed or broken; nothing to release
         if self._thread is not None and self._thread.is_alive():
             self._thread.join(timeout=2.0)
         with self._engine_lock:
@@ -182,7 +182,7 @@ class HaruServer:
                     "retryable": True,
                 }))
             except OSError:
-                pass
+                pass  # the second client left before reading the refusal
             conn.close()
             return
         try:
@@ -300,7 +300,7 @@ class HaruServer:
             try:
                 conn.close()
             except OSError:
-                pass
+                pass  # already closed or broken; nothing to release
 
     def _start_session(self, stream, message: dict) -> Any:
         card = str(message.get("card") or "")

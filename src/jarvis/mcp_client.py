@@ -446,7 +446,7 @@ class PinStore:
             if os.stat(self.path).st_mode & 0o077:
                 os.chmod(self.path, 0o600)  # tighten, never loosen
         except OSError:
-            pass
+            pass  # best effort: the filesystem may refuse the mode change
         return {name: dict(tools) for name, tools in servers.items()}
 
     @contextlib.contextmanager
@@ -513,7 +513,7 @@ class PinStore:
             if self.path.exists():
                 os.replace(self.path, self.path.with_name(self.path.name + ".bad"))
         except OSError:
-            pass
+            pass  # best effort: keeping a copy of the bad file is optional
 
 
 def pin_problems() -> list[str]:

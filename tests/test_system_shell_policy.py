@@ -54,7 +54,7 @@ class FakeProc:
                 if not hang and not flood:
                     self._rc = self._final
             except (BrokenPipeError, ValueError, OSError):
-                pass
+                pass  # the reader closed the pipe first
             finally:
                 self._close_writers()
 
@@ -66,7 +66,7 @@ class FakeProc:
             try:
                 w.close()
             except OSError:
-                pass
+                pass  # already closed
 
     def poll(self):
         return self._rc

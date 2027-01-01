@@ -330,7 +330,7 @@ def focus_status(home: str | None = None) -> ControlResult:
     try:
         ident = str(records[0]["assertionDetails"]["assertionDetailsModeIdentifier"])
     except (KeyError, TypeError):
-        pass
+        pass  # no focus mode identifier in the record
     mode = "Do Not Disturb" if "donotdisturb" in ident.casefold() else (ident.rsplit(".", 1)[-1] or "a Focus mode")
     return _ok("focus_status", f"Focus is on: {mode}", verified=True, data={"active": True, "mode": mode})
 

@@ -600,12 +600,12 @@ def system_snapshot() -> dict:
         count = os.cpu_count() or 1
         out["cpu"] = max(0.0, min(1.0, float(os.getloadavg()[0]) / count))
     except (OSError, AttributeError):
-        pass
+        pass  # reading is optional; keep the default
     try:
         usage = shutil.disk_usage(str(Path.home()))
         out["disk"] = (usage.used / usage.total) if usage.total else 0.0
     except OSError:
-        pass
+        pass  # reading is optional; keep the default
     try:
         out["mem"] = _macos_memory_fraction()
     except Exception:  # noqa: BLE001 - a gauge may be blank, never fatal
@@ -924,7 +924,7 @@ def qt_safe(func):
                 else:
                     print(detail, file=sys.stderr)
             except BaseException:
-                pass
+                pass  # the error reporter itself must never raise
             return None
 
     return wrapper
@@ -998,7 +998,7 @@ def _orphan_worker(worker: "FunctionWorker") -> None:
         try:
             signal.disconnect()
         except (RuntimeError, TypeError):
-            pass
+            pass  # the signal had no connection left
     worker.setParent(None)
     _ORPHAN_WORKERS.add(worker)
     worker.finished.connect(lambda w=worker: _ORPHAN_WORKERS.discard(w))
@@ -3869,7 +3869,7 @@ class DesktopWindow(QMainWindow):
                 stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 handle.write(f"[{stamp}] {message}\n")
         except OSError:
-            pass
+            pass  # logging is best effort
 
     def _write_voice_log(self, message: str) -> None:
         self._set_status(message)
@@ -7496,7 +7496,7 @@ class DesktopWindow(QMainWindow):
             marker.parent.mkdir(parents=True, exist_ok=True)
             marker.write_text(datetime.now().isoformat(timespec="seconds") + "\n")
         except OSError:
-            pass
+            pass  # without the marker the step is only offered again
 
         def done(result: dict) -> None:
             peak = result.get("peak")
@@ -9653,7 +9653,7 @@ class DesktopWindow(QMainWindow):
         try:
             subprocess.run(["/usr/bin/open", "-R", str(path)], check=False)
         except OSError:
-            pass
+            pass  # revealing the file is a convenience; the path is shown anyway
         self._set_settings_status(f"override file: {path}", ok=None)
 
     def _open_app_log(self) -> None:
@@ -9932,7 +9932,7 @@ class DesktopWindow(QMainWindow):
         try:
             self._wake_capture_stop.set()
         except BaseException:
-            pass
+            pass  # shutting down; the thread is joined below anyway
         thread = self._wake_thread
         if thread is not None and thread.is_alive():
             thread.join(timeout=1.0)

@@ -343,7 +343,7 @@ def local_zone_name() -> str:
             ZoneInfo(candidate)
             return candidate
     except (ZoneInfoNotFoundError, ValueError, OSError):
-        pass
+        pass  # not a usable zone name; fall back to UTC
     return "UTC"
 
 

@@ -233,7 +233,7 @@ class ConversationStore:
         try:
             os.chmod(self.path, 0o600)  # conversations are private, even if an older run made it 0644
         except OSError:
-            pass
+            pass  # best effort: the filesystem may refuse the mode change
 
     @contextlib.contextmanager
     def _tx(self):

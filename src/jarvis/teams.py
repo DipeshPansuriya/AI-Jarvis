@@ -548,7 +548,7 @@ class TeamsStore:
             else:
                 self.config_path.write_text(previous, encoding="utf-8")
         except OSError:
-            pass
+            pass  # best-effort restore of the previous file
 
     def _audit(
         self,
@@ -596,7 +596,7 @@ class TeamsStore:
         try:
             self._audit(event, **kwargs)
         except OSError:
-            pass
+            pass  # see the docstring: never mask the denial
 
     def _mutate(
         self,

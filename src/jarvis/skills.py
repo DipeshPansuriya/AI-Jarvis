@@ -622,7 +622,7 @@ def _write_state(root: Path, entries: dict) -> None:
         try:
             os.unlink(tmp)
         except OSError:
-            pass
+            pass  # best-effort cleanup; the original error is re-raised
         raise
 
 

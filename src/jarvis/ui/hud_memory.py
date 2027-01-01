@@ -2191,7 +2191,7 @@ class FactsCard(QFrame):
             try:
                 conn.close()
             except sqlite3.Error:
-                pass
+                pass  # already closed or broken; nothing to release
 
     def close(self) -> None:  # noqa: A003 - Qt API
         self._close_conn()

@@ -610,7 +610,7 @@ class ImapEmailBackend(EmailBackend):
             try:
                 getattr(client, method)()
             except Exception:
-                pass
+                pass  # best-effort logout; the connection may already be dead
 
     @contextmanager
     def _session(self):

@@ -111,7 +111,7 @@ class FeedbackStore:
         try:
             os.chmod(self.path, 0o600)
         except OSError:
-            pass
+            pass  # best effort: the filesystem may refuse the mode change
 
     @contextlib.contextmanager
     def _tx(self):
@@ -273,6 +273,6 @@ class FeedbackStore:
             try:
                 os.unlink(tmp)
             except OSError:
-                pass
+                pass  # best-effort cleanup; the original error is re-raised
             raise
         return target

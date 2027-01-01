@@ -226,7 +226,7 @@ def test_two_renders_of_the_same_clip_do_not_corrupt_each_other(tmp_path, monkey
             try:
                 gate.wait()  # both threads are inside synth for the same phrase at once
             except threading.BrokenBarrierError:
-                pass
+                pass  # only one thread arrived; carry on
             return super().synthesize(text)
 
     tts = Slow()

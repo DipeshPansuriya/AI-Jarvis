@@ -334,6 +334,6 @@ class HaruClient:
             try:
                 self._sock.close()
             except OSError:
-                pass
+                pass  # already closed or broken; nothing to release
             self._sock = None
         self._events.put(None)

@@ -73,7 +73,7 @@ def _post_json(url: str, payload: dict, timeout_s: float, headers: dict | None =
         try:
             body = e.read().decode()[:200]
         except Exception:
-            pass
+            pass  # the error body is only extra detail
         raise LlmError(f"HTTP {e.code} from {url}: {body}") from e
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
         raise LlmError(f"request to {url} failed: {e}") from e
@@ -214,7 +214,7 @@ class OpenAiCompatibleLlm:
             try:
                 body = e.read().decode()[:200]
             except Exception:
-                pass
+                pass  # the error body is only extra detail
             raise LlmError(_scrub(f"HTTP {e.code} from {url}: {body}", secret)) from (None if secret else e)
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
             raise LlmError(_scrub(f"stream request to {url} failed: {e}", secret)) from (None if secret else e)
@@ -395,7 +395,7 @@ class OllamaNativeLlm:
             try:
                 body = e.read().decode()[:200]
             except Exception:
-                pass
+                pass  # the error body is only extra detail
             raise LlmError(f"HTTP {e.code} from {url}: {body}") from e
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
             raise LlmError(f"stream request to {url} failed: {e}") from e

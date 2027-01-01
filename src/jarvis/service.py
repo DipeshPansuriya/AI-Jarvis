@@ -228,7 +228,7 @@ def _write_atomic(path: Path, text: str) -> None:
         try:
             os.unlink(tmp)
         except OSError:
-            pass
+            pass  # best-effort cleanup; the original error is re-raised
         raise
 
 

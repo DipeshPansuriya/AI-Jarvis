@@ -345,7 +345,7 @@ class SingleInstance(QObject):
         try:
             self._sockets.remove(socket)
         except ValueError:
-            pass
+            pass  # already dropped
         # The socket is a child of the QLocalServer; it dies with the server
         # in release(). A deleteLater() here leaves a DeferredDelete event for
         # an object the parent may already have destroyed, which crashed Qt at

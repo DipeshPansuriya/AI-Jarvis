@@ -64,7 +64,7 @@ def _pump(qapp, page, refresh=True, width=1016, height=800):
         try:
             page.refresh()
         except Exception:
-            pass
+            pass  # the sweep checks layout; a failing refresh is not its subject
     page.resize(width, height)
     page.show()
     for _ in range(6):

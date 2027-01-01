@@ -80,7 +80,7 @@ def _autoload() -> float:
             if isinstance(sec, dict) and "max_age_minutes" in sec:
                 limit = sec["max_age_minutes"]
     except ImportError:
-        pass
+        pass  # no YAML library: keep the default
     return configure({"freshness": {"max_age_minutes": limit}} if limit is not None else {})
 
 

@@ -91,7 +91,7 @@ def _signal_group(proc, sig: int) -> None:
     try:
         killpg(pid, sig)
     except (ProcessLookupError, PermissionError, OSError):
-        pass
+        pass  # the process already exited or is not ours
 
 
 def terminate_running_commands() -> int:
@@ -123,7 +123,7 @@ def terminate_running_commands() -> int:
                 try:
                     proc.kill()
                 except OSError:
-                    pass
+                    pass  # already exited
             except Exception:  # noqa: BLE001
                 pass
 

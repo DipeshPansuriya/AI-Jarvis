@@ -306,7 +306,7 @@ class JarvisApp(DashboardData):
             for old in files[: max(0, len(files) - keep)]:
                 old.unlink(missing_ok=True)
         except OSError:
-            pass
+            pass  # pruning old files is best effort
 
     def voice_audio_path(self, name: str) -> Path | None:
         """Resolve a served wav id; None for anything outside the audio dir."""
@@ -743,7 +743,7 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             self._route_get()
         except (BrokenPipeError, ConnectionResetError):
-            pass
+            pass  # the client went away; nothing to answer
         except Exception as exc:  # noqa: BLE001 - the page must not die
             if not self._sent:
                 self.log_message("%s internal error: %s: %s", self.command, type(exc).__name__, exc)
@@ -894,7 +894,7 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             self._route_post()
         except (BrokenPipeError, ConnectionResetError):
-            pass
+            pass  # the client went away; nothing to answer
         except Exception as exc:  # noqa: BLE001 - the server must not die
             if not self._sent:
                 self.log_message("%s internal error: %s: %s", self.command, type(exc).__name__, exc)
@@ -1386,7 +1386,7 @@ class _PhoneHandler(_Handler):
         try:
             route()
         except (BrokenPipeError, ConnectionResetError, TimeoutError, ssl.SSLError):
-            pass
+            pass  # the client went away; nothing to answer
         except Exception as exc:  # noqa: BLE001 - the phone server must not die
             if not self._sent:
                 self.log_message("%s internal error: %s", self.command, type(exc).__name__)

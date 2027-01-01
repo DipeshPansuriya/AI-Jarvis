@@ -79,7 +79,7 @@ def test_n11_post_that_never_reads_its_body_does_not_poison_the_connection(serve
                 break
             data += chunk
     except socket.timeout:
-        pass
+        pass  # no more data: stop reading
     sock.close()
     statuses = re.findall(rb"HTTP/1\.[01] (\d{3})", data)
     assert statuses[:2] == [b"200", b"200"], statuses
