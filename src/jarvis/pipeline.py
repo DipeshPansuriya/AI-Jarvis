@@ -37,7 +37,8 @@ from pathlib import Path
 import numpy as np
 
 from . import heard
-from .config import JarvisConfig, assistant_name, strict_bool
+from .basics import strict_bool
+from .config import JarvisConfig, assistant_name
 from .io import write_wav
 from .sentence_segmenter import SentenceSegmenter, split_sentences
 from .stages import build_llm, build_stt, build_tts, build_vad, build_wake

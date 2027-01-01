@@ -972,7 +972,7 @@ def _format_body(res: ControlResult) -> str:
 
 
 def _spec(name: str, description: str, props: dict, required: list[str], handler: Callable, *, read_only: bool = False):
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     return ToolSpec(name=name, description=description, handler=handler, read_only=read_only,
                     parameters={"type": "object", "properties": props, "required": required})

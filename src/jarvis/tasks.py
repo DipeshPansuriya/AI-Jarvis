@@ -430,7 +430,7 @@ def _csv_safe(text: str) -> str:
 class TaskStore:
     def __init__(self, db_path: str | Path | None = None):
         self.db_path = Path(db_path).expanduser() if db_path else default_db_path()
-        from .config import ensure_private_file
+        from .basics import ensure_private_file
 
         self._refuse_foreign(self.db_path)  # BEFORE any change to the file (row 2416, R20)
         ensure_private_file(self.db_path)  # 0600
@@ -503,7 +503,7 @@ class TaskStore:
                 ) from exc
 
     def _backup(self, version: int) -> Path:
-        from .config import ensure_private_file
+        from .basics import ensure_private_file
 
         target = self.db_path.with_name(f"{self.db_path.name}.bak-v{version}")
         n = 1

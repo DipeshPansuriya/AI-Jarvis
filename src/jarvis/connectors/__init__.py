@@ -75,7 +75,7 @@ def _obsidian(cls, cfg: dict):
 
 def register_tools(registry, config=None, *, fetcher=None, runner=None) -> list[str]:
     """Register one tool per enabled connector on ``registry``; returns the tool names added."""
-    from ..tools import ToolSpec
+    from ..tool_spec import ToolSpec
 
     built, _problems = build_connectors(config, fetcher=fetcher, runner=runner)
     obj = {"type": "object", "properties": {}}

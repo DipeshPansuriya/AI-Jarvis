@@ -16,6 +16,10 @@ from PySide6.QtWidgets import QHBoxLayout, QPushButton, QTabWidget, QVBoxLayout,
 from .. import i18n
 from . import a11y
 
+# Old page names still work: they open the Tasks page on that tab. The calendar
+# tab and the empty approvals card show only under Advanced.
+THINGS_TABS: tuple[str, ...] = ("tasks", "approvals", "calendar")
+
 
 class ThingsPage(QWidget):
     tab_changed = Signal(str)

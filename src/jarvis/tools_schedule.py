@@ -138,7 +138,7 @@ def make_add_schedule(app_cfg: dict | None, *, store: ScheduleStore | None = Non
 
 def register_tools(registry, app_cfg: dict | None = None) -> None:
     """Plugin entry point. Core tools of the same name win."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     registry.register(ToolSpec(
         name="add_schedule",

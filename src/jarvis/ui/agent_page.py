@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 def build_agent_page(window) -> QWidget:
     """Natural-language actions: allowlist, confirmation, audit log."""
 
-    from ..desktop_qt import mono_font  # late: desktop_qt imports this package
+    from .fonts import mono_font
 
     panel = QWidget()
     layout = QVBoxLayout(panel)

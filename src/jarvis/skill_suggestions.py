@@ -67,7 +67,7 @@ def suggestions_cfg(raw: dict | None) -> dict:
     section = (raw or {}).get(SECTION) or {}
     cfg = section.get("skill_suggestions") if isinstance(section, dict) else None
     cfg = cfg if isinstance(cfg, dict) else {}
-    from .config import strict_bool
+    from .basics import strict_bool
 
     min_repeats = cfg.get("min_repeats", DEFAULT_MIN_REPEATS)
     try:
@@ -205,7 +205,7 @@ class SuggestionStore:
         self._lock = threading.RLock()
 
     def _connect(self) -> sqlite3.Connection:
-        from .config import ensure_private_file
+        from .basics import ensure_private_file
 
         self.path.parent.mkdir(parents=True, exist_ok=True)
         ensure_private_file(self.path)

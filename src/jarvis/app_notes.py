@@ -395,7 +395,7 @@ def build_app_notes_tool(notes: AppNotes | None) -> list:
     """``app_note(app)``: read one note by name, only while notes are enabled."""
     if notes is None or not isinstance(notes, AppNotes) or not notes.enabled or not notes.notes:
         return []
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     return [
         ToolSpec(

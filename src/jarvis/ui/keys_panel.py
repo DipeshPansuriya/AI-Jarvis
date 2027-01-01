@@ -32,7 +32,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from .. import i18n, keychain, secrets
+from .. import i18n, keychain, secret_check, secrets
 from . import a11y
 
 log = logging.getLogger(__name__)
@@ -265,7 +265,8 @@ class KeysPanel(QFrame):
                 text += " " + self._t("keys.env_wins", name=name)
             self._say(text)
         finally:
-            value = ""  # noqa: F841 - drop our reference to the text
+            del value  # drop our reference to the text
+        return None
 
     def _ask(self, text: str) -> bool:
         if self._confirm is not None:
@@ -277,7 +278,7 @@ class KeysPanel(QFrame):
         if not name:
             return self._say(self._t("keys.pick"))
         if not self._ask(self._t("keys.confirm_remove", name=name)):
-            return
+            return None
         removed = False
         try:
             store = self._store()
@@ -292,6 +293,7 @@ class KeysPanel(QFrame):
             self._say(self._t("keys.removed_env_left", name=name))
         else:
             self._say(self._t("keys.removed" if removed else "keys.nothing_to_remove", name=name))
+        return None
 
     def _on_test(self) -> None:
         name = self._selected_name()
@@ -307,7 +309,7 @@ class KeysPanel(QFrame):
 
         def work() -> None:
             try:
-                ok, note = secrets.online_check(name, raw, tester=tester, **resolver)
+                ok, note = secret_check.online_check(name, raw, tester=tester, **resolver)
                 found = secrets.get_secret(name, **resolver)
                 note = secrets.scrub_text(note, found)
             except Exception as exc:  # noqa: BLE001 - a worker must never raise (lesson L-arjun-011)

@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 from jarvis import dashboard_data as dd
+from jarvis import redaction
 
 REPO = Path(__file__).resolve().parents[1]
 BASE = REPO / "config" / "jarvis.yaml"
@@ -89,7 +90,7 @@ def test_config_view_redacts_secret_values(tmp_path, monkeypatch):
 def test_redaction_helpers_are_shared_with_webui():
     from jarvis import webui
 
-    assert webui.redact_text is dd.redact_text
+    assert dd.redact_text is redaction.redact_text
     assert webui.secret_env_values is dd.secret_env_values
     assert webui.JarvisApp.__mro__[1] is dd.DashboardData
 
@@ -103,8 +104,8 @@ def test_env_name_pattern_rejects_a_trailing_newline():
 def test_a_name_with_a_trailing_newline_is_normalized_before_redaction():
     out, count = dd.redact_text("media:\n  api_key_env: FAL_KEY\n")
     assert "api_key_env: FAL_KEY" in out and count == 0
-    assert dd.needs_redaction("api_key_env", "FAL_KEY\n") is False  # trimmed, then a valid NAME
-    assert dd.needs_redaction("api_key_env", "hunter2\n") is True  # still not a NAME
+    assert redaction.needs_redaction("api_key_env", "FAL_KEY\n") is False  # trimmed, then a valid NAME
+    assert redaction.needs_redaction("api_key_env", "hunter2\n") is True  # still not a NAME
 
 
 def test_strip_comments_keeps_quoted_hashes_and_block_scalars():

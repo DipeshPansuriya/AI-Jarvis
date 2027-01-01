@@ -23,12 +23,12 @@ import os
 import re
 import tempfile
 import time
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
 from .stages.base import ChatMessage, LlmReply, ToolCallParseError
 from .tool_finder import TurnTools
+from .tool_spec import ToolSpec
 
 log = logging.getLogger(__name__)
 
@@ -106,28 +106,6 @@ def action_honesty_line(has_tools: bool) -> str:
         "Never say you did or will: say plainly that you cannot do it here."
     )
 MAX_FILE_BYTES = 1_000_000
-
-
-@dataclass
-class ToolSpec:
-    name: str
-    description: str
-    parameters: dict  # JSON schema object
-    handler: Callable[..., str]
-    #: True only for tools that change nothing and send nothing outward. Remote
-    #: channels (Telegram etc.) get read-only tools only; default False = fail closed.
-    read_only: bool = False
-
-    def schema(self) -> dict:
-        """OpenAI/Ollama-compatible function schema (both accept this shape)."""
-        return {
-            "type": "function",
-            "function": {
-                "name": self.name,
-                "description": self.description,
-                "parameters": self.parameters,
-            },
-        }
 
 
 class ToolRegistry:

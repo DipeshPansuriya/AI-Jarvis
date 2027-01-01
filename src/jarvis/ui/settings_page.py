@@ -82,21 +82,16 @@ def _fold_panels(window) -> None:
 
 def build_settings_page(window) -> QWidget:
     from .heard_panel import HeardPanel
-    from ..desktop_qt import (  # late: desktop_qt imports this package
-        HotkeySettingsGroup,
-        KeysPanel,
-        PrivacyPanel,
-        SchedulesPanel,
-        VoiceExtrasGroup,
-        VoiceShowcasePanel,
-        hotkey_mod,
-        i18n,
-        k4_panels,
-        mono_font,
-        play_wav,
-        synthesize_preview,
-        system_panel,
-    )
+    from .. import hotkey as hotkey_mod, i18n
+    from ..native_common import play_wav
+    from ..voice_showcase_ui import VoiceShowcasePanel, synthesize_preview
+    from . import k4_panels, system_panel
+    from .fonts import mono_font
+    from .hotkey_settings import HotkeySettingsGroup
+    from .keys_panel import KeysPanel
+    from .privacy_panel import PrivacyPanel
+    from .schedules_panel import SchedulesPanel
+    from .voice_extras import VoiceExtrasGroup
 
     panel = QWidget()
     layout = QVBoxLayout(panel)

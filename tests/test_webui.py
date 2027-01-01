@@ -38,15 +38,12 @@ import yaml
 from jarvis.cli import main as cli_main
 from jarvis.config import JarvisConfig
 from jarvis.memory import Fts5MemoryBackend
+from jarvis.redaction import REDACTED, needs_redaction, redact_obj, redact_text
 from jarvis.reminders import ReminderStore
 from jarvis.stages.base import AudioClip, Transcript
 from jarvis.webui import (
-    REDACTED,
     JarvisApp,
     create_server,
-    needs_redaction,
-    redact_obj,
-    redact_text,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

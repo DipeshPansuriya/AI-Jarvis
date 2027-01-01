@@ -74,7 +74,7 @@ def parse_mode(value) -> str:
         text = value.strip().lower()
         if text in ("review", "auto", "off"):
             return text
-    from .config import strict_bool
+    from .basics import strict_bool
 
     return "review" if strict_bool(value) else "off"
 

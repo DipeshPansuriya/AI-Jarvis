@@ -437,7 +437,7 @@ def test_bug17_yaml_error_is_one_clean_line(tmp_path):
 
 
 def test_strict_bool_fails_closed():
-    from jarvis.config import strict_bool
+    from jarvis.basics import strict_bool
 
     assert [strict_bool(v) for v in (True, "true", "YES", " on ", "1")] == [True] * 5
     assert [strict_bool(v) for v in (False, "false", "no", "0", 0, 1, [], {}, "maybe", "")] == [False] * 10

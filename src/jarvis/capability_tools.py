@@ -310,7 +310,7 @@ def build_capability_tools(
     time; ``confirm`` is a test seam for callers that have no registry. A
     missing dialog means an enable/disable is refused, never assumed.
     """
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     roots = tuple(Path(str(item)).expanduser() for item in skills_roots or ())
     if not roots:

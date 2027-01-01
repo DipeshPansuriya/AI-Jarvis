@@ -525,7 +525,7 @@ def _cmd_schedule_daemon(args) -> int:
 
         memory = build_memory_service(raw.get("memory") or {})
     speaker = _make_speaker(cfg) if "tts" in _all_channels(store) else None
-    from .config import strict_bool
+    from .basics import strict_bool
 
     triggers = strict_bool(((raw.get("schedules") or {}).get("triggers") or {}).get("enabled", False))
     sched = scheduler.Scheduler(

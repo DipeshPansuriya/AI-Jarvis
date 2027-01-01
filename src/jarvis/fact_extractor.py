@@ -31,7 +31,6 @@ API (for the UI and the pipeline hook):
 from __future__ import annotations
 
 import json
-import os
 import re
 import sqlite3
 import threading
@@ -175,7 +174,7 @@ def is_policy_like(text: str) -> bool:
 
 
 def _looks_secret(text: str, env_values: list[str] | None) -> bool:
-    from .dashboard_data import redact_text
+    from .redaction import redact_text
     from .text_redact import scrub
 
     if _SECRET_WORDS.search(text) or _SECRET_SHAPES.search(text):
@@ -205,7 +204,7 @@ class FactStore:
 
     def _connect(self) -> sqlite3.Connection:
         """Open (creating lazily, mode 0600) the facts database; an older one is upgraded in place."""
-        from .config import ensure_private_file
+        from .basics import ensure_private_file
 
         ensure_private_file(self.path)  # creates 0600, tightens an older 0644 (N-5)
         conn = sqlite3.connect(self.path, timeout=10)

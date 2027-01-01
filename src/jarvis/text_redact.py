@@ -132,14 +132,14 @@ def scrub(text: str, env_values: list[str] | None = None) -> str:
     Same limits as :func:`redact_free_text`: it hides what looks like a secret, it does not remove
     personal data (emails, phones, names) or secrets with no recognisable shape or label.
     """
-    from .dashboard_data import redact_text
+    from .redaction import redact_text
 
     return _on_copy(str(text or ""), lambda norm: _redact_pass(redact_text(norm, env_values)[0]))
 
 
 def redact_value(value, env_values: list[str] | None = None):
     """Deep ``scrub`` of every string in a JSON-like structure (dict keys that look secret are masked)."""
-    from .dashboard_data import redact_obj
+    from .redaction import redact_obj
 
     def walk(item):
         if isinstance(item, dict):

@@ -580,7 +580,7 @@ def _state_counts(rows: Sequence[LedgerRow]) -> list[tuple[str, int]]:
 
 def build_team_tools(bridge: TeamBridge) -> list:
     """The three tools, bound to one bridge (imported here to avoid a cycle)."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     def team_assign_task(agent: str, task: str, project: str = "") -> str:
         try:

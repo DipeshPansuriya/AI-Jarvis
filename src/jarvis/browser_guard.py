@@ -52,6 +52,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
+from .net_address import _non_global, peer_ip_blocked
 from .browser import (
     DEFAULT_TEXT_CHAR_LIMIT,
     BrowserBackend,
@@ -210,27 +211,6 @@ def _resolve_host(host: str) -> list[str]:
     import socket
 
     return sorted({info[4][0] for info in socket.getaddrinfo(host, None)})
-
-
-def _non_global(ip) -> bool:
-    mapped = getattr(ip, "ipv4_mapped", None)
-    if mapped is not None:
-        ip = mapped
-    return not ip.is_global or ip.is_multicast
-
-
-def peer_ip_blocked(ip: str) -> bool:
-    """True when a connected peer address is not globally routable (or not an IP).
-
-    Empty means the backend could not see it: nothing to re-check, not blocked.
-    """
-    text = str(ip or "").strip().strip("[]").split("%")[0]
-    if not text:
-        return False
-    try:
-        return _non_global(ipaddress.ip_address(text))
-    except ValueError:
-        return True
 
 
 def _is_private_host(host: str) -> bool:
@@ -750,7 +730,7 @@ def build_browser_session(browser_cfg: dict) -> BrowserSession | None:
 
 def build_browser_tools(session: BrowserSession, text_char_limit: int | None = None) -> list:
     """Read tools + the two-step approval flow. No unconfirmed action tool."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     limit = int(text_char_limit or getattr(session, "text_char_limit", DEFAULT_TEXT_CHAR_LIMIT))
 

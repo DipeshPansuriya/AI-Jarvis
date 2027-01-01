@@ -398,7 +398,7 @@ def build_screen_tools(
     to that private dir and are deleted after OCR. Output is redacted.
     """
     from .text_redact import redact_free_text
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     def _allowed() -> Path:
         return Path(allowed_dir).expanduser() if allowed_dir else screen_dir()

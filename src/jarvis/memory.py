@@ -412,7 +412,7 @@ class Fts5MemoryBackend(MemoryBackend):
         self.search_mode = (
             search_mode if search_mode in SEARCH_MODES else DEFAULT_SEARCH_MODE
         )
-        from .config import ensure_private_file
+        from .basics import ensure_private_file
 
         ensure_private_file(self.db_path)  # 0600 (N-5)
         # Shared across threads (voice loop, UI, background fact extractor); one lock serialises use.

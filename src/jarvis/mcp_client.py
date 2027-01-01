@@ -824,7 +824,7 @@ def _make_handler(settings: McpSettings, server: McpServer, tool: str, allowed_a
 
 def register_tools(registry, cfg: Mapping | None = None) -> list[str]:
     """Plugin entry point (``tools.register_plugin_tools``). Adds allowlisted MCP tools; never raises."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     try:
         settings = parse_config(cfg if cfg is not None else getattr(registry, "app_cfg", None))
