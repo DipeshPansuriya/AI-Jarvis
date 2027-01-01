@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JARVIS Command HUD - mockup</title>
+<style>
+  :root{
+    --bg:#04101c; --bg2:#071a2b; --panel:rgba(9,30,48,.72); --line:rgba(53,230,255,.22);
+    --cyan:#35e6ff; --teal:#14f1c4; --dim:#6f9ab0; --text:#dff6ff; --amber:#ffb347;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 42%, #0a2740 0%, #051423 45%, #020a12 100%);
+    color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;
+    overflow:hidden}
+  .grid{position:fixed;inset:0;background-image:
+    linear-gradient(rgba(53,230,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(53,230,255,.055) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 78%)}
+  .vignette{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+  .app{position:relative;height:100%;width:100%;display:flex;flex-direction:column;padding:18px 26px 14px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;letter-spacing:.14em;font-size:11px;color:var(--dim)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand b{color:var(--cyan);font-size:13px;letter-spacing:.34em;font-weight:700;text-shadow:0 0 18px rgba(53,230,255,.6)}
+  .brand span{color:#4d7a90}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(20,241,196,.06);color:var(--teal);font-weight:600}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:blink 2.2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .clock{text-align:right;line-height:1.25}
+  .clock b{display:block;color:#eafcff;font-size:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(53,230,255,.35)}
+  .clock span{font-size:10px;letter-spacing:.22em}
+
+  /* main */
+  .main{flex:1;display:grid;grid-template-columns:280px 1fr 280px;gap:26px;align-items:center;padding:6px 0 0}
+  .col{display:flex;flex-direction:column;gap:16px}
+
+  .card{position:relative;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(10,36,56,.86),rgba(5,20,33,.72));
+    padding:16px 16px 14px;box-shadow:inset 0 0 26px rgba(53,230,255,.05),0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:12px;height:26px;width:3px;background:linear-gradient(var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)}
+  .k{font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+  .big{font-size:40px;font-weight:700;letter-spacing:.02em;color:#f2fdff;line-height:1.05;text-shadow:0 0 22px rgba(53,230,255,.28)}
+  .big small{font-size:15px;color:var(--dim);font-weight:500}
+  .ok{color:var(--teal);font-size:11px;letter-spacing:.2em;margin-top:6px}
+  .bar{height:6px;border-radius:4px;background:rgba(53,230,255,.12);margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--cyan));box-shadow:0 0 12px var(--cyan);border-radius:4px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#a9cfdd;margin-top:8px}
+  .row b{color:#eafcff;font-variant-numeric:tabular-nums}
+  .spark{width:100%;height:42px;margin-top:8px}
+  .spark path{fill:none;stroke:var(--cyan);stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(53,230,255,.8))}
+  .spark .fill{fill:rgba(53,230,255,.10);stroke:none}
+
+  /* orb */
+  .orb-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:100%;min-height:420px}
+  .orb{position:relative;width:min(46vw,470px);aspect-ratio:1;display:grid;place-items:center}
+  .ring{position:absolute;border-radius:50%}
+  .r1{inset:0;border:1px solid rgba(53,230,255,.18);
+      background:conic-gradient(from 0deg,transparent 0 78deg,rgba(53,230,255,.55) 86deg,transparent 96deg 180deg,rgba(20,241,196,.35) 258deg,transparent 268deg);
+      mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:spin 26s linear infinite}
+  .r2{inset:22px;border:1px dashed rgba(53,230,255,.28);animation:spin 50s linear infinite reverse}
+  .r3{inset:44px;border:1px solid rgba(53,230,255,.30);box-shadow:0 0 30px rgba(53,230,255,.12) inset}
+  .r3::after{content:"";position:absolute;inset:-4px;border-radius:50%;
+      background:conic-gradient(from 200deg,transparent 0 60deg,var(--cyan) 72deg,transparent 80deg);
+      mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 8s linear infinite}
+  .r4{inset:78px;border:1px solid rgba(53,230,255,.45);animation:pulse 4s ease-in-out infinite}
+  .ticks{position:absolute;inset:-10px;border-radius:50%;
+      background:repeating-conic-gradient(from 0deg,rgba(53,230,255,.55) 0 .55deg,transparent .55deg 6deg);
+      mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));opacity:.5}
+  .core{position:relative;width:52%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+      background:radial-gradient(circle at 50% 42%,#7ff3ff 0%,#23b9e0 26%,#0b5c86 58%,#062338 100%);
+      box-shadow:0 0 70px rgba(53,230,255,.45),0 0 140px rgba(20,241,196,.18),inset 0 0 40px rgba(255,255,255,.18)}
+  .core svg{width:46%;filter:drop-shadow(0 0 10px rgba(3,20,32,.9))}
+  .halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(53,230,255,.18),transparent 62%);filter:blur(6px)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(53,230,255,.22)}50%{box-shadow:0 0 40px 6px rgba(53,230,255,.10)}}
+
+  .listen{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);text-align:center}
+  .listen .wave{display:flex;gap:4px;align-items:flex-end;height:26px;justify-content:center;margin-bottom:8px}
+  .listen .wave i{width:3px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:w 1.15s ease-in-out infinite}
+  .listen .wave i:nth-child(2n){animation-delay:.16s}.listen .wave i:nth-child(3n){animation-delay:.32s}
+  .listen .wave i:nth-child(4n){animation-delay:.48s}.listen .wave i:nth-child(5n){animation-delay:.64s}
+  @keyframes w{0%,100%{height:5px;opacity:.5}50%{height:24px;opacity:1}}
+  .core-wave{display:flex;justify-content:flex-start;align-items:flex-end;gap:4px;height:20px;margin-top:10px}
+  .core-wave i{width:3px;border-radius:2px;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:w 1.15s ease-in-out infinite}
+  .core-wave i:nth-child(2n){animation-delay:.2s}
+  .core-wave i:nth-child(3n){animation-delay:.4s}
+  .listen b{font-size:11px;letter-spacing:.4em;color:var(--cyan);text-shadow:0 0 14px rgba(53,230,255,.7)}
+  .listen span{display:block;font-size:10px;letter-spacing:.16em;color:#5d8ba1;margin-top:5px}
+
+  .quote{position:absolute;left:50%;transform:translateX(-50%);top:-6px;width:min(520px,80%);
+    border:1px solid var(--line);border-radius:999px;background:rgba(8,28,45,.75);padding:10px 18px;
+    font-size:12px;color:#bfe3ef;text-align:center;box-shadow:0 0 30px rgba(0,0,0,.35)}
+  .quote b{color:var(--cyan)}
+
+  /* briefing + telemetry */
+  .strip{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:12px;margin-bottom:10px}
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .cell{border:1px solid rgba(53,230,255,.14);border-radius:12px;padding:12px 10px;background:rgba(7,24,39,.6);text-align:center}
+  .cell .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin:0 auto 8px;font-size:14px;border:1px solid var(--line)}
+  .cell b{display:block;font-size:26px;color:#f2fdff;font-variant-numeric:tabular-nums;line-height:1}
+  .cell span{font-size:9px;letter-spacing:.2em;color:var(--dim)}
+  .cell em{display:block;font-style:normal;font-size:9px;color:#4f7c92;margin-top:4px}
+  .tele{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{border:1px solid rgba(53,230,255,.14);border-radius:12px;padding:10px;background:rgba(7,24,39,.6)}
+  .tile .k{font-size:8px}
+  .tile b{display:block;font-size:20px;margin:4px 0 6px;color:#eafcff;font-variant-numeric:tabular-nums}
+  .tile svg{width:100%;height:26px}
+  .tile path{fill:none;stroke:var(--teal);stroke-width:1.4;filter:drop-shadow(0 0 3px rgba(20,241,196,.7))}
+  .hdr{display:flex;justify-content:space-between;align-items:center}
+  .hdr .k{font-size:10px}
+
+  /* nav */
+  .nav{display:flex;align-items:flex-start;justify-content:center;gap:44px;margin-top:2px;padding:16px 0 2px;border-top:1px solid rgba(53,230,255,.12)}
+  .ni{display:flex;flex-direction:column;align-items:center;gap:6px;color:#5d8ba1;font-size:9px;letter-spacing:.2em}
+  .ni svg{width:20px;height:20px;stroke:#5d8ba1;fill:none;stroke-width:1.6}
+  .ni.active{color:var(--cyan)}.ni.active svg{stroke:var(--cyan);filter:drop-shadow(0 0 6px rgba(53,230,255,.7))}
+  .micwrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-26px}
+  .mic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-top:-26px;
+    background:radial-gradient(circle at 50% 35%,#8af6ff,#1fb6dd 55%,#0a5f88);
+    box-shadow:0 0 0 4px rgba(53,230,255,.15),0 0 26px rgba(53,230,255,.65)}
+  .mic svg{width:24px;height:24px;stroke:#031620;fill:none;stroke-width:2}
+  .brandline{position:absolute;left:26px;bottom:6px;font-size:8px;letter-spacing:.42em;color:rgba(53,230,255,.35)}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="vignette"></div>
+<div class="app">
+
+  <div class="top">
+    <div class="brand"><b>J A R V I S</b><span>OS / COMMAND</span></div>
+    <div class="pill"><i class="dot"></i> AI CORE ONLINE · ALL SYSTEMS NOMINAL</div>
+    <div class="clock"><b>09:41</b><span>FRI 19 DEC · IST</span></div>
+  </div>
+
+  <div class="main">
+    <div class="col">
+      <div class="card">
+        <div class="k">System health</div>
+        <div class="big">100<small>%</small></div>
+        <div class="ok">● OPTIMAL</div>
+        <div class="bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="card">
+        <div class="k">Memory</div>
+        <div class="row"><span>Used</span><b>75%</b></div>
+        <div class="bar"><i style="width:75%"></i></div>
+        <div class="row"><span>Vector index</span><b>1.2 GB</b></div>
+        <div class="row"><span>Facts</span><b>1,284</b></div>
+      </div>
+      <div class="card">
+        <div class="k">CPU usage</div>
+        <div class="row"><span>Now</span><b>30%</b></div>
+        <svg class="spark" viewBox="0 0 220 42" preserveAspectRatio="none">
+          <path class="fill" d="M0,34 L18,30 36,33 54,20 72,26 90,14 108,22 126,10 144,18 162,8 180,16 198,12 220,20 L220,42 0,42 Z"/>
+          <path d="M0,34 L18,30 36,33 54,20 72,26 90,14 108,22 126,10 144,18 162,8 180,16 198,12 220,20"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="orb-wrap">
+      <div class="quote">“No tracked action items — good time for <b>deep work or planning</b>.” <span style="float:right;color:var(--cyan)">✦✦</span></div>
+      <div class="orb">
+        <div class="ring r1"></div><div class="ticks"></div><div class="ring r2"></div>
+        <div class="ring r3"></div><div class="ring r4"></div>
+        <div class="halo"></div>
+        <div class="core">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 21 7v10l-9 5-9-5V7z" stroke="#062a3d" stroke-width="1.3"/><path d="M12 6.2 17 9v6l-5 2.8L7 15V9z" fill="#062a3d" opacity=".85"/><path d="M12 9v6M9.4 10.5 12 12l2.6-1.5" stroke="#8af6ff" stroke-width="1" stroke-linecap="round"/></svg>
+        </div>
+        <div class="listen">
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <b>LISTENING</b><span>WAKE WORD · “HEY JARVIS”</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <div class="k">AI core status</div>
+        <div class="big" style="font-size:30px;color:var(--teal);text-shadow:0 0 26px rgba(20,241,196,.45)">ONLINE</div>
+        <div class="core-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="row"><span>Model</span><b>Qwen4 · local</b></div>
+        <div class="row"><span>Latency</span><b>0.6 s</b></div>
+      </div>
+      <div class="card">
+        <div class="k">Network</div>
+        <div class="row"><span>Egress</span><b style="color:var(--teal)">local only</b></div>
+        <div class="row"><span>Requests</span><b>—</b></div>
+        <div class="row"><span>Temperature</span><b>42 °C</b></div>
+      </div>
+      <div class="card">
+        <div class="k">Next up</div>
+        <div class="row"><span>09:41</span><b>Morning digest</b></div>
+        <div class="row"><span>—</span><b>No meetings today</b></div>
+        <div class="row"><span>Inbox</span><b style="color:var(--teal)">clear</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="card">
+      <div class="hdr"><div class="k">Today’s briefing</div><div class="k" style="color:var(--cyan)">VIEW ALL ›</div></div>
+      <div class="four">
+        <div class="cell"><div class="ic" style="color:#35e6ff">▦</div><b>0</b><span>MEETINGS</span><em>No upcoming</em></div>
+        <div class="cell"><div class="ic" style="color:#a78bfa">✉</div><b>0</b><span>EMAILS</span><em>Inbox clear</em></div>
+        <div class="cell"><div class="ic" style="color:#34d399">✓</div><b>0</b><span>TASKS</span><em>0 completed</em></div>
+        <div class="cell"><div class="ic" style="color:#fbbf24">◉</div><b>0</b><span>REMINDERS</span><em>Upcoming</em></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hdr"><div class="k">Live intelligence</div><div class="k" style="color:var(--teal)">● UPDATED JUST NOW</div></div>
+      <div class="tele">
+        <div class="tile"><div class="k">CPU</div><b>30%</b><svg viewBox="0 0 60 26" preserveAspectRatio="none"><path d="M0,20 10,17 20,19 30,10 40,14 50,7 60,12"/></svg></div>
+        <div class="tile"><div class="k">MEMORY</div><b>75%</b><svg viewBox="0 0 60 26" preserveAspectRatio="none"><path d="M0,16 10,18 20,12 30,15 40,9 50,13 60,8"/></svg></div>
+        <div class="tile"><div class="k">NETWORK</div><b>—</b><svg viewBox="0 0 60 26" preserveAspectRatio="none"><path d="M0,13 60,13"/></svg></div>
+        <div class="tile"><div class="k">TEMP</div><b>42°</b><svg viewBox="0 0 60 26" preserveAspectRatio="none"><path d="M0,18 10,16 20,17 30,14 40,15 50,12 60,13"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="ni active"><svg viewBox="0 0 24 24"><path d="M4 12h4l3 7 3-14 3 7h3"/></svg>COMMAND</div>
+    <div class="ni"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>CHAT</div>
+    <div class="micwrap"><div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></div><span style="font-size:8px;letter-spacing:.18em;color:var(--cyan)">TALK TO JARVIS</span></div>
+    <div class="ni"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>WORKSPACE</div>
+    <div class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>PROFILE</div>
+  </div>
+  <div class="brandline">STARK-CLASS INTERFACE · MOCKUP</div>
+</div>
+</body>
+</html>

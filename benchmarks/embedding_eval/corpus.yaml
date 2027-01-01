@@ -1,0 +1,157 @@
+# Fixture memory corpus for the embedding-trigger eval (WP2a).
+#
+# These are realistic personal-assistant memories shaped like MEMORY.md
+# lines plus a few longer note chunks (source: notes/...). They are
+# synthetic on purpose: the point is to exercise the shipped FTS5
+# retrieval with realistic wording, not to encode Dipesh's real life.
+# Re-run against the live DB once real memory use accumulates
+# (`scripts/eval_embeddings.py --live-db ~/.jarvis/memory.db`).
+facts:
+  - id: F01
+    text: "I live in Ahmedabad, Gujarat; home address is 14 Sunrise Villas, Satellite."
+  - id: F02
+    text: "My wife's name is Priya; our wedding anniversary is 18 November."
+  - id: F03
+    text: "My daughter Meera is 6 and goes to Ahmedabad International School."
+  - id: F04
+    text: "I am a solo founder; my company is S3Cura and the product is AI-Jarvis."
+  - id: F05
+    text: "I work from the study on the first floor; quiet hours are 14:00 to 16:00."
+
+  - id: F06
+    text: "The Peak Performance project uses a Rust inference server and ships monthly on the first Tuesday."
+  - id: F07
+    text: "Jarvis phase 2 shipped 2026-12-12 with 103 passing tests."
+  - id: F08
+    text: "The AI-Agents team has 4 agents: Mira, Arjun, Kavya, and Dev."
+  - id: F09
+    text: "Standup is every weekday at 09:45 over Google Meet."
+  - id: F10
+    text: "The Q4 board deck is due 20 December and lives in Drive under Company/Board."
+  - id: F11
+    text: "Client Acme Corp pays invoices on net-30; PO number AC-4471."
+  - id: F12
+    text: "The annual open-source license audit is due every January."
+
+  - id: F13
+    text: "Rohit is my accountant; his office is in CG Road and he prefers WhatsApp."
+  - id: F14
+    text: "Dentist appointment with Dr. Shah at Smile Care, Prahladnagar on 12 January at 18:30."
+  - id: F15
+    text: "My lawyer Neha Bhatt handles the trademark filing for Jarvis."
+  - id: F16
+    text: "Kavya leads design; her timezone is IST and she takes Fridays off."
+  - id: F17
+    text: "My brother Amit lives in Toronto and visits every December."
+
+  - id: F18
+    text: "I drink filter coffee, no sugar, two cups before 11 am."
+  - id: F19
+    text: "I prefer window seats on flights and aisle seats on trains."
+  - id: F20
+    text: "I don't eat dairy after 7 pm; paneer is the exception."
+  - id: F21
+    text: "I like brief answers on the voice path, with the detail in a note."
+  - id: F22
+    text: "My preferred Python formatter is ruff; line length 100."
+  - id: F23
+    text: "I hate meetings before 10 am and after 6 pm."
+
+  - id: F24
+    text: "The main Wi-Fi is 'Shanti-5G' and the router is in the living room cabinet."
+  - id: F25
+    text: "The Mac mini is an M6 with 32 GB memory; the backup drive is a 2 TB Samsung T9."
+  - id: F26
+    text: "The car is a grey Hyundai Ioniq 5, parked in basement bay B-14."
+  - id: F27
+    text: "Home automation uses Home Assistant at 192.168.1.40 with a long-lived token."
+  - id: F28
+    text: "The water purifier filter is replaced every six months; last change was 3 October."
+
+  - id: F29
+    text: "I am allergic to peanuts and shellfish."
+  - id: F30
+    text: "My gym is Cult Fit at Satellite; sessions are 07:00 on Mon/Wed/Fri."
+  - id: F31
+    text: "Blood pressure medication is Telmisartan 40 mg, taken after breakfast."
+  - id: F32
+    text: "My last eye check was 2 August 2026; next due in 12 months."
+
+  - id: F33
+    text: "HDFC savings account is the primary account; the IFSC is HDFC0001234."
+  - id: F34
+    text: "Monthly cloud budget is capped at 4000 rupees; anything above needs approval."
+  - id: F35
+    text: "The fal.ai account is unfunded; media spend requires a top-up and $25 monthly ceiling."
+  - id: F36
+    text: "GST number is 24ABCDE1234F1Z5 and the filing deadline is the 20th."
+
+  - id: F37
+    text: "Passport expires 14 June 2029; visa for the US is valid until 2028."
+  - id: F38
+    text: "Aadhaar last four digits are 7788."
+  - id: F39
+    text: "Preferred airline is IndiGo; frequent flyer number is 6E-889201."
+  - id: F40
+    text: "The Goa trip is 3-7 January, staying at Taj Cidade de Goa."
+
+  - id: F41
+    text: "Weekly review happens Sunday 17:00 with the planning note in Obsidian."
+  - id: F42
+    text: "Backups run Fridays at 23:00 to the T9 drive."
+  - id: F43
+    text: "Invoices are sent on the 1st of each month from accounts@s3cura.com."
+  - id: F44
+    text: "The Ollama fallback model is kimi-k3.1-pro:cloud on port 11434."
+  - id: F45
+    text: "Splash serves Qwen4-35B-A3B on port 8000 with a 16 GiB cap."
+  - id: F46
+    text: "The ComfyUI server is at 127.0.0.1:8188 and is usually not running."
+  - id: F47
+    text: "Wake word model is hey_jarvis_v0.1 with threshold 0.5."
+  - id: F48
+    text: "Test command is .venv/bin/pytest -q; keep the suite green before commits."
+  - id: F49
+    text: "Git branch for phase 3 work is feat/jarvis-mvp."
+  - id: F50
+    text: "The Obsidian vault 'Second Brain' holds notes in ~/Documents/Second Brain."
+
+  - id: F51
+    text: "The 'Monsoon' photo book has 84 pages and a September print deadline."
+  - id: F52
+    text: "Kitchen renovation quote from Mehul is 4.2 lakh, valid until 31 January."
+  - id: F53
+    text: "School fee for Meera is due on the 5th of each quarter."
+  - id: F54
+    text: "The Honda service center is on S.G. Highway; next service at 40,000 km."
+  - id: F55
+    text: "Insurance renewal for the car is 12 March; policy number MOT-88213."
+  - id: F56
+    text: "The apartment society meeting is the last Sunday of the month at 11:00."
+  - id: F57
+    text: "My favourite restaurant is Gordhan Thal; they don't take reservations on weekends."
+  - id: F58
+    text: "I meditate for 10 minutes at 06:30 using the Waking Up app."
+  - id: F59
+    text: "The Kindle library has 212 books; current read is 'The Art of Doing Science'."
+  - id: F60
+    text: "Jarvis sandbox is ~/.jarvis/sandbox and file tools cannot escape it."
+
+  - id: N01
+    source: notes/peak-performance-retro.md
+    text: "Peak Performance retro 2026-11-28: we keep the Rust inference server, batch requests in 8s windows, and revisit the GPU split in January."
+  - id: N02
+    source: notes/hardware.md
+    text: "Jarvis hardware note: Mac mini M6, 32 GB unified memory, 2 TB external SSD (Samsung T9) for backups and model caches."
+  - id: N03
+    source: notes/smart-home.md
+    text: "Home Assistant runs at 192.168.1.40; the long-lived token is in the macOS Keychain item 'jarvis-ha', never in the repo."
+  - id: N04
+    source: notes/goa-trip.md
+    text: "Goa trip plan: fly IndiGo Ahmedabad-Goa on 3 January, return 7 January, hotel Taj Cidade de Goa, rent a scooter on day two."
+  - id: N05
+    source: notes/recipes.md
+    text: "Dal recipe Meera likes: 1 cup toor dal, 1 tomato, 4 curry leaves, mustard seeds, turmeric; pressure cook 3 whistles, temper with ghee."
+  - id: N06
+    source: notes/accountant-2026-12.md
+    text: "Accountant note 2026-12-05: advance tax instalment is due 15 March; keep the GST filing on the 20th and send the ledger by the 10th."

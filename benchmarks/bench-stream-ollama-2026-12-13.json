@@ -1,0 +1,82 @@
+{
+  "server": "ollama",
+  "date": "2026-12-13",
+  "n_per_mode": 3,
+  "stream_first_audio_s": {
+    "median": 4.123,
+    "worst": 7.951,
+    "n": 3
+  },
+  "stream_wall_s": {
+    "median": 4.864,
+    "worst": 10.487,
+    "n": 3
+  },
+  "buffered_wall_s": {
+    "median": 4.044,
+    "worst": 4.829,
+    "n": 3
+  },
+  "runs": [
+    {
+      "ok": true,
+      "first_audio_s": 7.951,
+      "wall_s": 10.487,
+      "reply_chars": 106,
+      "wav_seconds": 6.925,
+      "reply_preview": "I don't have access to real-time data, so I can't tell the current time. Please ",
+      "mode": "stream",
+      "i": 1
+    },
+    {
+      "ok": true,
+      "first_audio_s": 4.123,
+      "wall_s": 4.864,
+      "reply_chars": 84,
+      "wav_seconds": 5.15,
+      "reply_preview": "I don't have access to a real-time clock, but you can check the time on your dev",
+      "mode": "stream",
+      "i": 2
+    },
+    {
+      "ok": true,
+      "first_audio_s": 3.535,
+      "wall_s": 4.586,
+      "reply_chars": 74,
+      "wav_seconds": 4.95,
+      "reply_preview": "I don\u2019t have access to the current time. Please check your device\u2019s clock.",
+      "mode": "stream",
+      "i": 3
+    },
+    {
+      "ok": true,
+      "first_audio_s": null,
+      "wall_s": 4.044,
+      "reply_chars": 63,
+      "wav_seconds": 4.125,
+      "reply_preview": "I\u2019m not sure of your location\u2014what city or timezone are you in?",
+      "mode": "buffered",
+      "i": 1
+    },
+    {
+      "ok": true,
+      "first_audio_s": null,
+      "wall_s": 3.995,
+      "reply_chars": 112,
+      "wav_seconds": 6.575,
+      "reply_preview": "I don't have access to a clock to give you the exact time right now. Is there an",
+      "mode": "buffered",
+      "i": 2
+    },
+    {
+      "ok": true,
+      "first_audio_s": null,
+      "wall_s": 4.829,
+      "reply_chars": 114,
+      "wav_seconds": 6.725,
+      "reply_preview": "I don\u2019t have access to a clock here, so please check your device\u2019s status bar or",
+      "mode": "buffered",
+      "i": 3
+    }
+  ]
+}

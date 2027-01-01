@@ -1,0 +1,626 @@
+{
+ "version": 2,
+ "note": "Synthetic text set for the Hindi+English voice eval (row 2366). cat hinglish_roman has dev = same sentence as Devanagari Hindi + Latin English (format B). refs also carry an all-Devanagari spelling of English loanwords, because Whisper writes them in Devanagari when it is told the language is Hindi. Version 2 (row 2372) adds cat loanword: 17 Hindi sentences with 2 to 3 English loanwords each (the run-level code-mix test set).",
+ "sentences": [
+  {
+   "id": "hi-01",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": true,
+   "text": "नमस्ते, आप कैसे हैं?",
+   "refs": [
+    "नमस्ते, आप कैसे हैं?"
+   ]
+  },
+  {
+   "id": "hi-02",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": true,
+   "text": "आज मौसम बहुत अच्छा है।",
+   "refs": [
+    "आज मौसम बहुत अच्छा है।"
+   ]
+  },
+  {
+   "id": "hi-03",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": true,
+   "text": "मुझे एक गिलास पानी चाहिए।",
+   "refs": [
+    "मुझे एक गिलास पानी चाहिए।"
+   ]
+  },
+  {
+   "id": "hi-04",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": true,
+   "text": "कल सुबह हम बाज़ार जाएँगे।",
+   "refs": [
+    "कल सुबह हम बाज़ार जाएँगे।"
+   ]
+  },
+  {
+   "id": "hi-05",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": false,
+   "text": "यह किताब मुझे बहुत पसंद आई।",
+   "refs": [
+    "यह किताब मुझे बहुत पसंद आई।"
+   ]
+  },
+  {
+   "id": "hi-06",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": false,
+   "text": "क्या आप मेरी मदद कर सकते हैं?",
+   "refs": [
+    "क्या आप मेरी मदद कर सकते हैं?"
+   ]
+  },
+  {
+   "id": "hi-07",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": false,
+   "text": "दिल्ली भारत की राजधानी है।",
+   "refs": [
+    "दिल्ली भारत की राजधानी है।"
+   ]
+  },
+  {
+   "id": "hi-08",
+   "cat": "hi",
+   "expect": "hi",
+   "stt": false,
+   "text": "धन्यवाद, फिर मिलेंगे।",
+   "refs": [
+    "धन्यवाद, फिर मिलेंगे।"
+   ]
+  },
+  {
+   "id": "hinglish_roman-01",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": true,
+   "text": "Aaj ki meeting kal ke liye reschedule kar do.",
+   "dev": "आज की meeting कल के लिए reschedule कर दो।",
+   "refs": [
+    "Aaj ki meeting kal ke liye reschedule kar do.",
+    "आज की meeting कल के लिए reschedule कर दो।",
+    "आज की मीटिंग कल के लिए रीशेड्यूल कर दो।"
+   ]
+  },
+  {
+   "id": "hinglish_roman-02",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": true,
+   "text": "Kya aap mujhe aaj ka weather bata sakte hain?",
+   "dev": "क्या आप मुझे आज का weather बता सकते हैं?",
+   "refs": [
+    "Kya aap mujhe aaj ka weather bata sakte hain?",
+    "क्या आप मुझे आज का weather बता सकते हैं?",
+    "क्या आप मुझे आज का वेदर बता सकते हैं?"
+   ]
+  },
+  {
+   "id": "hinglish_roman-03",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": true,
+   "text": "Mera phone kal se kaam nahi kar raha hai.",
+   "dev": "मेरा phone कल से काम नहीं कर रहा है।",
+   "refs": [
+    "Mera phone kal se kaam nahi kar raha hai.",
+    "मेरा phone कल से काम नहीं कर रहा है।",
+    "मेरा फोन कल से काम नहीं कर रहा है।"
+   ]
+  },
+  {
+   "id": "hinglish_roman-04",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": true,
+   "text": "Yeh report Friday tak submit karna zaroori hai.",
+   "dev": "यह report Friday तक submit करना ज़रूरी है।",
+   "refs": [
+    "Yeh report Friday tak submit karna zaroori hai.",
+    "यह report Friday तक submit करना ज़रूरी है।",
+    "यह रिपोर्ट फ्राइडे तक सबमिट करना ज़रूरी है।"
+   ]
+  },
+  {
+   "id": "hinglish_roman-05",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": false,
+   "text": "Mujhe email bhejne ke liye reminder set kar do.",
+   "dev": "मुझे email भेजने के लिए reminder set कर दो।",
+   "refs": [
+    "Mujhe email bhejne ke liye reminder set kar do.",
+    "मुझे email भेजने के लिए reminder set कर दो।",
+    "मुझे ईमेल भेजने के लिए रिमाइंडर सेट कर दो।"
+   ]
+  },
+  {
+   "id": "hinglish_roman-06",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": false,
+   "text": "Aaj shaam ko movie dekhne chalte hain.",
+   "dev": "आज शाम को movie देखने चलते हैं।",
+   "refs": [
+    "Aaj shaam ko movie dekhne chalte hain.",
+    "आज शाम को movie देखने चलते हैं।",
+    "आज शाम को मूवी देखने चलते हैं।"
+   ]
+  },
+  {
+   "id": "hinglish_roman-07",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": false,
+   "text": "Battery bahut kam hai, charger laga do.",
+   "dev": "battery बहुत कम है, charger लगा दो।",
+   "refs": [
+    "Battery bahut kam hai, charger laga do.",
+    "battery बहुत कम है, charger लगा दो।",
+    "बैटरी बहुत कम है, चार्जर लगा दो।"
+   ]
+  },
+  {
+   "id": "hinglish_roman-08",
+   "cat": "hinglish_roman",
+   "expect": "hi",
+   "stt": false,
+   "text": "Thoda wait karo, main abhi aata hoon.",
+   "dev": "थोड़ा wait करो, मैं अभी आता हूँ।",
+   "refs": [
+    "Thoda wait karo, main abhi aata hoon.",
+    "थोड़ा wait करो, मैं अभी आता हूँ।",
+    "थोड़ा वेट करो, मैं अभी आता हूँ।"
+   ]
+  },
+  {
+   "id": "mixed-01",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": true,
+   "text": "आज की meeting सुबह दस बजे है।",
+   "refs": [
+    "आज की meeting सुबह दस बजे है।",
+    "आज की मीटिंग सुबह दस बजे है।"
+   ]
+  },
+  {
+   "id": "mixed-02",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": true,
+   "text": "मुझे यह email अभी send करना है।",
+   "refs": [
+    "मुझे यह email अभी send करना है।",
+    "मुझे यह ईमेल अभी सेंड करना है।"
+   ]
+  },
+  {
+   "id": "mixed-03",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": true,
+   "text": "इस project की deadline अगले हफ्ते है।",
+   "refs": [
+    "इस project की deadline अगले हफ्ते है।",
+    "इस प्रोजेक्ट की डेडलाइन अगले हफ्ते है।"
+   ]
+  },
+  {
+   "id": "mixed-04",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": true,
+   "text": "कृपया अपना password सुरक्षित रखिए।",
+   "refs": [
+    "कृपया अपना password सुरक्षित रखिए।",
+    "कृपया अपना पासवर्ड सुरक्षित रखिए।"
+   ]
+  },
+  {
+   "id": "mixed-05",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": false,
+   "text": "इंटरनेट की speed आज बहुत slow है।",
+   "refs": [
+    "इंटरनेट की speed आज बहुत slow है।",
+    "इंटरनेट की स्पीड आज बहुत स्लो है।"
+   ]
+  },
+  {
+   "id": "mixed-06",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": false,
+   "text": "मैं कल office नहीं आऊँगा।",
+   "refs": [
+    "मैं कल office नहीं आऊँगा।",
+    "मैं कल ऑफिस नहीं आऊँगा।"
+   ]
+  },
+  {
+   "id": "mixed-07",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": false,
+   "text": "यह app बहुत आसान है।",
+   "refs": [
+    "यह app बहुत आसान है।",
+    "यह ऐप बहुत आसान है।"
+   ]
+  },
+  {
+   "id": "mixed-08",
+   "cat": "mixed",
+   "expect": "hi",
+   "stt": false,
+   "text": "क्या आप calendar में reminder set कर सकते हैं?",
+   "refs": [
+    "क्या आप calendar में reminder set कर सकते हैं?",
+    "क्या आप कैलेंडर में रिमाइंडर सेट कर सकते हैं?"
+   ]
+  },
+  {
+   "id": "numnames-01",
+   "cat": "numnames",
+   "expect": "hi",
+   "stt": false,
+   "text": "मीटिंग 10:30 बजे है।",
+   "refs": [
+    "मीटिंग 10:30 बजे है।"
+   ]
+  },
+  {
+   "id": "numnames-02",
+   "cat": "numnames",
+   "expect": "hi",
+   "stt": false,
+   "text": "आज 16 दिसंबर 2026 है।",
+   "refs": [
+    "आज 16 दिसंबर 2026 है।"
+   ]
+  },
+  {
+   "id": "numnames-03",
+   "cat": "numnames",
+   "expect": "hi",
+   "stt": false,
+   "text": "इस किताब की कीमत ₹500 है।",
+   "refs": [
+    "इस किताब की कीमत ₹500 है।"
+   ]
+  },
+  {
+   "id": "numnames-04",
+   "cat": "numnames",
+   "expect": "hi",
+   "stt": false,
+   "text": "UPI से भुगतान करने पर 5% छूट मिलेगी।",
+   "refs": [
+    "UPI से भुगतान करने पर 5% छूट मिलेगी।"
+   ]
+  },
+  {
+   "id": "numnames-05",
+   "cat": "numnames",
+   "expect": "en",
+   "stt": false,
+   "text": "Please call 9876543210 before 5:30 pm.",
+   "refs": [
+    "Please call 9876543210 before 5:30 pm."
+   ]
+  },
+  {
+   "id": "numnames-06",
+   "cat": "numnames",
+   "expect": "en",
+   "stt": false,
+   "text": "The AI model costs Rs. 1,50,000 per year.",
+   "refs": [
+    "The AI model costs Rs. 1,50,000 per year."
+   ]
+  },
+  {
+   "id": "numnames-07",
+   "cat": "numnames",
+   "expect": "hi",
+   "stt": false,
+   "text": "Mr. Sharma से बात हुई, उनका नाम राजेश शर्मा है।",
+   "refs": [
+    "Mr. Sharma से बात हुई, उनका नाम राजेश शर्मा है।",
+    "मिस्टर शर्मा से बात हुई, उनका नाम राजेश शर्मा है।"
+   ]
+  },
+  {
+   "id": "numnames-08",
+   "cat": "numnames",
+   "expect": "hi",
+   "stt": false,
+   "text": "OTP 482910 किसी को मत बताइए।",
+   "refs": [
+    "OTP 482910 किसी को मत बताइए।"
+   ]
+  },
+  {
+   "id": "en-01",
+   "cat": "en",
+   "expect": "en",
+   "stt": true,
+   "text": "The weather is nice today, so let's go for a walk.",
+   "refs": [
+    "The weather is nice today, so let's go for a walk."
+   ]
+  },
+  {
+   "id": "en-02",
+   "cat": "en",
+   "expect": "en",
+   "stt": true,
+   "text": "Please remind me to call the doctor at three.",
+   "refs": [
+    "Please remind me to call the doctor at three."
+   ]
+  },
+  {
+   "id": "en-03",
+   "cat": "en",
+   "expect": "en",
+   "stt": true,
+   "text": "Can you summarize this document in two sentences?",
+   "refs": [
+    "Can you summarize this document in two sentences?"
+   ]
+  },
+  {
+   "id": "en-04",
+   "cat": "en",
+   "expect": "en",
+   "stt": true,
+   "text": "I have a meeting with the design team tomorrow morning.",
+   "refs": [
+    "I have a meeting with the design team tomorrow morning."
+   ]
+  },
+  {
+   "id": "en-05",
+   "cat": "en",
+   "expect": "en",
+   "stt": false,
+   "text": "Turn on the lights in the living room.",
+   "refs": [
+    "Turn on the lights in the living room."
+   ]
+  },
+  {
+   "id": "en-06",
+   "cat": "en",
+   "expect": "en",
+   "stt": false,
+   "text": "What is the capital of Australia?",
+   "refs": [
+    "What is the capital of Australia?"
+   ]
+  },
+  {
+   "id": "en-07",
+   "cat": "en",
+   "expect": "en",
+   "stt": false,
+   "text": "The quick brown fox jumps over the lazy dog.",
+   "refs": [
+    "The quick brown fox jumps over the lazy dog."
+   ]
+  },
+  {
+   "id": "en-08",
+   "cat": "en",
+   "expect": "en",
+   "stt": false,
+   "text": "Thank you very much, see you next week.",
+   "refs": [
+    "Thank you very much, see you next week."
+   ]
+  },
+  {
+   "id": "loanword-01",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "आपका password बदलने के लिए settings खोलिए।",
+   "refs": [
+    "आपका password बदलने के लिए settings खोलिए।",
+    "आपका पासवर्ड बदलने के लिए सेटिंग्स खोलिए।"
+   ]
+  },
+  {
+   "id": "loanword-02",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "कल की meeting का calendar invite भेज दो।",
+   "refs": [
+    "कल की meeting का calendar invite भेज दो।",
+    "कल की मीटिंग का कैलेंडर इनवाइट भेज दो।"
+   ]
+  },
+  {
+   "id": "loanword-03",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "मुझे reminder चाहिए कि शाम को doctor से मिलना है।",
+   "refs": [
+    "मुझे reminder चाहिए कि शाम को doctor से मिलना है।",
+    "मुझे रिमाइंडर चाहिए कि शाम को डॉक्टर से मिलना है।"
+   ]
+  },
+  {
+   "id": "loanword-04",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "इस email को forward करके attachment भी जोड़िए।",
+   "refs": [
+    "इस email को forward करके attachment भी जोड़िए।",
+    "इस ईमेल को फॉरवर्ड करके अटैचमेंट भी जोड़िए।"
+   ]
+  },
+  {
+   "id": "loanword-05",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "इंटरनेट का network बहुत slow चल रहा है।",
+   "refs": [
+    "इंटरनेट का network बहुत slow चल रहा है।",
+    "इंटरनेट का नेटवर्क बहुत स्लो चल रहा है।"
+   ]
+  },
+  {
+   "id": "loanword-06",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "आपकी payment सफलतापूर्वक complete हो गई है।",
+   "refs": [
+    "आपकी payment सफलतापूर्वक complete हो गई है।",
+    "आपकी पेमेंट सफलतापूर्वक कंप्लीट हो गई है।"
+   ]
+  },
+  {
+   "id": "loanword-07",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "कृपया app को update करके दोबारा login कीजिए।",
+   "refs": [
+    "कृपया app को update करके दोबारा login कीजिए।",
+    "कृपया ऐप को अपडेट करके दोबारा लॉगिन कीजिए।"
+   ]
+  },
+  {
+   "id": "loanword-08",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "यह file मैंने folder में save कर दी है।",
+   "refs": [
+    "यह file मैंने folder में save कर दी है।",
+    "यह फाइल मैंने फोल्डर में सेव कर दी है।"
+   ]
+  },
+  {
+   "id": "loanword-09",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "आज का schedule बहुत busy है, lunch देर से होगा।",
+   "refs": [
+    "आज का schedule बहुत busy है, lunch देर से होगा।",
+    "आज का शेड्यूल बहुत बिजी है, लंच देर से होगा।"
+   ]
+  },
+  {
+   "id": "loanword-10",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "मेरे phone की battery बहुत जल्दी खत्म हो जाती है।",
+   "refs": [
+    "मेरे phone की battery बहुत जल्दी खत्म हो जाती है।",
+    "मेरे फोन की बैटरी बहुत जल्दी खत्म हो जाती है।"
+   ]
+  },
+  {
+   "id": "loanword-11",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "क्या आप screenshot लेकर message में भेज सकते हैं?",
+   "refs": [
+    "क्या आप screenshot लेकर message में भेज सकते हैं?",
+    "क्या आप स्क्रीनशॉट लेकर मैसेज में भेज सकते हैं?"
+   ]
+  },
+  {
+   "id": "loanword-12",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "नई notification के लिए sound on कर दीजिए।",
+   "refs": [
+    "नई notification के लिए sound on कर दीजिए।",
+    "नई नोटिफिकेशन के लिए साउंड ऑन कर दीजिए।"
+   ]
+  },
+  {
+   "id": "loanword-13",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "मैं video call पर तीन बजे join करूँगा।",
+   "refs": [
+    "मैं video call पर तीन बजे join करूँगा।",
+    "मैं वीडियो कॉल पर तीन बजे जॉइन करूँगा।"
+   ]
+  },
+  {
+   "id": "loanword-14",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "इस report में chart और summary दोनों चाहिए।",
+   "refs": [
+    "इस report में chart और summary दोनों चाहिए।",
+    "इस रिपोर्ट में चार्ट और समरी दोनों चाहिए।"
+   ]
+  },
+  {
+   "id": "loanword-15",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "Bluetooth connect नहीं हो रहा, device restart करो।",
+   "refs": [
+    "Bluetooth connect नहीं हो रहा, device restart करो।",
+    "ब्लूटूथ कनेक्ट नहीं हो रहा, डिवाइस रीस्टार्ट करो।"
+   ]
+  },
+  {
+   "id": "loanword-16",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "आपका order कल तक delivery हो जाएगा।",
+   "refs": [
+    "आपका order कल तक delivery हो जाएगा।",
+    "आपका ऑर्डर कल तक डिलीवरी हो जाएगा।"
+   ]
+  },
+  {
+   "id": "loanword-17",
+   "cat": "loanword",
+   "expect": "hi",
+   "stt": false,
+   "text": "हमारे server का backup रात को automatically चलता है।",
+   "refs": [
+    "हमारे server का backup रात को automatically चलता है।",
+    "हमारे सर्वर का बैकअप रात को ऑटोमैटिकली चलता है।"
+   ]
+  }
+ ]
+}

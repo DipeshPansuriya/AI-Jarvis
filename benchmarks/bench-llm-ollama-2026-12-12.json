@@ -1,0 +1,46 @@
+{
+  "profile": "ollama",
+  "model": "kimi-k3.1-pro:cloud",
+  "date": "2026-12-12",
+  "n": 5,
+  "ok": 5,
+  "runs": [
+    {
+      "i": 1,
+      "prompt": "What time is it?",
+      "ok": true,
+      "client_wall_ms": 921.8,
+      "reply_chars": 119
+    },
+    {
+      "i": 2,
+      "prompt": "Give me one tip to stay focused while working.",
+      "ok": true,
+      "client_wall_ms": 1098.4,
+      "reply_chars": 89
+    },
+    {
+      "i": 3,
+      "prompt": "Say hello in one short sentence.",
+      "ok": true,
+      "client_wall_ms": 1026.7,
+      "reply_chars": 43
+    },
+    {
+      "i": 4,
+      "prompt": "What can you do as a voice assistant?",
+      "ok": true,
+      "client_wall_ms": 2076.9,
+      "reply_chars": 239
+    },
+    {
+      "i": 5,
+      "prompt": "Tell me a one-line fun fact.",
+      "ok": true,
+      "client_wall_ms": 997.7,
+      "reply_chars": 73
+    }
+  ],
+  "client_wall_ms_median": 1026.7,
+  "client_wall_ms_worst": 2076.9
+}

@@ -1,0 +1,87 @@
+{
+  "server": "splash",
+  "date": "2026-12-15",
+  "n_per_mode": 3,
+  "stream_first_audio_s": {
+    "median": 8.958,
+    "worst": 12.521,
+    "n": 3
+  },
+  "stream_wall_s": {
+    "median": 13.458,
+    "worst": 21.448,
+    "n": 3
+  },
+  "buffered_first_audio_s": {
+    "median": 14.992,
+    "worst": 16.604,
+    "n": 3
+  },
+  "buffered_wall_s": {
+    "median": 14.995,
+    "worst": 16.606,
+    "n": 3
+  },
+  "runs": [
+    {
+      "ok": true,
+      "first_audio_s": 12.521,
+      "wall_s": 21.448,
+      "reply_chars": 137,
+      "wav_seconds": 9.65,
+      "reply_preview": "Arre, main Jarvis nahi, Mira hoon! Time check karne ke liye phone ki screen dekh",
+      "mode": "stream",
+      "i": 1
+    },
+    {
+      "ok": true,
+      "first_audio_s": 6.003,
+      "wall_s": 11.308,
+      "reply_chars": 126,
+      "wav_seconds": 10.825,
+      "reply_preview": "Arre, main Mira hoon bhai \u2014 Jarvis nahi! \ud83d\ude04 Aur time ka pata karne ke liye apna p",
+      "mode": "stream",
+      "i": 2
+    },
+    {
+      "ok": true,
+      "first_audio_s": 8.958,
+      "wall_s": 13.458,
+      "reply_chars": 126,
+      "wav_seconds": 9.05,
+      "reply_preview": "Arre, main Mira hoon bhai, Jarvis nahi! Time ka pata nahi mujhe, phone ya ghadi ",
+      "mode": "stream",
+      "i": 3
+    },
+    {
+      "ok": true,
+      "first_audio_s": 14.992,
+      "wall_s": 14.995,
+      "reply_chars": 95,
+      "wav_seconds": 6.775,
+      "reply_preview": "Sorry yaar, mujhe abhi exact time ka access nahi hai. Aap apne phone ya laptop p",
+      "mode": "buffered",
+      "i": 1
+    },
+    {
+      "ok": true,
+      "first_audio_s": 14.065,
+      "wall_s": 14.068,
+      "reply_chars": 102,
+      "wav_seconds": 6.225,
+      "reply_preview": "I don't have access to a clock tool, but you can check the time on your device. ",
+      "mode": "buffered",
+      "i": 2
+    },
+    {
+      "ok": true,
+      "first_audio_s": 16.604,
+      "wall_s": 16.606,
+      "reply_chars": 105,
+      "wav_seconds": 8.55,
+      "reply_preview": "Sorry, I don't have access to the exact time right now. Check your device's cloc",
+      "mode": "buffered",
+      "i": 3
+    }
+  ]
+}

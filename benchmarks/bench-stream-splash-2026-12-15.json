@@ -1,0 +1,87 @@
+{
+  "server": "splash",
+  "date": "2026-12-15",
+  "n_per_mode": 3,
+  "stream_first_audio_s": {
+    "median": 6.385,
+    "worst": 9.83,
+    "n": 3
+  },
+  "stream_wall_s": {
+    "median": 15.208,
+    "worst": 17.299,
+    "n": 3
+  },
+  "buffered_first_audio_s": {
+    "median": 10.357,
+    "worst": 12.438,
+    "n": 3
+  },
+  "buffered_wall_s": {
+    "median": 10.364,
+    "worst": 12.441,
+    "n": 3
+  },
+  "runs": [
+    {
+      "ok": true,
+      "first_audio_s": 9.83,
+      "wall_s": 17.299,
+      "reply_chars": 101,
+      "wav_seconds": 7.675,
+      "reply_preview": "Hey, main Mira hoon, Jarvis nahi! Aur time toh phone pe dekh lo na, mujhe kaise ",
+      "mode": "stream",
+      "i": 1
+    },
+    {
+      "ok": true,
+      "first_audio_s": 3.084,
+      "wall_s": 10.584,
+      "reply_chars": 110,
+      "wav_seconds": 9.825,
+      "reply_preview": "Arre, main Mira hoon bhai, Jarvis nahi! Time ka pta nahi mujhe, phone dekh lo ya",
+      "mode": "stream",
+      "i": 2
+    },
+    {
+      "ok": true,
+      "first_audio_s": 6.385,
+      "wall_s": 15.208,
+      "reply_chars": 88,
+      "wav_seconds": 6.45,
+      "reply_preview": "Arre, main Mira hoon bhai, Jarvis nahin! Time ka pta nahi yaar, phone ya laptop ",
+      "mode": "stream",
+      "i": 3
+    },
+    {
+      "ok": true,
+      "first_audio_s": 12.438,
+      "wall_s": 12.441,
+      "reply_chars": 133,
+      "wav_seconds": 8.725,
+      "reply_preview": "I don't have access to real-time clock functionality. Aap apne phone ya computer",
+      "mode": "buffered",
+      "i": 1
+    },
+    {
+      "ok": true,
+      "first_audio_s": 10.357,
+      "wall_s": 10.364,
+      "reply_chars": 130,
+      "wav_seconds": 8.15,
+      "reply_preview": "I'm sorry, but I don't have access to real-time information like the current tim",
+      "mode": "buffered",
+      "i": 2
+    },
+    {
+      "ok": true,
+      "first_audio_s": 8.304,
+      "wall_s": 8.308,
+      "reply_chars": 80,
+      "wav_seconds": 5.675,
+      "reply_preview": "Sorry, mujhe exact time access nahi hai. Apne phone ya computer pe check kar lo!",
+      "mode": "buffered",
+      "i": 3
+    }
+  ]
+}

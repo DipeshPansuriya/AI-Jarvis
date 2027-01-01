@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>Jarvis</title>
+<style>
+:root { --bg:#0b0f12; --fg:#f2f6f9; --dim:#a9b8c4; --card:#151c21; --line:#33424d; --accent:#4cc2ff; --accent-fg:#001824; --bad:#ff8a80; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#ffffff; --fg:#0b1218; --dim:#46586a; --card:#eef3f7; --line:#9fb0bf; --accent:#005f99; --accent-fg:#ffffff; --bad:#b00020; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:22px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:40rem; margin:0 auto; padding:1rem; display:flex; flex-direction:column; gap:1rem; min-height:100vh; min-height:100dvh; }
+h1 { font-size:1.2rem; margin:0; font-weight:600; }
+.row { display:flex; gap:.75rem; align-items:stretch; }
+label { display:block; color:var(--dim); font-size:.9rem; margin-bottom:.25rem; }
+input[type=text] { flex:1; min-width:0; font:inherit; padding:.8rem 1rem; min-height:56px; color:var(--fg); background:var(--card); border:2px solid var(--line); border-radius:14px; }
+button { font:inherit; min-height:56px; min-width:56px; padding:.5rem 1.1rem; border-radius:14px; border:2px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+button.primary { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
+button[aria-pressed=true] { background:var(--bad); color:#000; border-color:var(--bad); }
+button:disabled { opacity:.5; }
+button.link { min-height:44px; font-size:.9rem; background:transparent; border-color:transparent; color:var(--dim); text-decoration:underline; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+#mic { width:100%; min-height:88px; font-size:1.3rem; }
+#reply { background:var(--card); border:2px solid var(--line); border-radius:14px; padding:1rem; min-height:6rem; font-size:1.25rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+#reply .you { color:var(--dim); font-size:.9rem; display:block; margin-bottom:.25rem; }
+#status { color:var(--dim); font-size:.95rem; min-height:1.4em; }
+#status.err { color:var(--bad); }
+details { color:var(--dim); font-size:.95rem; }
+summary { min-height:44px; display:flex; align-items:center; cursor:pointer; }
+ul { margin:.25rem 0 0; padding-left:1.2rem; }
+.hidden { display:none !important; }
+.fp { font:.85rem ui-monospace, monospace; color:var(--dim); overflow-wrap:anywhere; }
+.fpbig { font:700 1.5rem/1.6 ui-monospace, monospace; letter-spacing:.04em; background:var(--card); border:2px solid var(--accent); border-radius:14px; padding:.75rem 1rem; overflow-wrap:anywhere; user-select:all; }
+@media (prefers-reduced-motion: no-preference) { button { transition: background .15s; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jarvis</h1>
+
+  <section id="pair" class="hidden" aria-live="polite">
+    <p id="pairmsg">Open the pairing QR from your Mac: run <strong>jarvis phone pair</strong> and scan it with this phone's camera.</p>
+    <div id="confirm" class="hidden">
+      <p>Compare this with the screen of your Mac (<strong>jarvis phone pair</strong>). It must be exactly the same, all six groups.</p>
+      <p class="fpbig" id="fpshort" aria-label="Fingerprint to compare with your Mac"></p>
+      <p class="fp">Extra check: tap the lock in your browser, open the certificate details and look at the SHA-256 fingerprint. It must start with the same digits.</p>
+      <div class="row">
+        <button id="match" class="primary" type="button">They match</button>
+        <button id="differ" type="button">They are different</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+    <form id="form" class="row" autocomplete="off">
+      <div style="flex:1;min-width:0">
+        <label for="msg">Ask Jarvis</label>
+        <input id="msg" type="text" enterkeyhint="send" autocapitalize="sentences" maxlength="4000">
+      </div>
+      <button id="send" class="primary" type="submit" aria-label="Send message" style="align-self:flex-end">Send</button>
+    </form>
+    <button id="mic" type="button" aria-pressed="false" aria-label="Talk to Jarvis: tap to start recording, tap again to send">Tap to talk</button>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="reply" aria-live="polite" aria-label="Jarvis reply"></div>
+    <details id="recent">
+      <summary>Recent chats</summary>
+      <ul id="recentlist"></ul>
+    </details>
+    <button id="logout" class="link" type="button">Unpair this phone</button>
+  </section>
+</main>
+
+<script nonce="__NONCE__">
+"use strict";
+(function () {
+  var KEY = "jarvis_phone_token";
+  var $ = function (id) { return document.getElementById(id); };
+  var history = [];
+  var token = null;
+  try { token = localStorage.getItem(KEY); } catch (e) { token = null; }
+
+  function show(which) {
+    $("pair").classList.toggle("hidden", which !== "pair");
+    $("app").classList.toggle("hidden", which !== "app");
+  }
+  function status(text, bad) { var s = $("status"); s.textContent = text || ""; s.className = bad ? "err" : ""; }
+  function pairMsg(text, bad) { var p = $("pairmsg"); p.textContent = text; p.style.color = bad ? "var(--bad)" : ""; }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = opts.headers || {};
+    if (token) { headers["Authorization"] = "Bearer " + token; }
+    return fetch(path, { method: opts.method || "GET", headers: headers, body: opts.body, credentials: "omit", cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 401 && token) { signedOut(); }
+        return r.json().catch(function () { return { ok: false, error: "bad reply" }; }).then(function (j) { return { status: r.status, body: j }; });
+      });
+  }
+  function postJSON(path, obj) {
+    return api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) });
+  }
+  function signedOut() {
+    token = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    show("pair");
+  }
+
+  // ---- pairing (secrets are in the URL fragment: never sent to the server, cleared at once) ----
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function rnd() { var a = new Uint8Array(16); crypto.getRandomValues(a); return hex(a); }
+  function timingSafeEqual(a, b) { if (a.length !== b.length) { return false; } var d = 0; for (var i = 0; i < a.length; i++) { d |= a.charCodeAt(i) ^ b.charCodeAt(i); } return d === 0; }
+
+  function groups(fp) { return fp.slice(0, 24).match(/.{4}/g).join(" "); }
+
+  function pairFromFragment() {
+    var frag = new URLSearchParams(location.hash.slice(1));
+    var cid = frag.get("cid"), code = frag.get("code"), fp = (frag.get("fp") || "").toLowerCase();
+    history_clear();
+    if (!cid || !code || !/^[0-9a-f]{64}$/.test(fp)) { return false; }
+    var shown = groups(fp);  // computed here from the QR fingerprint: 6 groups of 4 hex
+    show("pair");
+    if (!window.crypto || !crypto.subtle) {
+      pairMsg("This browser cannot verify the server (needs a secure page). Pairing stopped.", true);
+      return true;
+    }
+    pairMsg("Checking the server...");
+    var nonce = rnd(), enc = new TextEncoder();
+    postJSON("/phone/api/pair/hello", { cid: cid, nonce: nonce }).then(function (res) {
+      if (!res.body.ok) { throw new Error(res.body.error || "pairing refused"); }
+      return crypto.subtle.digest("SHA-256", enc.encode(code)).then(function (keyBytes) {
+        return crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      }).then(function (key) {
+        return crypto.subtle.sign("HMAC", key, enc.encode("jarvis-phone-server|" + nonce + "|" + fp));
+      }).then(function (sig) {
+        if (!timingSafeEqual(hex(sig), String(res.body.proof || ""))) { throw new Error("This server did not prove it knows the pairing code. Pairing stopped."); }
+        // Pairing cannot go on without a person: nothing below runs until "They match" is tapped.
+        $("fpshort").textContent = shown;
+        $("confirm").classList.remove("hidden");
+        pairMsg("Look at your Mac. Tap \u201cThey match\u201d only if the six groups are identical.");
+        $("match").addEventListener("click", function () {
+          $("match").disabled = true; $("differ").disabled = true; pairMsg("Pairing...");
+          postJSON("/phone/api/pair/confirm", { cid: cid, code: code, fp: shown }).then(function (res2) {
+            if (!res2.body.ok) { throw new Error(res2.body.error || "confirmation refused"); }
+            return postJSON("/phone/api/pair/complete", { cid: cid, code: code });
+          }).then(function (res3) {
+            if (!res3.body.ok) { throw new Error(res3.body.error || "pairing refused"); }
+            token = res3.body.token;
+            try { localStorage.setItem(KEY, token); } catch (e) { /* private mode: works until the tab closes */ }
+            $("confirm").classList.add("hidden");
+            start();
+          }).catch(function (err) { pairMsg(String(err && err.message || err), true); });
+        });
+        $("differ").addEventListener("click", function () {
+          code = ""; $("confirm").classList.add("hidden");
+          pairMsg("Pairing cancelled. Different fingerprints mean this may not be your Mac: do not continue on this network.", true);
+        });
+      });
+    }).catch(function (err) { pairMsg(String(err && err.message || err), true); });
+    return true;
+  }
+  function history_clear() { try { window.history.replaceState(null, "", location.pathname); } catch (e) {} }
+
+  // ---- chat ----
+  function showReply(you, text) {
+    var box = $("reply");
+    box.textContent = "";
+    var s = document.createElement("span"); s.className = "you"; s.textContent = you ? "You: " + you : ""; box.appendChild(s);
+    box.appendChild(document.createTextNode(text));
+  }
+  function remember(user, assistant) {
+    history.push({ role: "user", content: user }, { role: "assistant", content: assistant });
+    if (history.length > 12) { history = history.slice(-12); }
+  }
+  var ctx = null;
+  function audioCtx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { return null; }
+    if (!ctx) { ctx = new AC(); }
+    if (ctx.state === "suspended") { ctx.resume(); }
+    return ctx;
+  }
+  function playReply(url) {
+    var ac = audioCtx();
+    url = String(url || "");
+    // Only our own audio route ever gets the token (a hostile reply cannot point the page elsewhere).
+    if (!ac || url.indexOf("/phone/api/voice/audio/") !== 0) { return; }
+    var headers = {}; headers["Authorization"] = "Bearer " + token;
+    fetch(url, { headers: headers, credentials: "omit" }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+      return ac.decodeAudioData(buf);
+    }).then(function (audio) {
+      var src = ac.createBufferSource(); src.buffer = audio; src.connect(ac.destination); src.start();
+    }).catch(function () { status("Could not play the voice reply (the text is above).", true); });
+  }
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var text = $("msg").value.trim();
+    if (!text) { return; }
+    $("send").disabled = true; status("Thinking...");
+    postJSON("/phone/api/chat", { message: text, history: history }).then(function (res) {
+      if (res.body.ok) {
+        var reply = String(res.body.data.reply || "");
+        showReply(text, reply); remember(text, reply); $("msg").value = ""; status("");
+      } else { status(String(res.body.error || "Something went wrong."), true); }
+    }).catch(function () { status("Could not reach your Mac.", true); })
+      .then(function () { $("send").disabled = false; });
+  });
+
+  // ---- voice: tap to start, tap to send ----
+  var rec = null, chunks = [], timer = null;
+  function stopTracks() { if (rec && rec.stream) { rec.stream.getTracks().forEach(function (t) { t.stop(); }); } }
+  $("mic").addEventListener("click", function () {
+    var mic = $("mic");
+    audioCtx();  // unlock audio playback inside this tap
+    if (rec && rec.state === "recording") { rec.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { status("This browser cannot record. Use the text box.", true); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      chunks = [];
+      rec = new MediaRecorder(stream);
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) { chunks.push(e.data); } };
+      rec.onstop = function () {
+        clearTimeout(timer); stopTracks();
+        mic.setAttribute("aria-pressed", "false"); mic.textContent = "Tap to talk";
+        var type = (rec.mimeType || "audio/webm").split(";")[0];
+        var blob = new Blob(chunks, { type: type });
+        if (!blob.size) { status("Nothing was recorded.", true); return; }
+        status("Listening to your recording...");
+        api("/phone/api/voice", { method: "POST", headers: { "Content-Type": type }, body: blob }).then(function (res) {
+          if (res.body.ok) {
+            var d = res.body.data;
+            showReply(String(d.transcript || ""), String(d.reply || "")); remember(String(d.transcript || ""), String(d.reply || ""));
+            status(d.tts_error ? "Voice reply unavailable; text shown." : "");
+            playReply(d.audio_url);
+          } else { status(String(res.body.error || "Voice failed."), true); }
+        }).catch(function () { status("Could not reach your Mac.", true); });
+      };
+      rec.start();
+      mic.setAttribute("aria-pressed", "true"); mic.textContent = "Recording... tap to send";
+      status("");
+      timer = setTimeout(function () { if (rec && rec.state === "recording") { rec.stop(); } }, 30000);
+    }).catch(function () { status("Microphone permission was refused.", true); });
+  });
+
+  // ---- recent chats (titles only, as text) ----
+  function loadRecent() {
+    api("/phone/api/conversations?limit=10").then(function (res) {
+      var ul = $("recentlist"); ul.textContent = "";
+      var list = (res.body && res.body.ok && res.body.data.conversations) || [];
+      if (!list.length) { var li0 = document.createElement("li"); li0.textContent = "No saved chats yet."; ul.appendChild(li0); return; }
+      list.forEach(function (c) { var li = document.createElement("li"); li.textContent = String(c.title || "Untitled"); ul.appendChild(li); });
+    });
+  }
+
+  $("logout").addEventListener("click", function () {
+    postJSON("/phone/api/logout", {}).then(function () { signedOut(); pairMsg("This phone is unpaired."); });
+  });
+
+  function start() {
+    show("app");
+    api("/phone/api/status").then(function (res) {
+      if (res.body && res.body.ok) { if (!res.body.data.voice) { $("mic").classList.add("hidden"); } loadRecent(); }
+    });
+  }
+
+  if (!pairFromFragment()) {
+    if (token) { start(); } else { show("pair"); }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-13",
+  "profile": "splash",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "n": 5,
+  "tool_loop": {
+    "median_ms": 4833.8,
+    "worst_ms": 8184.4,
+    "runs_ms": [
+      6455.4,
+      4833.8,
+      8184.4,
+      3603.2,
+      4705.6
+    ],
+    "iterations_per_run": [
+      1,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  "plain_chat": {
+    "median_ms": 2846.7,
+    "worst_ms": 5434.7,
+    "runs_ms": [
+      2846.7,
+      2783.0,
+      5434.7,
+      3026.4,
+      1713.5
+    ]
+  }
+}

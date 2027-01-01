@@ -1,0 +1,1860 @@
+{
+ "browser": [
+  {
+   "attrs": [
+    "panels"
+   ],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 0,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 1,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 2,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "browser.stat.backend",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 3,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "BACKEND"
+   }
+  },
+  {
+   "attrs": [
+    "browser_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 4,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 5,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "browser.stat.dry_run",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 6,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "DRY RUN"
+   }
+  },
+  {
+   "attrs": [
+    "browser_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 7,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 8,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "browser.stat.entries",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 9,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "ENTRIES"
+   }
+  },
+  {
+   "attrs": [
+    "browser_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 10,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 11,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "browser.stat.shots",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 12,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "SHOTS"
+   }
+  },
+  {
+   "attrs": [
+    "browser_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 13,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [
+    "browser_text"
+   ],
+   "binds": [],
+   "class": "QTextEdit",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 14,
+   "name": "Browser details",
+   "object": "readout",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 15,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 16,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 17,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 18,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 19,
+   "name": "",
+   "object": "",
+   "texts": {}
+  }
+ ],
+ "core": [
+  {
+   "attrs": [
+    "panels"
+   ],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 0,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 1,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 2,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "core.stat.profile",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 3,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "PROFILE"
+   }
+  },
+  {
+   "attrs": [
+    "core_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 4,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 5,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "core.stat.model",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 6,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "MODEL"
+   }
+  },
+  {
+   "attrs": [
+    "core_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 7,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 8,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "core.stat.timeout",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 9,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "TIMEOUT"
+   }
+  },
+  {
+   "attrs": [
+    "core_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 10,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 11,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "core.stat.wake",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 12,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "WAKE WORD"
+   }
+  },
+  {
+   "attrs": [
+    "core_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 13,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [
+    "core_readout"
+   ],
+   "binds": [],
+   "class": "QTextEdit",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 14,
+   "name": "AI Core details",
+   "object": "readout",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 15,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 16,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 17,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 18,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 19,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "core_hidden_note"
+   ],
+   "binds": [
+    [
+     "core.hidden_note",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 20,
+   "name": "",
+   "object": "muted",
+   "texts": {
+    "text": "These are technical details. Turn on Advanced (bottom of the left menu) to see them."
+   }
+  }
+ ],
+ "media": [
+  {
+   "attrs": [
+    "panels"
+   ],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 0,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 1,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 2,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "media.stat.used",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 3,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "USED"
+   }
+  },
+  {
+   "attrs": [
+    "media_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 4,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 5,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "media.stat.cap",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 6,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "CAP"
+   }
+  },
+  {
+   "attrs": [
+    "media_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 7,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 8,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "media.stat.calls",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 9,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "CALLS"
+   }
+  },
+  {
+   "attrs": [
+    "media_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 10,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [
+    "media_text"
+   ],
+   "binds": [],
+   "class": "QTextEdit",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 11,
+   "name": "Media details",
+   "object": "readout",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 12,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 13,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 14,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 15,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 16,
+   "name": "",
+   "object": "",
+   "texts": {}
+  }
+ ],
+ "memory": [
+  {
+   "attrs": [
+    "panels"
+   ],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 0,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 1,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 2,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "memory.stat.chunks",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 3,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "CHUNKS"
+   }
+  },
+  {
+   "attrs": [
+    "memory_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 4,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 5,
+   "name": "",
+   "object": "chip",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "memory.stat.index",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 6,
+   "name": "",
+   "object": "chipCaption",
+   "texts": {
+    "text": "INDEX"
+   }
+  },
+  {
+   "attrs": [
+    "memory_stats"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 7,
+   "name": "",
+   "object": "chipValue",
+   "texts": {
+    "text": "\u2026"
+   }
+  },
+  {
+   "attrs": [
+    "memory_text"
+   ],
+   "binds": [],
+   "class": "QTextEdit",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 8,
+   "name": "Memory details",
+   "object": "readout",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 9,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 10,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 11,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 12,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 13,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "memory_query"
+   ],
+   "binds": [
+    [
+     "memory.search_placeholder",
+     "placeholder"
+    ]
+   ],
+   "class": "QLineEdit",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 14,
+   "name": "Search memory (full-text, FTS5)\u2026",
+   "object": "",
+   "texts": {
+    "placeholderText": "Search memory (full-text, FTS5)\u2026"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "memory.search",
+     "text"
+    ]
+   ],
+   "class": "QPushButton",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 15,
+   "name": "Search",
+   "object": "",
+   "texts": {
+    "text": "Search"
+   }
+  }
+ ],
+ "teams": [
+  {
+   "attrs": [
+    "panels"
+   ],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 0,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "teams_header"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 1,
+   "name": "",
+   "object": "panelTitle",
+   "texts": {
+    "text": "Jarvis \u00b7 Teams"
+   }
+  },
+  {
+   "attrs": [
+    "teams_intro"
+   ],
+   "binds": [
+    [
+     "teams.intro",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 2,
+   "name": "",
+   "object": "muted",
+   "texts": {
+    "text": "Teams group AI agent personas: a name, a persona prompt and the actions each one may take. Roles are lead, member and viewer; only a lead can change the team. A task runs as the selected member and is limited to the intersection of the team's and the member's actions (viewers are read-only). This is a single-user app with no human login: roles constrain the AI persona that acts, not people, and they are not a security boundary around the machine. No secrets are stored here."
+   }
+  },
+  {
+   "attrs": [
+    "teams_refresh"
+   ],
+   "binds": [
+    [
+     "teams.refresh",
+     "text"
+    ]
+   ],
+   "class": "QPushButton",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 3,
+   "name": "Refresh",
+   "object": "",
+   "texts": {
+    "text": "Refresh"
+   }
+  },
+  {
+   "attrs": [
+    "teams_new"
+   ],
+   "binds": [
+    [
+     "teams.new_team",
+     "text"
+    ]
+   ],
+   "class": "QPushButton",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 4,
+   "name": "New team",
+   "object": "accent",
+   "texts": {
+    "text": "New team"
+   }
+  },
+  {
+   "attrs": [
+    "teams_edit"
+   ],
+   "binds": [
+    [
+     "teams.edit_team",
+     "text"
+    ]
+   ],
+   "class": "QPushButton",
+   "desc": "",
+   "enabled": false,
+   "focus": 11,
+   "hidden": false,
+   "i": 5,
+   "name": "Edit team",
+   "object": "",
+   "texts": {
+    "text": "Edit team"
+   }
+  },
+  {
+   "attrs": [
+    "teams_delete"
+   ],
+   "binds": [
+    [
+     "teams.delete_team",
+     "text"
+    ]
+   ],
+   "class": "QPushButton",
+   "desc": "",
+   "enabled": false,
+   "focus": 11,
+   "hidden": false,
+   "i": 6,
+   "name": "Delete team",
+   "object": "",
+   "texts": {
+    "text": "Delete team"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QSplitter",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 7,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollArea",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 8,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 9,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "teams_detail_host"
+   ],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 10,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 11,
+   "name": "",
+   "object": "muted",
+   "texts": {
+    "text": "Select a team to edit it or run a task."
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 12,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 13,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 14,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 15,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 16,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "teams_list"
+   ],
+   "binds": [],
+   "class": "QListWidget",
+   "desc": "Choose a team to see its members and actions.",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 17,
+   "name": "Teams",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 18,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 19,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 20,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 21,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 22,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QSplitterHandle",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 23,
+   "name": "",
+   "object": "qt_splithandle_",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QSplitterHandle",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 24,
+   "name": "",
+   "object": "qt_splithandle_",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [
+    [
+     "teams.act_as",
+     "text"
+    ]
+   ],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 25,
+   "name": "",
+   "object": "",
+   "texts": {
+    "text": "Act as"
+   }
+  },
+  {
+   "attrs": [
+    "teams_actor"
+   ],
+   "binds": [],
+   "class": "QComboBox",
+   "desc": "Which team member performs the task.",
+   "enabled": true,
+   "focus": 1,
+   "hidden": false,
+   "i": 26,
+   "name": "Act as",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QFrame",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 27,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QListView",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 28,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 29,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 30,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 31,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 32,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 33,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 34,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 35,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "teams_task"
+   ],
+   "binds": [
+    [
+     "teams.task_placeholder",
+     "placeholder"
+    ]
+   ],
+   "class": "QLineEdit",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 36,
+   "name": "Ask the team to do something, e.g. \u201cshow system status\u201d",
+   "object": "",
+   "texts": {
+    "placeholderText": "Ask the team to do something, e.g. \u201cshow system status\u201d"
+   }
+  },
+  {
+   "attrs": [
+    "teams_run"
+   ],
+   "binds": [
+    [
+     "teams.run_task",
+     "text"
+    ]
+   ],
+   "class": "QPushButton",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 37,
+   "name": "Run task",
+   "object": "accent",
+   "texts": {
+    "text": "Run task"
+   }
+  },
+  {
+   "attrs": [
+    "teams_actor_note"
+   ],
+   "binds": [],
+   "class": "QLabel",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 38,
+   "name": "",
+   "object": "muted",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "teams_output"
+   ],
+   "binds": [
+    [
+     "teams.output",
+     "placeholder"
+    ]
+   ],
+   "class": "QPlainTextEdit",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 39,
+   "name": "Task output",
+   "object": "",
+   "texts": {
+    "placeholderText": "Task output"
+   }
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 40,
+   "name": "",
+   "object": "qt_scrollarea_viewport",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 41,
+   "name": "",
+   "object": "qt_scrollarea_hcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 42,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QWidget",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": true,
+   "i": 43,
+   "name": "",
+   "object": "qt_scrollarea_vcontainer",
+   "texts": {}
+  },
+  {
+   "attrs": [],
+   "binds": [],
+   "class": "QScrollBar",
+   "desc": "",
+   "enabled": true,
+   "focus": 0,
+   "hidden": false,
+   "i": 44,
+   "name": "",
+   "object": "",
+   "texts": {}
+  },
+  {
+   "attrs": [
+    "teams_audit"
+   ],
+   "binds": [
+    [
+     "teams.audit",
+     "text"
+    ]
+   ],
+   "class": "QPushButton",
+   "desc": "",
+   "enabled": true,
+   "focus": 11,
+   "hidden": false,
+   "i": 45,
+   "name": "Show audit",
+   "object": "",
+   "texts": {
+    "text": "Show audit"
+   }
+  }
+ ]
+}

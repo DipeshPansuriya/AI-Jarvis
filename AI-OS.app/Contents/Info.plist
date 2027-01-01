@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>AI-OS</string>
+	<key>CFBundleDisplayName</key>
+	<string>AI-OS</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.dipesh.aios</string>
+	<key>CFBundleVersion</key>
+	<string>0.1.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleExecutable</key>
+	<string>AI-OS</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<false/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>AI-OS listens for the wake phrase "hey jarvis" and records your spoken request so it can answer locally on this Mac.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>AI-OS reads your calendar (read-only) to answer questions about your schedule. It never creates or edits events.</string>
+</dict>
+</plist>

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test:
+    name: lint-test
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.10"
+          enable-cache: true
+      - run: uv sync --frozen --python 3.12 --extra dev --extra desktop
+      # A subset on purpose: configuration, secrets, network egress and tool safety.
+      # NOT run here: UI, voice and audio pipeline, model, memory, phone, browser, integration
+      # and every other test file. Run the files for your change locally.
+      - name: Tests (subset)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          for f in tests/test_config.py tests/test_config_security.py tests/test_config_models.py tests/test_secrets.py tests/test_secrets_hardening.py tests/test_secrets_wiring.py tests/test_egress.py tests/test_egress_hooks.py tests/test_egress_wiring.py tests/test_stage_egress.py tests/test_tool_guard.py tests/test_text_redact.py tests/test_system_shell_policy.py tests/test_home_guard.py tests/test_audio_guard.py tests/test_llm_model_guard.py tests/test_fast_path.py; do
+            uv run --no-sync python -m pytest "$f" -q || exit 1
+          done
+      # REDUCED lint gate: syntax errors and undefined names only. The full ruff check and
+      # format gates are not enabled yet because the existing tree does not pass them.
+      - name: Lint (syntax and undefined names only)
+        if: ${{ !cancelled() }}
+        run: uvx ruff@0.17.8 check --isolated --select E9,F63,F7,F82 src tests scripts

@@ -1,0 +1,214 @@
+# Realistic user-voice queries for the embedding-trigger eval (WP2a).
+#
+# 45 queries: 16 keyword-like and 29 natural-language/paraphrase.
+# `expected` = fact ids from corpus.yaml that hold the answer.
+# `answer_terms` = strings the deterministic answer judge requires in a
+# hit (all of them, case-insensitive) for the query to count as answered.
+# `paraphrase: true` marks queries whose wording deliberately differs
+# from the stored fact, i.e. the population embeddings would target.
+queries:
+  - id: Q01
+    query: "Where is the router?"
+    expected: [F24]
+    answer_terms: ["living room"]
+  - id: Q02
+    query: "What is the car's parking bay?"
+    expected: [F26]
+    answer_terms: ["B-14"]
+  - id: Q03
+    query: "When does my passport expire?"
+    expected: [F37]
+    answer_terms: ["14 June 2029"]
+  - id: Q04
+    query: "What is the GST number?"
+    expected: [F36]
+    answer_terms: ["24ABCDE1234F1Z5"]
+  - id: Q05
+    query: "What is the dentist's name?"
+    expected: [F14]
+    answer_terms: ["Dr. Shah"]
+  - id: Q06
+    query: "What is the Wi-Fi name?"
+    expected: [F24]
+    answer_terms: ["Shanti-5G"]
+  - id: Q07
+    query: "When is the Goa trip?"
+    expected: [F40]
+    answer_terms: ["3-7 January"]
+  - id: Q08
+    query: "What is the frequent flyer number?"
+    expected: [F39]
+    answer_terms: ["6E-889201"]
+  - id: Q09
+    query: "Which model does Splash serve?"
+    expected: [F45]
+    answer_terms: ["Qwen4-35B-A3B"]
+  - id: Q10
+    query: "What is the wake word threshold?"
+    expected: [F47]
+    answer_terms: ["0.5"]
+  - id: Q11
+    query: "How much is the kitchen renovation quote?"
+    expected: [F52]
+    answer_terms: ["4.2 lakh"]
+  - id: Q12
+    query: "When is the car insurance renewal?"
+    expected: [F55]
+    answer_terms: ["12 March"]
+  - id: Q13
+    query: "What is Meera's school?"
+    expected: [F03]
+    answer_terms: ["Ahmedabad International School"]
+  - id: Q14
+    query: "What is the test command?"
+    expected: [F48]
+    answer_terms: [".venv/bin/pytest"]
+  - id: Q15
+    query: "Which gym do I go to?"
+    expected: [F30]
+    answer_terms: ["Cult Fit"]
+  - id: Q16
+    query: "When is the society meeting?"
+    expected: [F56]
+    answer_terms: ["last Sunday"]
+
+  - id: Q17
+    query: "What time do I see the dentist in January?"
+    expected: [F14]
+    answer_terms: ["18:30"]
+    paraphrase: true
+  - id: Q18
+    query: "How do I get to my parked car?"
+    expected: [F26]
+    answer_terms: ["B-14", "basement"]
+    paraphrase: true
+  - id: Q19
+    query: "Which account do I pay bills from?"
+    expected: [F33]
+    answer_terms: ["HDFC"]
+    paraphrase: true
+  - id: Q20
+    query: "What tax identifier do I give vendors?"
+    expected: [F36]
+    answer_terms: ["24ABCDE1234F1Z5"]
+    paraphrase: true
+  - id: Q21
+    query: "How long is my passport good for?"
+    expected: [F37]
+    answer_terms: ["2029"]
+    paraphrase: true
+  - id: Q22
+    query: "What should I avoid eating?"
+    expected: [F29]
+    answer_terms: ["peanuts", "shellfish"]
+    paraphrase: true
+  - id: Q23
+    query: "Who handles the trademark?"
+    expected: [F15]
+    answer_terms: ["Neha Bhatt"]
+    paraphrase: true
+  - id: Q24
+    query: "When do I take my blood pressure pill?"
+    expected: [F31]
+    answer_terms: ["after breakfast"]
+    paraphrase: true
+  - id: Q25
+    query: "What's my cloud spending limit?"
+    expected: [F34]
+    answer_terms: ["4000"]
+    paraphrase: true
+  - id: Q26
+    query: "Which airline do I usually fly?"
+    expected: [F39]
+    answer_terms: ["IndiGo"]
+    paraphrase: true
+  - id: Q27
+    query: "When is the next service for the car?"
+    expected: [F54]
+    answer_terms: ["40,000 km"]
+    paraphrase: true
+  - id: Q28
+    query: "Where do I keep backups?"
+    expected: [F42]
+    answer_terms: ["T9"]
+    paraphrase: true
+  - id: Q29
+    query: "What time is my morning meditation?"
+    expected: [F58]
+    answer_terms: ["06:30"]
+    paraphrase: true
+  - id: Q30
+    query: "What am I currently reading?"
+    expected: [F59]
+    answer_terms: ["The Art of Doing Science"]
+    paraphrase: true
+  - id: Q31
+    query: "What seat do I like on flights?"
+    expected: [F19]
+    answer_terms: ["window"]
+    paraphrase: true
+  - id: Q32
+    query: "When is the board deck due?"
+    expected: [F10]
+    answer_terms: ["20 December"]
+  - id: Q33
+    query: "What is the monthly invoice day?"
+    expected: [F43]
+    answer_terms: ["1st"]
+    paraphrase: true
+  - id: Q34
+    query: "Who is my lawyer?"
+    expected: [F15]
+    answer_terms: ["Neha Bhatt"]
+  - id: Q35
+    query: "What's the plan for the January holiday?"
+    expected: [F40]
+    answer_terms: ["Goa"]
+    paraphrase: true
+  - id: Q36
+    query: "What's the insurance policy number?"
+    expected: [F55]
+    answer_terms: ["MOT-88213"]
+  - id: Q37
+    query: "What is the print deadline for the photo book?"
+    expected: [F51]
+    answer_terms: ["September"]
+  - id: Q38
+    query: "Which app do I use for meditation?"
+    expected: [F58]
+    answer_terms: ["Waking Up"]
+    paraphrase: true
+  - id: Q39
+    query: "How many books are in my Kindle library?"
+    expected: [F59]
+    answer_terms: ["212"]
+  - id: Q40
+    query: "What is the apartment name?"
+    expected: [F01]
+    answer_terms: ["Sunrise Villas"]
+    paraphrase: true
+  - id: Q41
+    query: "What did we decide about the inference server in the Peak Performance retro?"
+    expected: [N01]
+    answer_terms: ["Rust", "batch"]
+    paraphrase: true
+  - id: Q42
+    query: "What's the backup schedule for the Mac?"
+    expected: [F42]
+    answer_terms: ["Fridays", "23:00"]
+    paraphrase: true
+  - id: Q43
+    query: "Where did I note the Home Assistant token?"
+    expected: [N03]
+    answer_terms: ["192.168.1.40"]
+    paraphrase: true
+  - id: Q44
+    query: "What's the recipe for the dal I liked?"
+    expected: [N05]
+    answer_terms: ["toor dal"]
+    paraphrase: true
+  - id: Q45
+    query: "What did the accountant say about advance tax?"
+    expected: [N06]
+    answer_terms: ["15 March"]
+    paraphrase: true

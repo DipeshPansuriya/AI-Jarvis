@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<radialGradient id="bg" cx="512" cy="512" r="720" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0c2a3d"/><stop offset="1" stop-color="#050a13"/></radialGradient>
+<radialGradient id="glow" cx="512" cy="512" r="490" gradientUnits="userSpaceOnUse"><stop offset="0.68" stop-color="#22d3ee" stop-opacity="0.55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<radialGradient id="orb" cx="512" cy="369" r="589" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cffafe"/><stop offset="0.45" stop-color="#67e8f9"/><stop offset="0.8" stop-color="#22d3ee"/><stop offset="1" stop-color="#0891b2"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<circle cx="512" cy="512" r="490" fill="url(#glow)"/>
+<circle cx="512" cy="512" r="448" fill="url(#orb)"/>
+<g stroke="#050a13" stroke-width="128" stroke-linecap="round">
+<path d="M320 448V576M512 352V672M704 448V576"/>
+</g>
+</svg>

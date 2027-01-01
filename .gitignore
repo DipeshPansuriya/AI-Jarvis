@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
+*.egg-info/
+.DS_Store
+# AI-OS.app: repo pointer written by Install AI-OS.command
+AI-OS.app/Contents/Resources/repo.txt
+.haru/
+
+# secrets (row 2363): the project .env holds bot tokens; never commit it
+.env
+.env.lock
+
+# Secrets, keys, local databases and logs
+.env.*
+!.env.example
+!.env.example.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.log
+**/Logs/

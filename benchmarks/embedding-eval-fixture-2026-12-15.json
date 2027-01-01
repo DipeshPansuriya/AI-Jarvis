@@ -1,0 +1,86 @@
+{
+  "generated": "2026-12-15 00:15 IST",
+  "summary": {
+    "queries": 45,
+    "paraphrase_queries": 24,
+    "recall_at_k": 0.8888888888888888,
+    "answer_at_1": 0.8222222222222222,
+    "answer_at_k": 0.8888888888888888,
+    "latency_median_ms": 0.030249999781517545,
+    "latency_p95_ms": 0.06420899990189355,
+    "latency_max_ms": 0.1094170002033934,
+    "semantic_proxy_misses": 5,
+    "k": 5,
+    "corpus_chunks": 66,
+    "corpus_bytes": 4690,
+    "variant_legacy_and_recall": 0.0,
+    "variant_legacy_and_answer_at_1": 0.0,
+    "variant_legacy_and_latency_median_ms": 0.018958000055135926,
+    "variant_stopwords_recall": 0.37777777777777777,
+    "variant_stopwords_answer_at_1": 0.37777777777777777,
+    "variant_stopwords_latency_median_ms": 0.014917000044079032,
+    "variant_or_bag_recall": 0.8888888888888888,
+    "variant_or_bag_answer_at_1": 0.8,
+    "variant_or_bag_latency_median_ms": 0.05154200016477262,
+    "variant_or_phrase_rrf_recall": 0.8444444444444444,
+    "variant_or_phrase_rrf_answer_at_1": 0.8222222222222222,
+    "variant_or_phrase_rrf_latency_median_ms": 0.03870800037475419
+  },
+  "misses": [
+    {
+      "id": "Q20",
+      "query": "What tax identifier do I give vendors?",
+      "expected": [
+        "F36"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q22",
+      "query": "What should I avoid eating?",
+      "expected": [
+        "F29"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q29",
+      "query": "What time is my morning meditation?",
+      "expected": [
+        "F58"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q30",
+      "query": "What am I currently reading?",
+      "expected": [
+        "F59"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q40",
+      "query": "What is the apartment name?",
+      "expected": [
+        "F01"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    }
+  ],
+  "decision": {
+    "verdict": "NO-GO",
+    "headline": "Baseline recall@5 is 89% and the semantic-proxy miss rate is 11%; below the ADR trigger (both must be >=20%). Stay on FTS5 and keep measuring.",
+    "criterion_1_semantic_misses": false,
+    "criterion_2_corpus_scale": false,
+    "criterion_3_reported_misses": null,
+    "miss_rate": 0.11111111111111116,
+    "semantic_proxy_rate": 0.1111111111111111,
+    "cheap_fix_recall": 0.8888888888888888
+  }
+}

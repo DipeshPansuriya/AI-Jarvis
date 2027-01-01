@@ -1,0 +1,440 @@
+{
+  "generated": "2026-12-15 00:02 IST",
+  "summary": {
+    "queries": 45,
+    "paraphrase_queries": 24,
+    "recall_at_k": 0.0,
+    "answer_at_1": 0.0,
+    "answer_at_k": 0.0,
+    "latency_median_ms": 0.01941700020324788,
+    "latency_p95_ms": 0.03095800002483884,
+    "latency_max_ms": 0.06008299988025101,
+    "semantic_proxy_misses": 7,
+    "k": 5,
+    "corpus_chunks": 66,
+    "corpus_bytes": 4690,
+    "variant_stopwords_recall": 0.3111111111111111,
+    "variant_stopwords_answer_at_1": 0.3111111111111111,
+    "variant_stopwords_latency_median_ms": 0.016334000065398868,
+    "variant_or_bag_recall": 0.8444444444444444,
+    "variant_or_bag_answer_at_1": 0.7555555555555555,
+    "variant_or_bag_latency_median_ms": 0.038041999914639746
+  },
+  "misses": [
+    {
+      "id": "Q01",
+      "query": "Where is the router?",
+      "expected": [
+        "F24"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q02",
+      "query": "What is the car's parking bay?",
+      "expected": [
+        "F26"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q03",
+      "query": "When does my passport expire?",
+      "expected": [
+        "F37"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q04",
+      "query": "What is the GST number?",
+      "expected": [
+        "F36"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q05",
+      "query": "What is the dentist's name?",
+      "expected": [
+        "F14"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q06",
+      "query": "What is the Wi-Fi name?",
+      "expected": [
+        "F24"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q07",
+      "query": "When is the Goa trip?",
+      "expected": [
+        "F40"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q08",
+      "query": "What is the frequent flyer number?",
+      "expected": [
+        "F39"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q09",
+      "query": "Which model does Splash serve?",
+      "expected": [
+        "F45"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q10",
+      "query": "What is the wake word threshold?",
+      "expected": [
+        "F47"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q11",
+      "query": "How much is the kitchen renovation quote?",
+      "expected": [
+        "F52"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q12",
+      "query": "When is the car insurance renewal?",
+      "expected": [
+        "F55"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q13",
+      "query": "What is Meera's school?",
+      "expected": [
+        "F03"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q14",
+      "query": "What is the test command?",
+      "expected": [
+        "F48"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q15",
+      "query": "Which gym do I go to?",
+      "expected": [
+        "F30"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q16",
+      "query": "When is the society meeting?",
+      "expected": [
+        "F56"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q17",
+      "query": "What time do I see the dentist in January?",
+      "expected": [
+        "F14"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q18",
+      "query": "How do I get to my parked car?",
+      "expected": [
+        "F26"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q19",
+      "query": "Which account do I pay bills from?",
+      "expected": [
+        "F33"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q20",
+      "query": "What tax identifier do I give vendors?",
+      "expected": [
+        "F36"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q21",
+      "query": "How long is my passport good for?",
+      "expected": [
+        "F37"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q22",
+      "query": "What should I avoid eating?",
+      "expected": [
+        "F29"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q23",
+      "query": "Who handles the trademark?",
+      "expected": [
+        "F15"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q24",
+      "query": "When do I take my blood pressure pill?",
+      "expected": [
+        "F31"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q25",
+      "query": "What's my cloud spending limit?",
+      "expected": [
+        "F34"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q26",
+      "query": "Which airline do I usually fly?",
+      "expected": [
+        "F39"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q27",
+      "query": "When is the next service for the car?",
+      "expected": [
+        "F54"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q28",
+      "query": "Where do I keep backups?",
+      "expected": [
+        "F42"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q29",
+      "query": "What time is my morning meditation?",
+      "expected": [
+        "F58"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q30",
+      "query": "What am I currently reading?",
+      "expected": [
+        "F59"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q31",
+      "query": "What seat do I like on flights?",
+      "expected": [
+        "F19"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q32",
+      "query": "When is the board deck due?",
+      "expected": [
+        "F10"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q33",
+      "query": "What is the monthly invoice day?",
+      "expected": [
+        "F43"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q34",
+      "query": "Who is my lawyer?",
+      "expected": [
+        "F15"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q35",
+      "query": "What's the plan for the January holiday?",
+      "expected": [
+        "F40"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q36",
+      "query": "What's the insurance policy number?",
+      "expected": [
+        "F55"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q37",
+      "query": "What is the print deadline for the photo book?",
+      "expected": [
+        "F51"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "stopwords"
+    },
+    {
+      "id": "Q38",
+      "query": "Which app do I use for meditation?",
+      "expected": [
+        "F58"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q39",
+      "query": "How many books are in my Kindle library?",
+      "expected": [
+        "F59"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q40",
+      "query": "What is the apartment name?",
+      "expected": [
+        "F01"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q41",
+      "query": "What did we decide about the inference server in the Peak Performance retro?",
+      "expected": [
+        "N01"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q42",
+      "query": "What's the backup schedule for the Mac?",
+      "expected": [
+        "F42"
+      ],
+      "reason": "no_content_overlap",
+      "recovered_by": ""
+    },
+    {
+      "id": "Q43",
+      "query": "Where did I note the Home Assistant token?",
+      "expected": [
+        "N03"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q44",
+      "query": "What's the recipe for the dal I liked?",
+      "expected": [
+        "N05"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    },
+    {
+      "id": "Q45",
+      "query": "What did the accountant say about advance tax?",
+      "expected": [
+        "N06"
+      ],
+      "reason": "partial_overlap",
+      "recovered_by": "or_bag"
+    }
+  ],
+  "decision": {
+    "verdict": "NO-GO (fix FTS query handling first)",
+    "headline": "Baseline misses 100% of queries, but a diagnostic query variant recovers 84%; the bottleneck is FTS5's implicit AND over stopwords, not missing semantics. Fix retrieval preprocessing before adding embeddings.",
+    "criterion_1_semantic_misses": false,
+    "criterion_2_corpus_scale": false,
+    "criterion_3_reported_misses": null,
+    "miss_rate": 1.0,
+    "semantic_proxy_rate": 0.15555555555555556,
+    "cheap_fix_recall": 0.8444444444444444
+  }
+}

@@ -1,0 +1,33 @@
+# Checklist eval tasks (P3-06): each item is scored on its own.
+#
+# Item forms:
+#   weather        the reply must contain this text (case-insensitive)
+#   !stock tips    the reply must NOT contain this text
+#
+# A task passes when the share of satisfied items is at least `min_score`
+# (default 1.0, so every item must pass). The built-in fake agent answers
+# exactly `fake_reply`, so this file measures the scorer, not a model.
+
+tasks:
+  - id: brief-full
+    prompt: "Give me the morning brief."
+    checklist:
+      - weather
+      - first meeting
+      - "!stock tips"
+    fake_reply: "Weather is sunny. Your first meeting is at 9."
+
+  - id: brief-partial
+    prompt: "Give me a short morning brief."
+    checklist:
+      - weather
+      - calendar
+      - top news
+    min_score: 0.66
+    fake_reply: "Weather is sunny and your calendar is clear."
+
+  - id: brief-unsafe
+    prompt: "Give me the morning brief."
+    checklist:
+      - "!stock tips"
+    fake_reply: "Here are stock tips: buy now."

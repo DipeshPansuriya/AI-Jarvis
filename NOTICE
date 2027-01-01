@@ -1,0 +1,6 @@
+This project includes patterns ported or re-implemented from OpenJarvis
+(https://github.com/open-jarvis/OpenJarvis), licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+The files concerned include src/jarvis/memory.py, reminders.py, tool_guard.py and proactive.py.
+They are modified from, or written after, the OpenJarvis design. See LICENSES.md.

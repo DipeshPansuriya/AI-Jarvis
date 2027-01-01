@@ -1,0 +1,90 @@
+#!/bin/bash
+# AI-OS.app launcher - starts the native desktop app (no browser, no port).
+#
+# Double-click AI-OS in Finder / Launchpad / Spotlight. It:
+#   1. finds the runtime written by "Install AI-OS.command"
+#      (Contents/Resources/repo.txt, normally ~/AI-OS/app - never ~/Desktop,
+#      which macOS gates behind a folder-permission prompt);
+#   2. execs that runtime's python running `jarvis desktop`, which owns the
+#      window, the chat, the mic button, the wake word and the settings editor;
+#   3. logs lifecycle lines to <runtime>/out/app.log and voice lines to
+#      <runtime>/out/voice.log; spoken replies go to ~/.jarvis/voice/reply.wav.
+#
+# Env overrides (testing / advanced use):
+#   AIOS_REPO=<path>    runtime to use when repo.txt is absent
+#   AIOS_NO_WAKE=1      do not start the wake-word thread
+
+set -uo pipefail
+
+BUNDLE="$(cd "$(dirname "$0")/../.." && pwd)"
+RES="$BUNDLE/Contents/Resources"
+
+REPO=""
+if [ -f "$RES/repo.txt" ]; then
+  REPO="$(head -n 1 "$RES/repo.txt" | tr -d '\r')"
+fi
+if [ -z "$REPO" ] && [ -n "${AIOS_REPO:-}" ]; then
+  REPO="$AIOS_REPO"
+fi
+if [ -z "$REPO" ] && [ -x "$HOME/AI-OS/app/.venv/bin/python" ]; then
+  REPO="$HOME/AI-OS/app"
+fi
+
+dialog() {
+  /usr/bin/osascript -e "display alert \"AI-OS\" message \"$1\" as critical" >/dev/null 2>&1 || true
+}
+
+PY=""
+if [ -n "$REPO" ] && [ -x "$REPO/.venv/bin/python" ]; then
+  PY="$REPO/.venv/bin/python"
+fi
+if [ -z "$PY" ]; then
+  dialog "AI-OS is not installed yet. Open the AI-Jarvis folder and run Install AI-OS.command first."
+  exit 1
+fi
+
+cd "$REPO" || exit 1
+
+# Finder launches apps with a minimal PATH: keep Homebrew visible for ffmpeg.
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+OUT_DIR="$REPO/out"
+mkdir -p "$OUT_DIR" "$HOME/.jarvis/voice"
+APP_LOG="$OUT_DIR/app.log"
+VOICE_LOG="$OUT_DIR/voice.log"
+
+log() { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >>"$APP_LOG"; }
+
+# One instance at a time: a second double-click just exits quietly.
+LOCK="$OUT_DIR/.aios-app.lock"
+if [ -f "$LOCK/pid" ] && kill -0 "$(cat "$LOCK/pid" 2>/dev/null)" 2>/dev/null; then
+  log "another AI-OS instance is already running; not starting a second one"
+  exit 0
+fi
+rm -rf "$LOCK" 2>/dev/null || true
+mkdir -p "$LOCK" 2>/dev/null && printf '%s\n' "$$" >"$LOCK/pid"
+
+log "starting AI-OS desktop (runtime=$REPO python=$PY)"
+
+case "$REPO" in
+  "$HOME"/Desktop/*)
+    log "WARNING: the runtime is inside ~/Desktop; macOS will ask for Desktop folder access."
+    log "         Re-run Install AI-OS.command to install the runtime to ~/AI-OS/app."
+    ;;
+esac
+
+ARGS=(--config "$REPO/config/jarvis.yaml" --voice-log "$VOICE_LOG" --app-log "$APP_LOG")
+if [ "${AIOS_NO_WAKE:-0}" = "1" ]; then
+  ARGS+=(--no-wake)
+fi
+
+# macOS attributes a LaunchServices-launched process to the bundle
+# (com.dipesh.aios), but a script bundle can never hold the Microphone grant:
+# the grant lives on the interpreter's path (python3.12). Dropping the bundle
+# identity before exec lets TCC fall back to the binary that actually opens the
+# device, which is the entry Dipesh can see and switch on in System Settings.
+unset __CFBundleIdentifier __CFBundleName __CFBundleDisplayName 2>/dev/null || true
+
+# exec: the desktop process replaces this shell, so Dock shows one app and
+# SIGTERM from a Dock quit reaches the window directly.
+exec "$PY" -m jarvis.cli desktop "${ARGS[@]}"

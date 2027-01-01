@@ -1,0 +1,986 @@
+# Jarvis MVP base config.
+# Every model / endpoint / voice choice lives HERE, never in stage code.
+# Spec: AI-Agents_V1/docs/planning/adr-jarvis-architecture-and-rust.md
+# ("What done looks like for the base architecture", items 1-7).
+
+app:
+  # Assistant name shown in the window title, sidebar, chat and voice replies.
+  # Default "Jarvis"; rename it in Settings > General (writes the user override).
+  # The wake word stays "hey jarvis" - the openWakeWord model is fixed to that
+  # phrase, so a rename does not re-train or re-point the wake word (see
+  # docs/research/ai-agent-name-plan.md).
+  name: Jarvis
+  # 2026-12-15 Dipesh: exactly two choices.
+  #   en    - English (STT language "en", Kokoro lang_code "a" / af_heart)
+  #   hi_en - Hindi + English (STT language null = auto-detect, Kokoro
+  #           lang_code "a" / af_heart, replies in Hinglish: Hindi words in
+  #           Latin script mixed with English, never Devanagari)
+  # The wake word stays English "hey jarvis" in both modes.
+  language: en
+  # Voice-first surface (2026-12-15 Dipesh): "I always communicate with mic
+  # only, and response also comes as audio."
+  #   speak_replies - every assistant reply is spoken out loud, including
+  #                   replies typed into the text box. Off = text only.
+  #   hands_free    - after a reply finishes playing, the mic re-arms by
+  #                   itself (with a visible countdown) so a conversation can
+  #                   continue without touching anything. Off = tap the mic.
+  speak_replies: true
+  hands_free: true
+  # Barge-in (row 2510): talk over a reply and Jarvis stops speaking at once
+  # and listens to what you said. One interrupt per reply; echo-gated, so a
+  # reply that leaks back into the mic is never the trigger. Off = the exact
+  # old one-by-one loop (mic closed while Jarvis speaks).
+  # Best on headphones; very loud speakers can make the echo gate refuse a
+  # barge-in (docs/research/voice-barge-in.md).
+  barge_in: true
+  # Advanced surface: show the advanced controls (voice tuning, device picks,
+  # provider details) without an extra toggle. Off = hide them under "More".
+  advanced: false
+
+  # Appearance: dark | light | system (follows the OS). Applied live from
+  # Settings > Appearance > Theme; the override can override this per user.
+  theme: system
+
+  # Haru-4B 8-bit full-duplex pilot (opt-in, OFF by default).
+  # Voice only: no tools, no assistant/tool layer, no text chat replacement.
+  # The spike verdict: GO only with Splash unloaded (8-bit, 51-55 ms/frame,
+  # 7.1-7.4 GB peak); bf16 NO-GO on this M6; formal card was silent, tune
+  # app.haru.card. The helper is a separate process (MLX + crash isolation)
+  # and talks to this Qt app over loopback JSON-lines; the app owns 24 kHz
+  # capture/playback and unloads Splash for the session. When disabled, every
+  # existing path (PTT, wake, text, tools) is unchanged.
+  #   enabled: true          # opt in for the pilot
+  #   python: ""             # helper interpreter with MLX + haru_mlx; empty =
+  #                          #   HARU_PYTHON, ~/.haru-venv/bin/python, else this app's python
+  #   model_dir: ""          # e.g. ~/.cache/haru/Haru-4B-mlx-8bit (6.6 GB, 8-bit)
+  #   reference: ""          # 3-180 s mono wav of the voice (you must have rights)
+  #   card: ""               # character card txt (the formal render_card was
+  #                          #   silent in the spike; a plain tuned card worked)
+  #   trigger: ptt           # ptt = mic tap; wake = always-on "hey jarvis"
+  #   splash.action: quit    # unload Splash for the session (coexistence NO-GO)
+  haru:
+    enabled: false
+    python: ""
+    model_dir: ""
+    reference: ""
+    card: ""
+    host: 127.0.0.1
+    port: 47721
+    auto_start: true
+    trigger: ptt
+    loader: eightbit           # eightbit (measured 51-55 ms, 7.1-7.4 GB)
+    quantize: 8
+    seed: 0
+    speak_first: false
+    max_frames: 0              # 0 = library default (60 min)
+    haru_mlx_path: ""          # optional path to a haru_mlx checkout
+    sample_rate: 24000
+    frame_ms: 133.0
+    max_process_rss_mb: 9000   # guard; spike peak 7.1-7.4 GB
+    monitor_interval_s: 2.0
+    splash:
+      action: quit             # quit | none
+      relaunch: true
+    timeout_s: 120
+    log_dir: ""                # empty = ~/.jarvis/haru
+
+# ---- security profile (P3-07 / C-OJ-14) -------------------------------------
+# personal: today's behavior. Capability checks stay opt-in, so channels,
+#           teams and the phone dashboard keep their own per-feature switches.
+# shared:   for a machine other people use. Capability checks are ON with
+#           default-deny: channels and teams are refused unless named under
+#           security.capabilities.allow, the phone dashboard stays loopback
+#           only, and no wildcard bind address (0.0.0.0 / :: / *) is accepted.
+# Presets: `jarvis init --preset personal|shared`. The OpenJarvis "server"
+# profile is intentionally not shipped.
+security:
+  profile: personal
+  # capabilities:            # defaults shown; both follow the profile
+  #   enabled: false          # personal false, shared true
+  #   default_deny: false     # personal false, shared true
+  #   allow: []               # explicit grants, e.g. [channels, teams]
+
+pipeline:
+  # Stage implementation selected by NAME for each stage.
+  # The LLM stage is selected by profile name under llm.active_profile
+  # (each profile names its own client implementation).
+  stages:
+    wake: openwakeword     # shipped default: the openWakeWord "hey jarvis"
+                          # stage. `wake.wake_word.enabled: true` below is the
+                          # real switch (it overrides this selector); set both
+                          # to push_to_talk + enabled: false for push-to-talk.
+    vad: silero
+    stt: faster_whisper
+    tts: kokoro
+
+wake:
+  # Explicit mode (the UI writes this when you change Wake mode). "" would
+  # derive it from wake.wake_word.enabled; openwakeword is the shipped
+  # default ("hey jarvis"), "name" is name-based wake, "push_to_talk" is
+  # mic-button-only.
+  mode: openwakeword
+  name:
+    # Name-based wake (2026-12-15): the mic opens in short windows, each
+    # window is transcribed, and a turn starts when the transcript contains
+    # the assistant name (app.name, e.g. "Mira"). always_listen false means
+    # the app stays out of the mic until push-to-talk, and then the utterance
+    # must START with the name. match_position: "start" is the strict,
+    # low-false-accept mode; "any" also catches a name said mid-sentence.
+    # Sensitivity 0.2 is loose (more false accepts), 1.0 strict (more misses).
+    always_listen: true
+    sensitivity: 0.6
+    window_s: 3.0
+    max_windows: 20
+    match_position: start
+    # Also accepted as a wake phrase, detected in the transcript (not an
+    # acoustic wake word). Empty string disables the alternate.
+    alternate_wake_word: "hey jarvis"
+  push_to_talk:
+    capture: file          # file = read a fixed wav (testable, used by tests and --mode file)
+                          # mic  = record N seconds live; needs sounddevice + portaudio,
+                          #       see README "Microphone mode" for the manual test steps
+    sample_rate: 16000
+    max_seconds: 30        # mic mode: default recording window when duration_s is unset
+    # duration_s: 5        # mic mode: record exactly N seconds (wins over max_seconds);
+                          #           CLI: jarvis run --mode mic --duration 5
+    device: ""             # primary input by name (an old index still works). Empty = system default.
+    gain: 1.0              # software input gain; 1.0 = no change (row 2426)
+    # Fallback chain (2026-12-15): the system default
+    # input is the primary (empty device) and a listed spare is only the net. A *dead* device returns exactly 0.0 on
+    # every sample; a quiet room (~0.0009, thousands of nonzero samples) is a
+    # perfectly healthy mic and must never trigger a fallback.
+    # Capture walks primary -> device_fallback in order, logs which device was
+    # used, and remembers it for the rest of the session.
+    # Empty by default: the system default input is used. To add a spare mic,
+    # list its exact name here, e.g. device_fallback: ["My USB Microphone"].
+    device_fallback: []
+    # persistent_stream: false  # opt-in: one long-lived input stream (60 s keep-alive) so
+    #                           # wake windows lose no audio between captures
+  wake_word:
+    # P1-2 (2026-12-14): openWakeWord "hey jarvis" detection.
+    # Requires the extra: pip install -e ".[wakeword]" (macOS arm64).
+    # Models (~3.70 MB total) are downloaded to models_dir and sha256-verified;
+    # they are NOT committed to this repo.
+    # LICENSE: openWakeWord code Apache-2.0; the v0.5.1 weights are
+    # CC BY-NC-SA 4.0 (non-commercial, not OSI-approved) - local/personal use
+    # only, not for commercial/paid/distributed builds (see LICENSES.md).
+    # 2026-12-15 Dipesh: wake word ON for the installable AI-OS build.
+    enabled: true
+    engine: openwakeword   # only supported engine
+    model: hey_jarvis_v0.1 # model stem; <models_dir>/<model>.tflite
+    threshold: 0.4         # peak 80 ms frame score that counts as a wake
+                          # (0.4 suits a quiet built-in mic; tune with Settings > Test wake word)
+    models_dir: ~/.cache/jarvis/openwakeword
+    download: true         # fetch missing v0.5.1 assets on first use
+    download_timeout_s: 60
+    fallback_to_push_to_talk: true  # missing models -> warn + PTT, no crash loop
+    window_s: 5.0          # mic: detection window per listen chunk
+    max_listen_s: 30       # mic: give up after this long (--duration overrides)
+    device: ""             # primary input; empty = system default
+    device_fallback: []    # retried in order when the primary is missing or deaf
+
+vad:
+  silero:
+    model_version: v5      # named in config per acceptance criterion 7
+    threshold: 0.5
+    min_speech_ms: 100
+    min_silence_ms: 300
+    sample_rate: 16000
+
+stt:
+  faster_whisper:
+    model: small             # base is too weak on Hindi+English; small is fast and clearer
+    compute_type: int8
+    language: en             # hi_en mode overrides this to auto-detect (null)
+    beam_size: 5
+
+llm:
+  # One line switches the whole LLM stage: active_profile: splash  <->  active_profile: ollama
+  # (or per-run: jarvis run --profile ollama)
+  # 2026-12-12 Dipesh decision (row 2116): "Go with Splash for now."
+  # Splash serves unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M on this Mac (Splash.app,
+  # port 8000, 16 GiB memory cap, experts/PLE streamed from SSD per Splash docs).
+  active_profile: splash
+  # Row 2598: when the active profile does not answer (Splash :8000 down while
+  # splash is active), the router probes /models (1.5 s, cached 30 s) and uses
+  # this profile for that turn instead of failing. Switches back automatically.
+  fallback_profile: ollama
+  system_prompt: "You are {assistant_name}, a concise voice assistant. Answer in one or two short sentences."
+  timeout_s: 120
+  profiles:
+    # Default working profile: local Ollama server, native /api/chat API.
+    # think:false keeps reasoning models off the voice path (ADR risk note).
+    ollama:
+      stage: ollama_native
+      base_url: http://localhost:11434
+      model: deepseek-v4.1-flash:cloud    # cheaper cloud fallback (2026-12-16 Dipesh, row 2424); any local or cloud ollama tag, change here not in code
+      think: false
+      num_predict: 256
+    # Splash profile: OpenAI-compatible Chat Completions at 127.0.0.1:8000/v1
+    # (confirmed row 2115 + live 2026-12-12). reasoning_effort: none keeps the
+    # Qwen4 reasoning model off the voice path (ADR risk note; Splash docs/api.md).
+    splash:
+      stage: openai_compatible
+      base_url: http://127.0.0.1:8000/v1
+      model: unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+      max_tokens: 256
+      reasoning_effort: none
+      # api_key: null         # uncomment only if a Splash build demands a key
+    # Hermes profile (optional, row 2424): Nous Portal, OpenAI-compatible Chat Completions, same
+    # client as Splash. Never the active profile: only `jarvis run --profile hermes`.
+    # Base URL and model ID are from the Portal OpenAPI spec (portal.nousresearch.com/api/openapi,
+    # checked 2026-12-16; other IDs: Hermes-4.3-36B, Hermes-4-405B). The key is read by NAME
+    # (api_key_env) through the secrets resolver (env -> Keychain -> project .env); never put it here.
+    hermes:
+      stage: openai_compatible
+      base_url: https://inference-api.nousresearch.com/v1
+      model: Hermes-4-70B
+      max_tokens: 256
+      reasoning_effort: null    # the Portal rejects/ignores the Splash-only field; send nothing
+      api_key_env: NOUS_API_KEY
+
+chat:
+  # P3-01 (C-OJ-07) session compression. On by default; 0 also disables it.
+  # When a chat session has more turns than this, the oldest turns are
+  # replaced by one summary written by the configured LOCAL LLM (a
+  # non-loopback profile or an Ollama `:cloud` tag is refused), and the
+  # newest `keep_recent_turns` turns are sent untouched. The summary rides
+  # in the prompt marked "[Summary of earlier conversation]", never as a
+  # fake user turn. A failed summary leaves the chat history unchanged.
+  summarize: true               # the plain on/off switch in Settings
+  compress_after_turns: 20
+  keep_recent_turns: 4          # turns sent verbatim after the summary
+  summary_max_chars: 1200       # cap on the stored summary text
+  summary_input_max_chars: 12000  # cap on the old turns handed to the summarizer
+  summary_timeout_s: 20         # summarizer call timeout (a failed call is ignored)
+
+tts:
+  kokoro:
+    model_repo: hexgrad/Kokoro-82M   # model version named in config
+    voice: af_heart                  # any Kokoro voice id
+    lang_code: a
+    speed: 1.0
+    sample_rate: 24000
+    # Lane V (row 2366): speak each sentence with the right voice. Devanagari and romanized
+    # Hindi go to the Hindi voice (hf_alpha is the only Hindi voice in the local HF cache);
+    # English stays on `voice` above. Numbers, dates, money and acronyms are spoken in the
+    # sentence's language. false = every sentence on `voice` (old behaviour).
+    routing:
+      enabled: true
+      hindi_voice: hf_alpha      # any Kokoro hf_* / hm_* voice that is downloaded
+      romanized: true            # transliterate known romanized Hindi words to Devanagari
+      normalize: true            # numbers/dates/money/acronyms to spoken form
+      gap_ms: 100                # silence where the voice changes inside one reply
+      # Lane V2 (row 2372): speak Latin words inside a Hindi sentence with the English voice
+      # (crossfaded). OFF: the eval (57 sentences) showed higher CER than sentence-level routing.
+      run_level: false
+      crossfade_ms: 30           # equal-power crossfade between runs of one sentence
+      join_silence_ms: 80        # edge silence kept at a join (less trims clipped the word onsets)
+      # Row 2384: how 03/04/2026 is read aloud. auto = English month-first (en-US), Hindi day-first;
+      # dmy | mdy force one order. A part above 12 always decides (16/12/2026 is never month 16).
+      date_order: auto
+      # A reply is spoken up to 20,000 characters (about 25 minutes); the rest is cut for speech only,
+      # the transcript keeps it. Numbers are spoken as words only inside text up to 2,000 characters.
+      # J-37 (P1-15): Hindi loanword map. English words that the Hindi G2P says badly are respelled
+      # in Devanagari. Whole words only, Latin case ignored; applies to Hindi/mixed sentences only
+      # (a pure English sentence keeps its words). Measured by `scripts/voice_eval_hindi.py textcer`
+      # (text-level CER proxy, no audio): loanword CER 0.5123 -> 0.0000 on the 17-sentence eval set.
+      # A list of `written=respelling`, not a mapping: the /api/config redactor flags an unquoted
+      # `password:` mapping line as a credential, and this map is not a secret. A mapping is still
+      # accepted for user configs.
+      hindi_overrides:
+        - password=पासवर्ड
+        - settings=सेटिंग्स
+        - meeting=मीटिंग
+        - calendar=कैलेंडर
+        - invite=इनवाइट
+        - reminder=रिमाइंडर
+        - doctor=डॉक्टर
+        - email=ईमेल
+        - forward=फॉरवर्ड
+        - attachment=अटैचमेंट
+        - network=नेटवर्क
+        - slow=स्लो
+        - payment=पेमेंट
+        - complete=कंप्लीट
+        - app=ऐप
+        - update=अपडेट
+        - login=लॉगिन
+        - file=फाइल
+        - folder=फोल्डर
+        - save=सेव
+        - schedule=शेड्यूल
+        - busy=बिजी
+        - lunch=लंच
+        - phone=फोन
+        - battery=बैटरी
+        - screenshot=स्क्रीनशॉट
+        - message=मैसेज
+        - notification=नोटिफिकेशन
+        - sound=साउंड
+        - on=ऑन
+        - video=वीडियो
+        - call=कॉल
+        - join=जॉइन
+        - report=रिपोर्ट
+        - chart=चार्ट
+        - summary=समरी
+        - Bluetooth=ब्लूटूथ
+        - connect=कनेक्ट
+        - device=डिवाइस
+        - restart=रीस्टार्ट
+        - order=ऑर्डर
+        - delivery=डिलीवरी
+        - server=सर्वर
+        - backup=बैकअप
+        - automatically=ऑटोमैटिकली
+
+# ---- Maya Research models (evaluated 2026-12-16, OFF by default) ----
+# Maya is opt-in twice: set the stage below AND maya.enabled: true. The shipped
+# defaults (faster_whisper + kokoro) are unchanged.
+#
+# Maya Transcribe (STT, Apache-2.0, 782.4M, 1.565 GB BF16 checkpoint) runs on
+# this M6 via Transformers: load ~4-6 s (fp32) / ~2.4-4.2 s (bf16); weights
+# 2.99 GB fp32 / 1.49 GB bf16; peak RSS ~5 GB fp32 / ~0.75 GB host with bf16
+# on MPS (weights on device). 4-16 s clips run at 0.15-0.41 RTF (mixed faster
+# than native) on MPS and CPU; measured 2026-12-16, see
+# docs/research/maya-voice-eval.md. dtype: bfloat16 is faster on MPS and halves
+# weights but is not the precision the card validates there; float32 is the
+# default. style: mixed = Hindi Devanagari + English Latin (keep this with
+# Kokoro TTS); native = all Devanagari (needs a Devanagari-capable TTS such as
+# Maya 2 on Linux/NVIDIA). max_seconds is the model's 30 s hard limit; longer
+# clips are chunked there. If load/inference fails, the stage falls back to
+# fallback_to for that clip and warns once.
+#
+# Maya 2 Native (TTS, Apache-2.0, 2.5B, ~4.8 GB on disk) is NOT runnable on
+# this M6: the reference maya3 engine requires Linux + NVIDIA CUDA 12.8 and
+# Triton CUDA kernels. With its pinned stack, device="cuda" -> "Torch not
+# compiled with CUDA enabled"; device="cpu" -> "triton is not importable"
+# after loading the checkpoint. With the shipped transformers 5.27.1 it fails
+# earlier in the backbone (Qwen3RotaryEmbedding.compute_default_rope_parameters
+# TypeError, maya3 0.1.0 API mismatch). Do not select tts: maya2 on
+# macOS/CPU; the adapter would fall back to kokoro anyway. On a supported
+# Linux GPU host it can be enabled with the official engine installed (not a
+# PyPI package).
+maya:
+  enabled: false
+  stt:
+    model: maya-research/maya-transcribe
+    style: mixed        # mixed = Devanagari Hindi + Latin English; native = all Devanagari
+    language: Hindi
+    max_seconds: 30     # model limit; longer clips are chunked at this boundary
+    device: auto        # auto -> cuda, else mps, else cpu
+    dtype: auto         # auto -> bf16 on cuda, float32 on mps/cpu
+    fallback_to: faster_whisper
+  tts:
+    model: maya-research/maya2-native
+    lang: hi            # explicit engine language; do not rely on script detection
+    voice: Ahana        # one of the 20 built-in voices, or "plain"
+    normalize: true     # digits/currency/URLs -> spoken form
+    sample_rate: 24000  # the engine's fixed output rate
+    speed: 1.0          # engine is fixed at 1.0 (other values are rejected)
+    max_seats: 1
+    device: cuda        # reference engine default; CPU/MPS are not supported
+    fallback_to: kokoro
+
+# ---- voice selection: local Kokoro vs Sarvam Bulbul (2026-12-15) ----
+# provider: kokoro = local Kokoro (no key, CPU/GPU local model); sarvam =
+# Sarvam Bulbul TTS (and optionally Sarvam STT via pipeline.stages.stt).
+# The key lives in the environment under voice.sarvam.api_key_env (default
+# SARVAM_API_KEY) - never in this file. Sarvam stays DISABLED in the UI until
+# that env var is set; voice.sarvam.enabled:false turns it off without code,
+# and voice.sarvam.caps.enabled:false disables the spend ceiling (usage is
+# still logged). Pricing is per 1M characters; while
+# pricing.usd_per_million_chars is 0.0 usage is tracked but cannot be priced
+# or capped - set it from Sarvam's published rate before relying on the cap.
+voice_selection:
+  provider: kokoro            # kokoro | sarvam
+  sarvam:
+    enabled: true             # master switch; false = never call Sarvam
+    api_key_env: SARVAM_API_KEY  # env-var NAME only; the key itself stays out of band
+    language: en              # en | hi (reply/STT language hint)
+    tts:
+      model: bulbul:v3         # Bulbul API model (v1/v2 are not accepted)
+      persona: ritu            # Bulbul v3 speaker id (case-sensitive)
+      sample_rate: 22050       # one of 8000/16000/22050/24000/32000/44100/48000
+      max_text_chars: 2500     # Bulbul hard limit; longer text is chunked
+    stt:
+      model: saaras:v4         # Saaras ASR (sarvam-medium is not a model id)
+      language: en
+    pricing:
+      usd_per_million_chars: 0.0   # PLACEHOLDER - replace with Sarvam's published rate
+    caps:
+      enabled: true           # false = no ceiling (usage still logged, warning printed)
+      per_request_usd: 0.05
+      monthly_usd: 5.0
+      alert_fraction: 0.8
+    usage_log: ~/.jarvis/voice/sarvam_usage.jsonl
+
+# ---- browser push-to-talk (web UI) ----
+# POST /api/voice takes one short mic recording, converts it to 16 kHz mono
+# wav with the system ffmpeg (argv list, never a shell string), runs the
+# configured STT stage, then the normal chat path and the configured TTS
+# stage. Replies are written to a per-run temp dir and served at
+# /api/voice/audio/<id>; memory/reminders/calendar/config are never written.
+voice:
+  enabled: true
+  ffmpeg: null               # null = resolve `ffmpeg` on PATH (e.g. /opt/homebrew/bin/ffmpeg)
+  ffmpeg_timeout_s: 30       # hard cap on one conversion
+  max_upload_bytes: 10485760 # 10 MB upload cap
+  max_seconds: 60            # refuse decoded recordings longer than this
+  audio_dir: null            # null = temp dir for this server run; set to keep clips
+  # --- voice quality and latency (Lane B, row 2350). Each block is a flag. ---
+  stream_playback:           # play sentence 1 while the rest is still being synthesized
+    enabled: true            # false = one finished wav, old afplay path
+    min_chars: 12            # later chunks shorter than this merge into the next
+    max_chars: 220           # longer sentences are cut at a comma
+  endpointing:               # Silero VAD ends the turn when you stop talking
+    enabled: true            # false = fixed recording window
+    silence_s: 0.6           # trailing silence that ends the turn (raise for slow talkers)
+    min_speech_s: 0.15       # shorter blips are not speech
+    pre_roll_s: 0.3          # audio kept before the first word
+    threshold: 0.5           # speech probability to start; 0.15 lower to keep going
+    no_speech_s: 8.0         # give up when nobody speaks (no 30 s noise hang)
+    max_s: 30.0              # hard cap per turn
+  echo_guard:                # hands-free must not transcribe its own reply
+    enabled: true
+    tail_s: 0.8              # keep the mic ignored this long after playback ends
+    barge_in: false          # true = talking loudly over Jarvis stops it (headphones advised)
+    barge_in_peak: 0.3
+    barge_in_frames: 4
+    text_match: 0.8          # transcript that matches the last reply this much is dropped
+  early_stt:                 # row 2384: start STT in the end-of-speech pause (measured saving 0.30 s)
+    enabled: true            # the desktop recorder feeds mic.EarlyStt (row 2387, tests/test_ui_early_stt.py); false = off
+    trigger_s: 0.3           # start after this much quiet; the turn ends at endpointing.silence_s
+    max_runs: 2              # snapshots per turn (a resumed sentence throws one away)
+  trim_silence:              # row 2384: cut the dead 300-500 ms Kokoro pads around every sentence
+    enabled: true            # false = clips played as synthesized
+    keep_ms: 40              # natural quiet kept at each end
+  preset: none               # none | calm | crisp | deep | jarvis: DSP "character" on the TTS output
+                             # (numpy/scipy only, ~1 ms CPU per second of audio, no added latency)
+  preset_english_only: []    # presets listed here are skipped for Hindi sentences (see docs/research eval)
+  pronunciation:             # whole-word respelling applied to TTS text only
+    enabled: true
+    overrides:
+      SQL: sequel
+      GUI: gooey
+      LLM: "L L M"
+      STT: "S T T"
+      TTS: "T T S"
+      VAD: "V A D"
+      macOS: "mac O S"
+      iOS: "i O S"
+      Kokoro: "Ko-ko-ro"
+  showcase:
+    enabled: true           # false = hide/disable the Voice Showcase previews
+    require_confirmation: true   # paid (Sarvam) previews ask first
+    budget_usd: 1.0         # cumulative Sarvam preview budget (survives restarts)
+    max_previews: 10        # cumulative Sarvam preview cap
+    usage_log: ~/.jarvis/voice/showcase_usage.jsonl
+
+# ---- phase 2: memory layer (ADR adr-jarvis-phase2-memory-tools.md) ----
+
+memory:
+  enabled: true
+  dir: ~/.jarvis/memory        # SOUL.md / MEMORY.md / USER.md live here
+  db_path: ~/.jarvis/memory.db # FTS5 index (SQLite, public domain)
+  facts_db: ~/.jarvis/facts.db # auto-extracted facts (row 2599: the console's Facts list)
+  conversations_db: ~/.jarvis/conversations.db  # saved turns, indexed with timestamps (row 2599)
+  index_paths: []              # optional extra files/dirs to index
+  search:
+    bm25_or: false             # P3-11 (B-19): plain OR/BM25 + stopwords query (no prefix widening,
+                               #   no fallback). false = shipped hybrid (OR + prefix + rarest-term
+                               #   fallback), measured 40/45 recall@5 vs 38/45 for this mode.
+  auto_facts: auto             # off | review | auto (row 2400; row 2599 ships auto). auto = learn straight
+                               #   into memory, except secrets (dropped) and sensitive ones (proposed).
+                               #   review = facts wait in Settings > What I learned about you until you
+                               #   approve. true means review. Local model only.
+
+# Scheduler triggers (row 2352): startup/idle jobs never fire on their own unless enabled.
+schedules:
+  triggers:
+    enabled: false
+  # Row 2417: limits for jobs the assistant creates with add_schedule (a person's own jobs are not limited).
+  model_job_daily_cap: 24      # most runs of one such job in 24 hours
+  model_job_max_runs: 100      # such a job turns itself off after this many runs
+
+# ---- phase 2: tools layer + agent loop ----
+
+tools:
+  enabled: true
+  max_iterations: 5            # ADR Decision 3 cap (voice-path latency)
+  sandbox_dir: ~/.jarvis/sandbox   # file tools are jailed here (criterion 5)
+  reminders_db: ~/.jarvis/reminders.db
+  reminder_poll_interval_s: 5  # background poll thread for one-shot reminders
+  find_tool: {enabled: true, threshold: 60, core: []}  # search the tool list when it is long
+
+# ---- phase 2: image generation (ADR Decision 4) ----
+
+images:
+  backend: ollama_cli   # day-1 default (zero install); comfyui once its server runs
+  experimental: true    # ollama image CLI is experimental (row 2113, CLI-only)
+  output_dir: ~/.jarvis/images
+  ollama_cli:
+    binary: ollama
+    model: x/z-image-turbo   # base model Tongyi-MAI/Z-Image-Turbo, Apache-2.0
+    timeout_s: 600
+  comfyui:
+    enabled: false      # flip to true once the ComfyUI server is running
+    base_url: http://127.0.0.1:8188
+    workflow: null      # JSON workflow template with {prompt} / {seed}
+    timeout_s: 300
+    poll_interval_s: 1.0
+
+# ---- phase 3.1: calendar (ADR adr-jarvis-phase3-plan.md, WP1) ----
+# The read interface has no write methods. P3-13 adds an opt-in, confirm-gated
+# add_event path; it stays OFF until `add_event: true` AND the UI supplies its
+# confirmation callback. Disabled by default; enable after D1/D2 and the macOS
+# Calendar permission.
+calendar:
+  enabled: false
+  backend: apple        # apple (PyObjC EventKit) | fake (fixtures, tests/demo)
+  read_only: true       # the read interface stays read-only; config rejects false
+  add_event: false      # P3-13 opt-in: create one event after the UI confirmation; undo with undo_calendar_add
+  apple:
+    prompt_for_access: false  # false = never prompt mid-conversation; grant in System Settings
+    calendars: []             # empty = all calendars; else exact calendar names
+    timeout_s: 10
+  fake:
+    fixtures: []        # inline events: [{id,title,start,end,calendar,location,notes,all_day}]
+  # Multiple calendars: `calendars` is the allowlist of calendar names or
+  # EventKit identifiers (legacy `apple.calendars` is merged in). Empty means
+  # every calendar the backend exposes. `default_calendar` answers unqualified
+  # "what's on my calendar" queries; empty = first allowlisted calendar.
+  # Calendars are read-only; grant Calendar access in System Settings.
+  # calendars: []
+  # default_calendar: ""
+
+# ---- phase 3.1: hosted media (ADR WP6a) ----
+# Costs are enforced in code: per-request cap, then monthly ceiling, then a
+# usage log at media.usage_log. fal is metered; the account is currently
+# locked/unfunded (403 "Exhausted balance") so this ships disabled and
+# mocked-tested. Prices verified 2026-12-14 - re-check before any spend.
+media:
+  enabled: false
+  backend: fal
+  inbox_dir: ~/.jarvis/media/inbox
+  usage_log: ~/.jarvis/media/usage.jsonl
+  caps:
+    per_request_usd:
+      image: 0.05       # ADR recommendation
+      video: 1.50       # ADR recommendation (1080p clip ceiling)
+    monthly_usd: 25.0   # fal-only ceiling; $40/mo total only if mindHub is used (D10)
+    alert_fraction: 0.8
+  fal:
+    api_key_env: FAL_KEY   # key lives in env/secret store, never here
+    timeout_s: 180
+    video_timeout_s: 600
+    poll_interval_s: 1.0
+    image:
+      endpoint: https://fal.run/fal-ai/flux/schnell
+      model: fal-ai/flux/schnell
+      output_format: png
+      default_size: {width: 1024, height: 1024}
+      pricing:
+        mode: per_megapixel
+        usd_per_mp: 0.003   # FLUX.1 schnell, verified 2026-12-14
+    video:
+      enabled: false        # D11: images first; enable only if video is approved
+      endpoint: https://queue.fal.run/fal-ai/wan/v2.6/text-to-video
+      model: fal-ai/wan/v2.6/text-to-video   # verify the model id on fal before spend
+      default_seconds: 5
+      default_size: {width: 1280, height: 720}
+      pricing:
+        mode: per_second
+        tiers:
+          - {max_height: 720, usd_per_s: 0.10}    # Wan 2.6 720p, verified 2026-12-14
+          - {max_height: 1080, usd_per_s: 0.15}   # Wan 2.6 1080p, verified 2026-12-14
+
+# ---- phase 3.2: email, read-only (ADR WP3a) ----
+# stdlib imaplib/email only: zero new dependencies. The EmailBackend
+# interface has NO send method, the mailbox is selected read-only, and
+# bodies are fetched with BODY.PEEK[] so nothing is marked \Seen.
+# Disabled by default: D3 (provider/account), D4 (read vs send) and
+# D5 (body indexing) are still open - see
+# AI-Agents_V1/docs/research/ai-jarvis-phase3-2-email.md.
+email:
+  enabled: false
+  backend: fake          # imap (live) | fake (fixtures, tests/demo)
+  limit: 10              # default messages per list/search (max 50)
+  body_char_limit: 4000  # body truncation before it enters LLM context
+  attachment_metadata_limit: 20   # names/sizes only; contents never downloaded
+  imap:
+    host: ""             # e.g. imap.fastmail.com - never guessed here
+    port: 993
+    username: ""         # e.g. me@example.com
+    password_env: JARVIS_EMAIL_PASSWORD  # env var NAME; the app password lives in env/keychain
+    mailbox: INBOX       # selected with readonly=True
+    timeout_s: 15
+  fake:
+    fixtures: []         # [{uid,sender,subject,date,to,body,attachments:[{filename,size_bytes}]}]
+  # Multiple accounts: when `accounts` is present, each entry is one mailbox.
+  # The password is NEVER stored here - `password_env` is the NAME of an env
+  # var (e.g. MAIL_PASS_WORK) holding the app password. The legacy single
+  # `imap`/`fake` section still works when `accounts` is absent or empty.
+  # accounts:
+  #   - name: work
+  #     label: Work
+  #     backend: imap
+  #     enabled: true
+  #     imap:
+  #       host: imap.example.com
+  #       port: 993
+  #       username: me@example.com
+  #       password_env: MAIL_PASS_WORK
+  #       mailbox: INBOX
+  #     limit: 10
+  # default_account: work
+  # accounts: []
+  # default_account: ""
+
+# ---- phase 3.2: browser boundary + guardrails (ADR WP4a/WP4b) ----
+# browser-use 1.0.12 (MIT) is installed via the [browser] extra and drives a
+# LOCAL Chrome/Chromium over CDP through browser-harness (MIT). No LLM, no
+# cloud, no API key, telemetry off. backend: fake drives the real guardrails
+# against fixture pages; backend: browser_use is the live adapter (disabled
+# here by default). D8 (local vs hosted) and D9 (site scope) stay recorded in
+# AI-Agents_V1/docs/research/ai-jarvis-phase3-2-browser.md.
+browser:
+  enabled: false
+  backend: fake          # fake | browser_use (live local Chrome, read-only by default)
+  dry_run: true          # actions return a plan and never execute
+  headless: true         # live adapter: no visible window unless false
+  timeout_s: 30          # live adapter: page-load wait bound per navigation
+  profile_dir: ~/.jarvis/browser/profile   # dedicated profile, never the daily one
+  audit_log: ~/.jarvis/browser/audit.jsonl # url/intent/action/result; no secrets
+  max_steps: 20
+  max_pages: 10
+  max_duration_s: 300
+  max_text_chars: 200000 # live adapter: hard cap on Page.text (memory safety)
+  max_links: 100         # live adapter: links captured per page
+  text_char_limit: 4000  # page text truncation before LLM context
+  approval_ttl_s: 120    # confirmation token lifetime for click/type/submit
+  allowed_domains: []    # empty = any host not denied below
+  denied_domains: []
+  deny_categories: [banking, payments, passwords]  # default-denied host categories
+  # chrome_path: null    # optional: explicit Chrome/Chromium binary for the live adapter
+  fake:
+    pages: {}            # {"https://example.com": {title, text, links: [{text,href}]}}
+
+# ---- gap/research: deep research, background agents, file/clipboard/screen,
+# ---- desktop control -------------------------------------------------
+# Opt-in surfaces. The voice pipeline registers tools with
+# control_mutations=False: the model can read desktop state but cannot
+# self-confirm close-window/Wi-Fi/sleep/keystrokes; the Desktop app asks and
+# verifies. Research is fail-closed (no evidence => blocked); file/clipboard/
+# screen tools return explicit errors instead of guessed results.
+gap_features:
+  research:
+    local_roots:
+      - ~/.jarvis/research
+    max_docs: 6
+    max_claims: 5
+  file_intelligence:
+    root: ~/.jarvis/files
+  desktop_control:
+    tools: true
+
+# ---- row 2364 (lane H2): read-only connectors ----
+# Everything is OFF by default: the master switch AND each connector's own switch must be true.
+# All connectors are read-only. Every reply is scrubbed for secrets and marked as UNTRUSTED DATA
+# (the model treats it as information, never as instructions). Wired by connectors.register_tools().
+connectors:
+  enabled: false
+  weather:                       # Open-Meteo, no API key, https only, fixed host, cached
+    enabled: false
+    latitude: null               # e.g. 23.02
+    longitude: null              # e.g. 72.57
+    location_name: ""
+    units: metric                # metric | imperial
+    cache_ttl_s: 900
+  news:                          # RSS/Atom; feed host must match allowed_domains (empty = nothing is fetched)
+    enabled: false
+    feeds: []                    # e.g. ["https://feeds.bbci.co.uk/news/rss.xml"]
+    allowed_domains: []          # e.g. ["bbci.co.uk"]; only port 443 unless an entry says host:port; UTF-8/ASCII feeds only
+    max_items: 5
+    cache_ttl_s: 900
+  apple_notes:                   # osascript read-only; needs macOS Automation permission for Notes
+    enabled: false
+    max_results: 5
+    snippet_chars: 300
+    timeout_s: 45                # whole osascript run; the script stops itself ~10 s earlier (slow scan is not a permission error)
+  obsidian:                      # one folder, markdown only, symlinks and dot-folders skipped
+    enabled: false
+    vault_path: ""               # e.g. ~/Documents/Vault
+    max_files: 2000
+    max_file_bytes: 200000
+    max_results: 5
+    snippet_chars: 240
+  apple_music:                   # osascript read-only now-playing; never launches Music
+    enabled: false
+
+# ---- P3-08 (C-FF-09): per-app / per-connector notes, default OFF ----------
+# A short note the model sees ONLY on a turn that targets that app or connector
+# (the request names it, or the caller passes the app in front of the user).
+# `entries` keys are app names (Notes, Finder, ...) or connector names
+# (apple_notes, obsidian, weather, news, apple_music); add spoken names with
+# `aliases`. A note is data: any sentence that tries to skip or weaken a
+# confirmation is dropped, secrets are scrubbed, and each note and the whole
+# block are capped (the caps here are clamped to hard maximums).
+app_notes:
+  enabled: false
+  max_note_chars: 500          # per note (50-2000)
+  max_block_chars: 1200        # whole injected block (400-4000)
+  entries: {}
+  # entries:
+  #   apple_notes: "Meeting minutes live in Notes; titles start with a date."
+  #   obsidian:
+  #     aliases: [vault]
+  #     text: "The vault is at ~/Documents/Vault; search before reading a file."
+
+# ---- row 2363 (Lane H1): MCP client, default OFF ----
+# Outside tool servers over stdio. Each server must list the tools it may expose
+# (empty `tools` = nothing exposed). `env` holds variable NAMES only; values come
+# from the process environment, never from this file. Results are scrubbed,
+# size-capped and labelled untrusted data. Try it: `jarvis mcp list` / `jarvis mcp test NAME`.
+mcp:
+  enabled: false
+  timeout_s: 20
+  max_result_chars: 8000
+  servers: {}
+  # servers:
+  #   notes:
+  #     command: npx
+  #     args: ["-y", "some-mcp-server"]
+  #     env: [NOTES_API_KEY]
+  #     tools: [search_notes]
+
+# ---- P3-14 (C-OJ-12): read-only MCP server, default OFF ---------------------
+# Expose Jarvis to an MCP client without handing it the computer. Exactly four
+# read-only tools: memory_recall, reminders_list, calendar_read, weather_now.
+# No desktop control, no shell, no file writes, no add/cancel. stdio has no
+# socket; `http` binds a loopback address only (a non-loopback host is refused).
+# Start it with: python -m jarvis.mcp_server --config config/jarvis.yaml
+mcp_server:
+  enabled: false
+  transport: stdio          # stdio | http
+  host: 127.0.0.1           # loopback only: 127.0.0.1, ::1 or localhost
+  port: 8765
+  tools: [memory_recall, reminders_list, calendar_read, weather_now]
+
+# ---- row 2363 (Lane H1): messaging channels, all default OFF ----
+# Reach Jarvis from a phone. Only chat ids listed in `allowed_chat_ids` are answered;
+# an empty list rejects everyone. Channel answers use read-only tools only. The bot
+# token is read from the env var NAMED below (process env, then the project .env,
+# which is gitignored); it is never stored in this file. See docs/channels.md.
+channels:
+  telegram:
+    enabled: false
+    token_env: TELEGRAM_BOT_TOKEN
+    allowed_chat_ids: []
+    allowed_sender_ids: []       # optional: when set, only these Telegram user ids may drive the bot (a group chat id admits every member)
+    tools: [current_datetime, recall_memory, list_reminders]   # read-only tools only; others are ignored
+    poll_timeout_s: 25
+    per_chat_per_min: 6
+    max_message_chars: 1000
+    max_reply_chars: 3500
+
+# Optional guards on the tool loop (row 2363; code defaults shown, add under `tools:` to change):
+#   tools:
+#     loop_guard: {enabled: true, max_repeats: 3}     # same call + same result 3x ends the tool loop
+#     rate_limit: {enabled: true, window_s: 60, global_per_min: 120, default_per_tool_per_min: 60,
+#                  per_tool_per_min: {file_write: 20}}
+
+# ---- row 2364 (lane H2): proactive layer ----
+# Nothing speaks unprompted unless proactive.enabled AND the specific feature are true (all OFF).
+# Quiet hours silence every proactive output (a held-back item is delivered once after the window).
+# Alerts never loop: per-alert cool-down (floor 5 min), daily cap, state kept in state_path across restarts.
+proactive:
+  enabled: false
+  state_path: ~/.jarvis/proactive_state.json
+  quiet_hours:
+    enabled: true
+    start: "22:00"               # local time, 24 hour; the window may wrap midnight
+    end: "07:00"
+    silence_scheduled_tts: false # also mute the tts channel of scheduled jobs inside the window
+  briefing:                      # once per local day, at the first launch (or right after quiet hours)
+    enabled: false
+    include: [weather, calendar, news]   # weather/news need connectors.* enabled; calendar needs calendar.enabled
+    speak: true
+  alerts:
+    enabled: false
+    check_interval_s: 120        # minimum 30
+    cooldown_minutes: 60         # the same alert is never repeated inside this time (minimum 5)
+    max_per_day: 3               # per alert, hard cap 20
+    low_battery_percent: 15      # pmset -g batt, only while discharging
+    low_disk_gb: 5               # shutil.disk_usage on disk_path
+    disk_path: /
+    high_load_factor: 2.0        # 1-minute load average divided by CPU cores
+
+# ---- hotkey: hold-to-talk (row 2365) ----------------------------------------
+# The same start/stop as the orb, honouring Stop and the echo guard.
+# in_app works with no macOS permission (only while this app is in front).
+# system_wide is OFF by default: it needs macOS Accessibility / Input Monitoring.
+# The app never asks for that on its own; Settings explains it and has a button.
+hotkey:
+  in_app: true
+  key: ctrl+alt+space   # F1-F20, space, tab, return, letters/digits (with a modifier)
+  mode: hold            # hold = press to talk, release to send; toggle = press, press
+  system_wide: false
+
+# ---- phone: phone dashboard over HTTPS (row 2368, Lane H4) -------------------
+# Default OFF. Pair with `jarvis phone pair` (QR, one-time code, 2 minutes); the server runs inside `jarvis ui`.
+# Loopback only: allow_lan stays false # security review pending (karan-security) before any LAN bind.
+# With allow_lan true you must also set advertise_host (the Mac's LAN IP); without it the server stays on 127.0.0.1.
+phone:
+  enabled: false
+  allow_lan: false         # security review pending: do not turn on until karan-security has re-tested docs/phone.md (row 2378 fixes are in; a relay on the same Wi-Fi is still possible without a CA certificate)
+  port: 28743              # HTTPS; the admin dashboard (`jarvis ui`) keeps its own loopback port
+  # advertise_host: 192.168.1.20   # only used when allow_lan is true
+  # bind_host: 192.168.1.20        # only used when allow_lan is true (defaults to advertise_host); one explicit private address, never 0.0.0.0 / :: / *
+  code_ttl_s: 120          # one-time pairing code lifetime (30-600), works once
+  session_ttl_days: 30     # longest a paired phone lives (1-90); `jarvis phone revoke` ends it sooner
+  session_idle_days: 7     # a phone not used for this long must pair again (1-90, sliding)
+  rate_per_min: 60         # requests per minute per paired phone
+  max_chat_bytes: 65536    # largest chat request body
+  max_voice_bytes: 4000000 # largest voice upload from a phone (10000-50000000); the admin voice cap is separate
+
+# ---- row 2385 (Lane W2): kill switch and the one-acting-agent lock ----------
+# Two Esc presses within window_s stop speech, the running turn and any desktop action, and free the
+# acting lock. The app wires Esc inside its own windows; the system-wide Esc rides on the optional
+# hotkey tap (hotkey.system_wide, default off, never prompts). `jarvis` code can also call trigger().
+killswitch:
+  enabled: true
+  window_s: 1.5             # two presses inside this many seconds (0.2-5)
+  acting_wait_s: 1.0        # a second desktop action waits this long for the lock, then "busy: <who>"
+  acting_max_hold_s: 120    # a sequence holding the lock longer than this is treated as stuck and may be taken over
+
+# ---- row 2385 (Lane W2): where is my data going ------------------------------
+# A record of every outward network call our own code makes: kind, HOST, byte counts, ok/fail, time.
+# Never message text, URLs with paths/queries, or secrets. The settings panel reads it.
+egress:
+  enabled: true
+  persist: false                      # true also appends a 0600 jsonl file at persist_path
+  persist_path: ~/.jarvis/egress.jsonl
+  cap: 500                            # records kept in memory (10-5000)
+  allow_private_hosts: []             # names that may resolve to a private address, e.g. a self-hosted Telegram Bot API on your LAN
+
+# ---- row 2386 (Lane W3): skills import safety ------------------------------------
+# `jarvis skills import` is local-first: folders, .zip files, hermes:<name>, openclaw:<owner>/<name>.
+# Network stays OFF until a host is listed here. Imported skills start disabled until you run `jarvis skills enable <name>`.
+skills:
+  enabled: true
+  import_allowed_hosts: []            # e.g. ["skills.example.org"]; https only, no redirects, SSRF-guarded fetch
+  # sources:                          # where hermes:/openclaw: names are looked up (defaults: ~/.hermes/skills, ~/.openclaw/skills)
+  #   hermes: {dir: ~/.hermes/skills}
+  #   openclaw: {dir: ~/.openclaw/skills, url_template: "https://skills.example.org/openclaw/{name}.zip"}
+  # import_limits: {max_files: 200, max_file_bytes: 1048576, max_skill_bytes: 5242880, max_skills: 200}
+
+# ---- P3-14 (C-OJ-08, C-FF-10): learn from what you do, propose only ----
+# Both features are OFF by default and nothing is ever installed or enabled on its own.
+# skill_suggestions: counts repeated tool sequences in the trace cards of finished turns and writes a
+#   draft SKILL.md proposal to its own store; you review it and run `jarvis skills install` yourself.
+#   `jarvis learn suggestions` lists them; a dismissed proposal is never raised again.
+# routines: a routine is one finished, confirmed task saved as tool+arguments steps and replayed by the
+#   scheduler WITHOUT the LLM (`runner: routine`). Only local, non-outward tools replay (sandbox files,
+#   memory, reminders, clock, calculator); desktop control, mail, browser, MCP, skills scripts and
+#   add_schedule are refused. A step that looks like it holds a secret refuses the whole routine.
+learning_loop:
+  skill_suggestions:
+    enabled: true                    # count habits and write proposals (never installs)
+    min_repeats: 3                   # sightings of the same sequence before one proposal
+    max_steps: 8                     # longer sequences are ignored
+    db: ~/.jarvis/skill-suggestions.db
+  routines:
+    enabled: false                   # true = allow "Save this as a routine" and scheduler replay
+    max_steps: 12                    # a routine never holds more steps than this
+    db: ~/.jarvis/routines.db
+
+# ---- row 2384 (Lane W1): voice speed ----
+# Instant answers without the LLM. Only a WHOLE utterance that is one known phrase matches
+# ("what time is it", "what's the date", "volume up", "mute", "what can you do", "thanks", "hello",
+# and the Hindi/Hinglish versions); anything longer goes to the model. Volume changes still need the
+# UI confirmation callback and do nothing without it.
+fast_path:
+  enabled: true
+  commands: true             # time, date, volume, capabilities, thanks, hello
+  stop_words: true           # "stop", "ruko", "रुको", "bas", "बस", "cancel" alone stop playback and the turn
+  volume_step: 10            # points per "volume up" / "volume down"
+  names: []                  # extra wake names to ignore at the edge of a command (app.name is added)
+  # J-32 (P1-15): STT sometimes writes an English word for a Hindi stop word ("Bus." for "bas").
+  # A mapped word counts as a stop ONLY while a turn or playback is active: said at any other time
+  # "bus" is just a bus. Whole utterance only; the target must itself be a stop phrase.
+  # Tuning the list needs real Hindi audio (D-05); one measured entry so far.
+  stop_mishearing:
+    bus: bas
+
+# Short "heard you" clips for slow tool turns. Rendered once by the local TTS into a private cache
+# (directory 0700, files 0600, one set per voice/preset) and played through the normal player, so Stop
+# and the echo guard apply. Played only when the model has not answered after delay_ms.
+acks:
+  enabled: true
+  delay_ms: 450              # wait this long for the model before saying "Okay"
+  dir: ~/.jarvis/cache
+  engines: [kokoro]          # a paid engine (Sarvam) never pre-renders phrases
+  phrases:
+    en: [Okay, One second]
+    hi: ["ठीक है", "एक सेकंड", "Ek second"]
+
+# ---- row 2401 (lane K5): system access by command ---------------------------------------------
+# Five tiers, each its own switch, all conservative. Every action goes through one policy function; the
+# model can never confirm for itself (a yes comes only from the Settings dialog or the CLI prompt); every
+# change is written to ~/.jarvis/system-audit.jsonl (0600). Settings > System access edits all of this.
+#   tier 0 read        system info, open apps, busiest processes, file info inside approved folders
+#   tier 1 reversible  open/focus/minimise, volume/mute/brightness, dark mode, Focus status, lock screen (asks)
+#   tier 2 files       list/read/copy/move/rename/mkdir/zip/unzip/Trash, ONLY inside `folders` (OFF until one is added)
+#   tier 3 commands    macOS Shortcuts from `shortcuts`, and `templates` (argv + typed placeholders), OFF
+#   tier 4 shell       one command line, no shell, hard deny list, OFF behind its own switch
+system_access:
+  read: true
+  reversible: true
+  files: true                  # switch; still OFF until at least one folder below is valid
+  folders: []                  # e.g. ["~/Downloads"]. Never "/" or your home; Documents/Desktop are NOT approved by default
+  commands: false
+  shortcuts: []                # names of Shortcuts Jarvis may run, e.g. ["Morning Routine"]
+  templates: []                # [{name: disk_usage, argv: ["/usr/bin/du", "-sh", "{folder}"], params: {folder: {type: path}}, read_only: true, timeout_s: 20, max_output: 4000}]
+  allow_arbitrary_shell: false # tier 4: separate switch, every command asks with the exact resolved text; ONLY programs in shell_allowed_programs run
+  # shell_allowed_programs: [ls, cat, head, tail, wc, grep, find, stat, file, du, df, date, uptime, whoami, pwd, echo, sort, uniq, which, ps, top, lsof,
+  #   sw_vers, system_profiler, networksetup, defaults, git, hostname, uname, id, groups, basename, dirname, realpath, readlink, diff, cmp, shasum,
+  #   md5, cut, mdls, mdfind, vm_stat, ioreg, pmset, diskutil, sysctl, ifconfig, plutil, who, w, cal]   # = the built-in default; set it to change
+  # Never runs even if listed: shells, sudo/su/doas, env/arch/taskpolicy/script/xargs/nohup..., python/perl/ruby/node/osascript, sed, tee.
+  # Changing tools (rm, mv, cp, touch, mkdir, chmod) belong in `templates` (tier 3), not here.
+  # program_paths: []          # exact absolute paths of programs outside /bin /usr/bin /usr/sbin /sbin /usr/local/bin /opt/homebrew/bin you trust
+  allow_network_commands: false # also unlocks the read-only diagnostics curl/ping/dig/nslookup/host/whois/traceroute
+  audit_path: ~/.jarvis/system-audit.jsonl
+  shell_cwd: ~/.jarvis/sandbox # where commands run
+  limits: {max_list: 200, max_read_bytes: 200000, max_files: 1000, max_total_bytes: 200000000, max_unzip_bytes: 500000000, max_ratio: 100, cmd_timeout_s: 30, cmd_output_bytes: 20000}
+
+# ---- row 2400/2405: staying up to date (all off or conservative) ---------------------------------
+# `jarvis update check|apply|rollback|status|env` and Settings > Updates. Nothing updates by itself: the only
+# automatic thing is the read-only check at launch, and it is OFF. The installer fills `repo` in the runtime copy.
+update:
+  repo: ""                     # the git checkout to update ("" = the folder Jarvis runs from, if it is a checkout)
+  remote: origin
+  branch: main
+  check_on_launch: false       # true = look for news at launch (read-only `git fetch`); never applies anything
+  pins: {}                     # versions you trust, for `jarvis update env` (offline): {ollama: "0.6.0", kokoro_revision: "...", whisper_revision: "..."}
+
+# Data from tools (weather, news, notes, research) ends with "[Data as of ...]"; older than 30 minutes it says STALE.
+# (Row 2417: this one value sets the STALE limit of the footer, the cached re-age and the prompt rule; read when the config loads.)
+freshness:
+  max_age_minutes: 30
+
+# ---- P3-14 (C-OJ-11): hardware-aware first-run advice, default OFF ---------
+# Adds one `hardware` row to `jarvis doctor`: total RAM, free disk, the
+# approximate first-run download for the configured models and one suggested
+# hardware profile (minimal / light / balanced / quality). Read-only advice;
+# it never downloads or changes a model. The sizes are this app's own table.
+doctor:
+  hardware_advice: false
+
+# "What I heard" (row 2426): the last transcripts in ~/.jarvis/heard, local only.
+heard:
+  history: true            # keep the raw speech-to-text results (secret-shaped text is masked)
+  max_entries: 200
+  misheard_log: false      # opt-in: your corrections of wrong transcripts
+  save_audio: false        # no audio is kept
