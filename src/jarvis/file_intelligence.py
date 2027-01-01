@@ -560,7 +560,7 @@ def build_file_intelligence_tools(root: str | Path | None = None) -> list:
     a root, the user explicitly passes a path and only supported extensions
     are read.
     """
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     base = Path(root).expanduser().resolve() if root else None
 

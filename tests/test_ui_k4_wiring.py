@@ -10,7 +10,7 @@ pytest.importorskip("PySide6")
 
 from jarvis.ui.learned_panel import LearnedPanel  # noqa: E402
 from jarvis.ui.update_panel import UpdatePanel  # noqa: E402
-from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
+from test_desktop_qt import win, qapp, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 
 
 @pytest.fixture(autouse=True)

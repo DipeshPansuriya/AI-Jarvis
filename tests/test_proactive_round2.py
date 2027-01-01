@@ -11,7 +11,7 @@ import pytest
 from jarvis import proactive
 from jarvis.proactive import AlertCooldown, StateStore
 
-from tests.test_proactive import PM_BATT, PROVIDERS, at, make_engine
+from tests.test_proactive import PROVIDERS, at, make_engine
 
 UTC = timezone.utc
 

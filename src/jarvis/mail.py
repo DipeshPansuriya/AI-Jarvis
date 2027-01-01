@@ -1273,7 +1273,7 @@ def parse_search_date(value: str | None) -> date | None:
 def build_email_tools(backend: EmailBackend) -> list:
     """Read-only email tools: list, search, read (plus account inventory and
     per-account unread counts for multi-account backends). No send tool exists."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     multi_backend = backend if isinstance(backend, MultiEmailBackend) else None
     multi = multi_backend is not None

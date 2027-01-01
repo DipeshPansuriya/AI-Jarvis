@@ -6,7 +6,7 @@ import pytest
 from PySide6.QtWidgets import QLabel
 
 from jarvis.ui.notice import classify
-from test_desktop_qt import qapp, pump, win  # noqa: F401
+from test_desktop_qt import qapp, win  # noqa: F401
 
 DOWN = "chat failed: request to http://127.0.0.1:8000/v1/chat/completions failed: <urlopen error [Errno 61] Connection refused>"
 MIC = "PortAudioError: Error opening InputStream: Invalid number of channels [PaErrorCode -9998]"

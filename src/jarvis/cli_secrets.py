@@ -24,7 +24,7 @@ import json
 import os
 import sys
 
-from . import keychain, secrets
+from . import keychain, secret_check, secrets
 
 COMMANDS = frozenset({"secrets"})
 _REFUSED_FLAGS = ("--value", "--password", "--token", "--key", "--secret")
@@ -226,7 +226,7 @@ def _check(args, resolver, online_tester) -> int:
                 failed = True
             if args.online and ok:
                 try:
-                    good, note = secrets.online_check(name, raw, tester=online_tester, **resolver)
+                    good, note = secret_check.online_check(name, raw, tester=online_tester, **resolver)
                 except Exception as exc:  # noqa: BLE001
                     good, note = False, secrets.scrub_text(f"{type(exc).__name__}: {exc}", found)
                 row["online"] = {"ok": good, "message": secrets.scrub_text(note, found)}

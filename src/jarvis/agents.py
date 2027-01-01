@@ -55,7 +55,8 @@ class Task:
 
 
 class RunnerProtocol(Protocol):
-    def run_step(self, prompt: str, completed_step: int, checkpoint: dict) -> dict: ...
+    def run_step(self, prompt: str, completed_step: int, checkpoint: dict) -> dict:
+        """Run the next step and return the new checkpoint."""
 
 
 class EchoRunner:

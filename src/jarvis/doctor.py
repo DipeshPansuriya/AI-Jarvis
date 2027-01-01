@@ -34,9 +34,10 @@ import sys
 import time
 import urllib.request
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from pathlib import Path
 
+from .doctor_check import Check
 from .voice_models import kokoro_lang_for_voice
 
 __all__ = [
@@ -386,14 +387,6 @@ MIN_DISK_FAIL_GB = 2.0
 MIN_DISK_WARN_GB = 5.0
 _ENV_NAME_RE = re.compile(r"[A-Z][A-Z0-9_]{2,}")  # always fullmatch: `$` accepts a trailing newline
 _NPX_VERSION_RE = re.compile(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?")
-
-
-@dataclass
-class Check:
-    name: str
-    status: str  # pass | warn | fail
-    detail: str = ""
-    fix: str = ""
 
 
 def _http_ok(url: str, timeout: float) -> bool:

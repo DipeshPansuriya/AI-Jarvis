@@ -239,9 +239,11 @@ class HotkeyStatus:
 class EventSource(Protocol):
     """Anything that can report key events (Quartz in the app, a fake in tests)."""
 
-    def start(self, on_event: Callable[[KeyEvent], None]) -> HotkeyStatus: ...
+    def start(self, on_event: Callable[[KeyEvent], None]) -> HotkeyStatus:
+        """Start reporting key events to ``on_event``."""
 
-    def stop(self) -> None: ...
+    def stop(self) -> None:
+        """Stop reporting key events."""
 
 
 def status_off(_spec_text: str = DEFAULT_KEY) -> HotkeyStatus:

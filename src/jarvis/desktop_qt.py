@@ -104,11 +104,11 @@ from .keychain import KeychainError
 from .ui import a11y
 from .ui import tray as tray_mod
 from .ui.notice import Notice, classify
+from .ui.fonts import mono_font
 from .ui.settings_page import Section
-from .ui.hotkey_settings import HotkeySettingsGroup, MainThreadCall
-from .ui.orb import VoiceOrb
+from .ui.hotkey_settings import MainThreadCall
 from .ui.voice_activity import MIC_TROUBLE
-from .ui.things import ThingsPage
+from .ui.things import THINGS_TABS
 from .ui.memory_page import build_memory_page
 from .ui import settings_split
 from .ui.teams_page import build_teams_page
@@ -128,19 +128,13 @@ from .ui.hud_command import build_page
 from .ui import palette as palette_mod  # row 2496: the Cmd+K command palette
 from .ui.approvals_page import build_approvals_page
 from .ui.calendar_page import build_calendar_page
-from .ui.voice_extras import VoiceExtrasGroup
-from .ui.chat_history import HistoryPanel
 from .ui.onboarding import OnboardingActions, OnboardingDialog
 from .ui.trace_card import TraceCard
 from .ui.feedback_bar import FeedbackBar, FeedbackBinding
-from .ui.privacy_panel import PrivacyPanel
-from .ui.schedules_panel import SchedulesPanel
 from .ui import k4_panels  # row 2400 (lane K4): Updates + What I learned about you
-from .ui.keys_panel import KeysPanel
 from .ui import system_panel  # row 2401 (lane K5): Settings > System access
 from .ui.toast import Toast
 from .ui import design
-from .ui.theme import finalize_qss, focus_qss  # noqa: F401 - re-exported for tests/panels
 from .settings import (
     SARVAM_API_KEY_ENV,
     SARVAM_KEYCHAIN_SERVICE,
@@ -178,7 +172,6 @@ from .settings import (
     validate_tts_model,
 )
 from .voice_showcase import ledger_for_config
-from .voice_showcase_ui import VoiceShowcasePanel, synthesize_preview
 from .haru.audio import SounddeviceCapture, SounddevicePlayer, resample_linear
 from .haru.client import HaruClient
 from .haru.errors import HaruError
@@ -411,9 +404,6 @@ LEGACY_PANELS: tuple[tuple[str, str, str], ...] = (
 )
 
 PRIMARY_NAV: tuple[str, ...] = tuple(row[0] for row in _EVERYDAY)
-# Old page names still work: they open the Tasks page on that tab. The calendar
-# tab and the empty approvals card show only under Advanced.
-THINGS_TABS: tuple[str, ...] = ("tasks", "approvals", "calendar")
 MORE_NAV: tuple[str, ...] = tuple(row[0] for row in _ADVANCED_TOOLS)
 
 PANELS: tuple[tuple[str, str, str], ...] = tuple(
@@ -579,13 +569,6 @@ def apply_theme(
         for widget in app.allWidgets():
             repolish(widget)
     return resolved
-
-
-def mono_font(size: int = 12) -> QFont:
-    size = max(12, int(size))  # nothing below 12 (ui/theme.MIN_FONT_PX)
-    font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
-    font.setPointSize(size)
-    return font
 
 
 def system_snapshot() -> dict:

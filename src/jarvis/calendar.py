@@ -1344,7 +1344,7 @@ def build_calendar_tools(
     backend, which is treated as "no default, all calendars" - the legacy
     behaviour for single-backend configs.
     """
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     manager = backend if isinstance(backend, CalendarManager) else CalendarManager(backend)
     add_event = manager.add_event_enabled

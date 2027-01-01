@@ -10,7 +10,7 @@ pytest.importorskip("PySide6")
 
 from jarvis import egress, i18n  # noqa: E402
 from jarvis.ui.privacy_panel import PrivacyPanel, describe  # noqa: E402
-from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
+from test_desktop_qt import win, qapp, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 
 LOCAL = {"local_only": True, "total_calls": 3,
          "by_kind": {"llm": {"calls": 3}},

@@ -1014,7 +1014,7 @@ class SkillCatalog:
 
 def build_skill_tools(catalog: SkillCatalog) -> list:
     """Tool specs for the agent loop: list what exists, load/run one skill."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     def list_skills() -> str:
         skills = catalog.skills

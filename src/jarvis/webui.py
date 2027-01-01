@@ -80,22 +80,10 @@ from .stages.base import StageError
 
 from .dashboard_data import (  # noqa: F401 - re-exported for callers/tests
     DEFAULT_CONFIG,
-    MAX_CHAT_CHARS,
-    MAX_HISTORY,
     MAX_QUERY_K,
-    MAX_VOICE_BYTES,
-    REDACTED,
     SHOT_SUFFIXES,
     VERSION,
-    VOICE_FFMPEG_TIMEOUT_S,
-    VOICE_MAX_SECONDS,
     DashboardData,
-    _connect_ro,
-    _endpoint_hint,
-    is_secret_key,
-    needs_redaction,
-    redact_obj,
-    redact_text,
     secret_env_values,
 )
 from .text_redact import scrub

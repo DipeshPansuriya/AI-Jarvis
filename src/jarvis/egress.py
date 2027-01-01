@@ -61,7 +61,7 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import urlsplit
 
-from .browser_guard import peer_ip_blocked
+from .net_address import peer_ip_blocked
 
 KINDS = ("llm", "stt", "tts", "web", "connector", "mcp", "telegram", "phone")
 OTHER_KIND = "other"

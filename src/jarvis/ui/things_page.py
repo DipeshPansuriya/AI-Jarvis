@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QWidget
 def build_things_page(window) -> QWidget:
     """Tasks + Approvals + Calendar as tabs; Tasks is the real to-do list (J-35)."""
 
-    from ..desktop_qt import THINGS_TABS, ThingsPage  # late: desktop_qt imports this package
+    from .things import THINGS_TABS, ThingsPage
 
     window._things_views = {
         "tasks": None,

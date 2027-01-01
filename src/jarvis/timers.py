@@ -358,7 +358,7 @@ class Timers:
     # -- model tools --------------------------------------------------------------------------
 
     def tool_specs(self) -> list:
-        from .tools import ToolSpec
+        from .tool_spec import ToolSpec
 
         def set_timer(hours: float = 0, minutes: float = 0, seconds: float = 0, name: str = "") -> str:
             try:

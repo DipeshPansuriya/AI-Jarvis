@@ -454,11 +454,13 @@ class HudOrb(QWidget):
         offset = event.position() - QPointF(self.width() / 2.0, self.height() / 2.0)
         if math.hypot(offset.x(), offset.y()) <= min(self.width(), self.height()) / 2.0:
             self._on_click()
+        return None
 
     def keyPressEvent(self, event) -> None:  # noqa: N802 - Qt API
         if self._on_click is None or not is_activation(event):
             return super().keyPressEvent(event)
         self._on_click()
+        return None
 
     # -- animation ---------------------------------------------------------
 

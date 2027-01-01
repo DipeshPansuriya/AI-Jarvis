@@ -35,7 +35,8 @@ from .settings import HaruSettings
 
 
 class EngineFactory(Protocol):
-    def __call__(self) -> Any: ...
+    def __call__(self) -> Any:
+        """Build an engine."""
 
 
 def _log_line(logger, message: str) -> None:

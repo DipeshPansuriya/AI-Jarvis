@@ -3,7 +3,7 @@
 import os
 import stat
 
-from jarvis.config import ensure_private_file
+from jarvis.basics import ensure_private_file
 from jarvis.fact_extractor import FactStore
 from jarvis.memory import Fts5MemoryBackend
 from jarvis.reminders import ReminderStore

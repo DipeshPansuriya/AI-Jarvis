@@ -265,7 +265,8 @@ def test_pinned_connection_dials_the_validated_ip_not_a_second_lookup():
     dialed = []
 
     class FakeSock:
-        def settimeout(self, _t): ...
+        def settimeout(self, _t):
+            pass
 
     def dialer(ip, port, host, timeout, tls=True):
         dialed.append((ip, port, host))

@@ -585,7 +585,7 @@ def build_media_backend(media_cfg: dict) -> MediaBackend | None:
 
 def build_media_tools(backend: MediaBackend) -> list:
     """Video + budget tools. `generate_image` stays the local ImageBackend tool."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     def _resolution(value: str) -> tuple[int, int]:
         table = {"720p": (1280, 720), "1080p": (1920, 1080)}

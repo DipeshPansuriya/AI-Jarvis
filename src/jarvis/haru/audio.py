@@ -117,22 +117,29 @@ class AudioQueue:
 
 @runtime_checkable
 class Player(Protocol):
-    def push(self, block: np.ndarray) -> bool: ...
+    def push(self, block: np.ndarray) -> bool:
+        """Queue one block for playback; False when it was not accepted."""
 
-    def start(self) -> None: ...
+    def start(self) -> None:
+        """Start playback."""
 
-    def stop(self) -> None: ...
+    def stop(self) -> None:
+        """Stop playback."""
 
-    def clear(self) -> None: ...
+    def clear(self) -> None:
+        """Drop the queued audio."""
 
 
 @runtime_checkable
 class Capture(Protocol):
-    def start(self) -> None: ...
+    def start(self) -> None:
+        """Start capturing."""
 
-    def stop(self) -> None: ...
+    def stop(self) -> None:
+        """Stop capturing."""
 
-    def clear(self) -> None: ...
+    def clear(self) -> None:
+        """Drop the captured audio."""
 
 
 class SounddevicePlayer:

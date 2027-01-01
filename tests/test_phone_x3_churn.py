@@ -6,7 +6,6 @@
 import socket
 import time
 
-from test_phone_laneP import tls  # noqa: F401
 from test_phone_server import env  # noqa: F401  (shared fixture)
 
 from jarvis import phone

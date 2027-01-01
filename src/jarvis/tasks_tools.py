@@ -61,7 +61,7 @@ def _fail(exc: Exception) -> str:
 
 
 def register_tools(registry, app_cfg=None) -> None:
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     hold = _Holder(registry)
 

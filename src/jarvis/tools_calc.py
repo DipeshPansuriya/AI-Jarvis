@@ -385,7 +385,7 @@ def convert_units(value=None, from_unit: str = "", to_unit: str = "") -> str:
 
 def register_tools(registry) -> None:
     """Plugin entry point: add the two read-only tools. Core tools of the same name win."""
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     registry.register(ToolSpec(
         name="calculate",

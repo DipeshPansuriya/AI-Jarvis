@@ -47,7 +47,7 @@ class Reminder:
 class ReminderStore:
     def __init__(self, db_path: str | Path):
         self.db_path = Path(db_path).expanduser()
-        from .config import ensure_private_file
+        from .basics import ensure_private_file
 
         ensure_private_file(self.db_path)  # 0600 (N-5)
         self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)

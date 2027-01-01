@@ -29,7 +29,7 @@ from .page_text import bind_accessible
 
 def build_teams_page(window) -> QWidget:
     """AI-agent crews: personas, roles, scoped actions and audited tasks."""
-    from ..desktop_qt import mono_font  # late: desktop_qt imports this package
+    from .fonts import mono_font
 
     panel = QWidget()
     layout = QVBoxLayout(panel)

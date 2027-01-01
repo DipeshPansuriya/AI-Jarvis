@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("PySide6")
 
-from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
+from test_desktop_qt import win, qapp, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 
 from jarvis import hotkey as hk  # noqa: E402
 from jarvis import i18n  # noqa: E402

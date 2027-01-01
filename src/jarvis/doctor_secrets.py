@@ -20,7 +20,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from . import secrets
-from .doctor import Check
+from .doctor_check import Check
 
 
 def check_env_file(path=None, runner=None) -> Check:

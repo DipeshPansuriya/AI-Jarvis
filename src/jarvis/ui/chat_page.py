@@ -22,7 +22,10 @@ from PySide6.QtWidgets import (
 def build_chat_page(window) -> QWidget:
     """The voice conversation surface: transcript above, one big mic below."""
 
-    from ..desktop_qt import HistoryPanel, MicLevelBar, VoiceOrb, i18n  # late: desktop_qt imports this package
+    from .. import i18n
+    from ..desktop_qt import MicLevelBar  # late: desktop_qt imports this package
+    from .chat_history import HistoryPanel
+    from .orb import VoiceOrb
 
     panel = QWidget()
     layout = QVBoxLayout(panel)

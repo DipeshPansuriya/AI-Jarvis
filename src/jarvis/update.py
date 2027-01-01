@@ -58,7 +58,7 @@ class UpdateSettings:
 
 
 def settings(raw: dict | None) -> UpdateSettings:
-    from .config import strict_bool
+    from .basics import strict_bool
 
     sec = (raw or {}).get("update")
     sec = sec if isinstance(sec, dict) else {}

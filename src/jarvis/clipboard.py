@@ -317,7 +317,7 @@ def build_clipboard_tools(llm: Callable[[str], str] | None = None) -> list:
     the clipboard.
     """
     from .text_redact import redact_free_text
-    from .tools import ToolSpec
+    from .tool_spec import ToolSpec
 
     def clipboard_offer() -> str:
         try:

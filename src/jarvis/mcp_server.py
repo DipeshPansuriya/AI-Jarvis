@@ -281,10 +281,14 @@ def parse_config(
 
 
 class Backend(Protocol):
-    def memory_recall(self, query: str, k: int) -> str: ...
-    def reminders_list(self, status: str) -> str: ...
-    def calendar_read(self, days: int, limit: int) -> str: ...
-    def weather_now(self) -> str: ...
+    def memory_recall(self, query: str, k: int) -> str:
+        """Facts matching ``query``, at most ``k``."""
+    def reminders_list(self, status: str) -> str:
+        """Reminders with this status."""
+    def calendar_read(self, days: int, limit: int) -> str:
+        """Calendar events for the coming days."""
+    def weather_now(self) -> str:
+        """The current weather."""
 
 
 def _mark(source: str, text: str) -> str:
@@ -662,8 +666,9 @@ def _make_handler(settings: ServerSettings, backend: Backend):
                 self.send_response(202)
                 self.send_header("Content-Length", "0")
                 self.end_headers()
-                return
+                return None
             self._reply(200, response)
+            return None
 
     return Handler
 

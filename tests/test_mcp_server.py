@@ -228,7 +228,7 @@ def test_calendar_and_reminder_arguments_are_capped():
     assert backend.calls[-1] == ("calendar_read", mcp_server.MAX_CALENDAR_DAYS, mcp_server.MAX_CALENDAR_EVENTS)
     call(protocol, "calendar_read", {"days": 0, "limit": 0})
     assert backend.calls[-1] == ("calendar_read", 1, 1)
-    response = call(protocol, "reminders_list", {"status": "all"})
+    call(protocol, "reminders_list", {"status": "all"})
     assert backend.calls[-1] == ("reminders_list", "all")
 
 

@@ -15,7 +15,7 @@ Calendar timeline and the Jobs footer.  These tests render each page with
 from __future__ import annotations
 
 import pytest
-from PySide6.QtWidgets import QApplication, QLabel, QLineEdit, QPushButton, QWidget
+from PySide6.QtWidgets import QLabel, QLineEdit, QPushButton, QWidget
 
 from jarvis.ui import hud, hud_calendar, hud_command, hud_jobs, hud_projects_team
 
