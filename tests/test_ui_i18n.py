@@ -14,7 +14,7 @@ from jarvis import i18n  # noqa: E402
 from jarvis.ui import trace_card  # noqa: E402
 from jarvis.ui.chat_history import HistoryPanel  # noqa: E402
 from jarvis.ui.onboarding import STEPS, OnboardingActions, OnboardingDialog  # noqa: E402
-from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
+from test_desktop_qt import win, qapp, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 
 CARDS = [{"name": "get_time", "args_summary": "tz=UTC", "result_summary": "12:00", "ok": True,
           "duration_ms": 12.0},

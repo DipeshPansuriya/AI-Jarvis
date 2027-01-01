@@ -315,7 +315,7 @@ def test_colour_literals_live_only_in_design_module():
 
 # -- both modes on a live app ------------------------------------------------
 
-from test_desktop_qt import qapp, pump  # noqa: E402,F401
+from test_desktop_qt import qapp  # noqa: E402,F401
 
 
 @pytest.mark.parametrize("mode", MODES)

@@ -216,7 +216,7 @@ def pipeline_timings() -> dict | None:
     tile therefore hides rather than invent a number.  When that lane adds an
     accessor (``pipeline.last_timings()``) this returns it unchanged.
     """
-    getter = globals().get("_pipeline_timings_getter")
+    getter = _pipeline_timings_getter
     if getter is not None:
         try:
             value = getter()

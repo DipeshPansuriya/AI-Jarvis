@@ -5,7 +5,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import QWidget
 
 from jarvis import desktop_qt
-from test_desktop_qt import qapp, pump, win  # noqa: F401
+from test_desktop_qt import qapp, win  # noqa: F401
 
 EVERYDAY = ["Home", "History", "Tasks", "Calendar", "Memory", "Settings"]
 

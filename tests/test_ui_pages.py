@@ -21,7 +21,7 @@ pytest.importorskip("PySide6")
 
 from pathlib import Path  # noqa: E402
 
-from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
+from test_desktop_qt import win, qapp, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 from ui_page_snapshot import PAGE_KEYS, snapshot_all, snapshot_page  # noqa: E402
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "ui_pages_before.json"

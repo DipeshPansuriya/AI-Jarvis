@@ -75,7 +75,6 @@ OK = "#3ecf8e"
 BAD = "#f2757a"
 BORDER = "#232a36"
 
-VOICE_DIR_ENV = "JARVIS_VOICE_DIR"  # re-exported from native_common above
 
 
 class DesktopApp:

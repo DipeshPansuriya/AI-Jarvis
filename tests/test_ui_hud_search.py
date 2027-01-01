@@ -33,7 +33,7 @@ from PySide6.QtTest import QTest  # noqa: E402
 
 from jarvis.ui import a11y, design, hud_search  # noqa: E402
 from jarvis.ui.hud_search import SearchBar, matches, normalize, rank  # noqa: E402
-from test_desktop_qt import qapp, pump  # noqa: E402,F401
+from test_desktop_qt import qapp  # noqa: E402,F401
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "src" / "jarvis" / "ui" / "hud_search.py"

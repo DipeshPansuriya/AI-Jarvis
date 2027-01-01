@@ -8,7 +8,6 @@ missing key can never crash a panel.
 import copy
 from pathlib import Path
 
-import pytest
 import yaml
 
 from jarvis import i18n

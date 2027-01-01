@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 import pytest
-from test_phone_server import PhoneEnv, env  # noqa: F401  (shared fixture)
+from test_phone_server import env  # noqa: F401  (shared fixture)
 
 from jarvis import phone, webui
 

@@ -8,7 +8,7 @@ import pytest
 
 from jarvis import update
 
-from test_update import ENV, commit, git, pair, ok_test  # noqa: F401 - the shared temp git pair fixture
+from test_update import commit, git, pair, ok_test  # noqa: F401 - the shared temp git pair fixture
 
 
 def push_feature(dev, name="a.txt", msg="Feature"):

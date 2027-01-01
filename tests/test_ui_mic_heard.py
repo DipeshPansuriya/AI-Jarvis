@@ -10,7 +10,7 @@ pytest.importorskip("PySide6")
 
 import yaml  # noqa: E402
 
-from test_desktop_qt import BASE, pump, qapp, win  # noqa: E402,F401
+from test_desktop_qt import pump, qapp, win  # noqa: E402,F401
 
 from jarvis import heard, mic  # noqa: E402
 from jarvis.pipeline import PipelineError, VoicePipeline  # noqa: E402

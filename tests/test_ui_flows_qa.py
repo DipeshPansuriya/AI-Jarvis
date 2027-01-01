@@ -32,7 +32,7 @@ pytest.importorskip("PySide6")
 import numpy as np  # noqa: E402
 from PySide6.QtWidgets import QMessageBox, QPushButton  # noqa: E402
 
-from jarvis import desktop_qt, doctor, keychain, mic  # noqa: E402
+from jarvis import desktop_qt, doctor, mic  # noqa: E402
 from jarvis.settings import KOKORO_VOICES, SARVAM_KEY_FIELD  # noqa: E402
 from jarvis.stages.base import AudioClip  # noqa: E402
 from jarvis.voice_showcase_ui import VoiceShowcasePanel  # noqa: E402

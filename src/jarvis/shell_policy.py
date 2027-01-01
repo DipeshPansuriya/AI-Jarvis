@@ -42,7 +42,6 @@ import threading
 import time
 import unicodedata
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Callable
 
 DEVNULL = subprocess.DEVNULL
