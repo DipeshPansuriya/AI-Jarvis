@@ -378,7 +378,7 @@ class DesktopApp:
         self._overview_note = tk.StringVar(value="")
         tk.Label(bar, textvariable=self._overview_note, bg=BG, fg=FG_MUTED,
                  font=("Helvetica", 10), anchor="w").pack(side="left")
-        ttk.Button(bar, text="Refresh", command=lambda: self._refresh_overview()).pack(side="right")
+        ttk.Button(bar, text="Refresh", command=self._refresh_overview).pack(side="right")
 
         self._panel_refresh["overview"] = self._refresh_overview
         if self._meter_after is None and self._running:

@@ -263,7 +263,7 @@ def _stub_pipeline(tmp_path, llm, registry, tts_calls):
 
 
 def test_pipeline_tts_only_on_final_text_after_tool_use(make_cfg, tmp_path):
-    cfg = make_cfg()
+    make_cfg()
     sandbox = tmp_path / "sandbox"
     reg = ToolRegistry()
     for spec in build_file_tools(str(sandbox)):

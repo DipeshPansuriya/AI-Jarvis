@@ -229,23 +229,8 @@ def mic_state_of(payload: dict) -> str:
 
 
 BG = TOKENS["bg"]
-BG_ALT = TOKENS["surface"]
-BG_INPUT = TOKENS["surface_alt"]
-BG_RAIL = TOKENS["bg_rail"]
-BG_HOVER = TOKENS["bg_hover"]
-FG = TOKENS["text"]
 FG_MUTED = TOKENS["text_dim"]
-FG_DIM = TOKENS["text_faint"]
 ACCENT = TOKENS["accent"]
-ACCENT_TEXT = TOKENS["accent_ink"]
-ACCENT_FAINT = TOKENS["accent_faint"]
-CYAN = TOKENS["accent2"]
-OK = TOKENS["success"]
-BAD = TOKENS["danger"]
-WARN = TOKENS["warn"]
-BORDER = TOKENS["border"]
-BORDER_SOFT = TOKENS["border_soft"]
-BORDER_GLOW = TOKENS["border_glow"]
 
 
 def _colour(role: str, alpha: int | None = None) -> QColor:
@@ -274,7 +259,6 @@ def _colour(role: str, alpha: int | None = None) -> QColor:
 THEME_NAMES: tuple[str, ...] = design.THEME_NAMES
 DEFAULT_THEME = design.DEFAULT_THEME
 
-MIC_MIN_HOLD_S = 0.35  # shorter than this counts as a click (latch mode)
 METER_FULL_SCALE = 0.2  # a 0.2 peak fills the bar
 METER_INTERVAL_MS = 200
 
@@ -636,7 +620,6 @@ def _macos_memory_fraction() -> float:
     Monitor shows. Summing every `Pages *` line over-counts (free/inactive/
     speculative are also listed), which is what made the RAM gauge read 100%.
     """
-    import re
 
     proc = subprocess.run(["/usr/bin/vm_stat"], capture_output=True, text=True, timeout=2.0)
     if proc.returncode != 0:
@@ -5429,7 +5412,7 @@ class DesktopWindow(QMainWindow):
             try:
                 label.setText(reply)
             except RuntimeError:
-                label = None
+                pass  # Qt already deleted the row's widget
         if not reply.strip():
             if row is not None:
                 row.setParent(None)

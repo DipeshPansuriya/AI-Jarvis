@@ -21,7 +21,7 @@ def _cfg(tmp_path, name="Jarvis", **llm):
 
 
 def test_name_list_includes_app_projects_and_roster(monkeypatch, tmp_path):
-    import jarvis.stages as stages
+    from jarvis import stages
 
     monkeypatch.setattr(
         "jarvis.team_bridge.default_roster",

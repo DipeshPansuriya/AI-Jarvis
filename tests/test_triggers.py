@@ -478,8 +478,6 @@ def test_rule_limit_is_two_hundred(tmp_path):
 
 
 def test_evaluate_never_raises(tmp_path):
-    clock = Clock()
-
     def bad_clock():
         raise RuntimeError("clock is broken")
 

@@ -745,7 +745,7 @@ def test_normal_stt_and_early_transcribe_clip_share_one_lock(tmp_path):
 
 
 def test_a_stuck_early_stt_does_not_block_the_normal_stt_forever(tmp_path):
-    import jarvis.pipeline as mod
+    from jarvis import pipeline as mod
 
     pipe = make()
     pipe.STT_LOCK_WAIT_S = 0.2

@@ -510,7 +510,6 @@ def _cmd_control(args) -> int:
 
 def _cmd_memory(args) -> int:
     """``jarvis memory reindex|export|stats`` (row 2599)."""
-    import json
 
     from .config import JarvisConfig
     from .memory import Fts5MemoryBackend, build_memory_service

@@ -68,7 +68,6 @@ _YAML_LINE_RE = re.compile(
     r"^(?P<indent>[ \t]*)(?P<key>[A-Za-z0-9_.\-]+)[ \t]*:[ \t]*(?P<value>.*)$"
 )
 _EMPTY_YAML_VALUES = frozenset({"", "null", "~", '""', "''"})
-_SHOT_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
 
 
 # ---------------------------------------------------------------------------
@@ -693,8 +692,6 @@ class DashboardData:
             }
             data["history"] = compression.to_history()
         return {"ok": True, "data": data}
-
-
 
 
 def _endpoint_hint(profile: dict) -> str:

@@ -362,7 +362,7 @@ def test_flow_reset_restores_shipped_defaults(
 
 
 def test_flow_theme_is_one_dark_stylesheet_and_idempotent(qapp, make_window):
-    window = make_window()
+    make_window()
     once = qapp.styleSheet()
     assert desktop_qt.TOKENS["bg"] in once
     assert desktop_qt.TOKENS["accent"] in once

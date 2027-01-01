@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-import jarvis.calendar as calendar_mod
+from jarvis import calendar as calendar_mod
 import jarvis.settings as st
 from jarvis.calendar import (
     AppleCalendarBackend,

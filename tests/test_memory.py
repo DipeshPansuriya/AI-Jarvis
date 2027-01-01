@@ -157,7 +157,7 @@ def test_fts5_indexes_configured_files(make_cfg, tmp_path):
 
 
 def test_memory_file_helpers_append_only(make_cfg, tmp_path):
-    cfg = make_cfg()
+    make_cfg()
     files = MemoryFiles(tmp_path / "memory")
     p = files.append_fact("the user prefers window seats")
     text = p.read_text()

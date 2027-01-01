@@ -537,7 +537,7 @@ def job(name, what="Do a thing.", schedule="daily", status="ok", **extra):
 
 
 def test_search_filters_job_rows_and_recent_runs(qapp):
-    page = make_page(provider=lambda: fake_payload())
+    page = make_page(provider=fake_payload)
     show_page(page, qapp, lambda: page.table.rowCount() == 3)
     try:
         search_for(page, "backup")
@@ -563,7 +563,7 @@ def test_search_filters_job_rows_and_recent_runs(qapp):
 
 
 def test_search_keeps_the_summary_and_failing_panel(qapp):
-    page = make_page(provider=lambda: fake_payload())
+    page = make_page(provider=fake_payload)
     show_page(page, qapp, lambda: page.table.rowCount() == 3)
     try:
         search_for(page, "backup")
@@ -579,7 +579,7 @@ def test_search_keeps_the_summary_and_failing_panel(qapp):
 
 
 def test_no_match_shows_one_plain_line_and_clearing_restores(qapp):
-    page = make_page(provider=lambda: fake_payload())
+    page = make_page(provider=fake_payload)
     show_page(page, qapp, lambda: page.table.rowCount() == 3)
     try:
         search_for(page, "zzzz")
@@ -640,7 +640,7 @@ def test_search_matches_hinglish_and_devanagari(qapp):
 
 
 def test_search_field_is_named_for_a_screen_reader(qapp):
-    page = make_page(provider=lambda: fake_payload())
+    page = make_page(provider=fake_payload)
     show_page(page, qapp, lambda: page.table.rowCount() == 3)
     try:
         assert page.search.edit.placeholderText() == "Search jobs\u2026"

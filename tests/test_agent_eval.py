@@ -100,9 +100,6 @@ def test_latency_cost_energy_are_first_class():
 
 
 def test_agent_error_is_a_failed_task_and_still_counts_in_accuracy():
-    def broken(task):
-        raise RuntimeError("model exploded")
-
     report = run_eval(
         [agent_eval.EvalTask(id="ok", prompt="p", expect="x"), agent_eval.EvalTask(id="bad", prompt="p", expect="x")],
         lambda task: "x" if task.id == "ok" else (_ for _ in ()).throw(RuntimeError("boom")),

@@ -156,7 +156,7 @@ def test_voice_extras_v2_controls_open_with_current_values_and_write_nothing(qap
     g2 = VoiceExtrasGroup({"app": {"reply_script": "devanagari"},
                            "voice": {"preset": "deep", "preset_english_only": ["deep"]},
                            "stt": {"faster_whisper": {"hinglish_prompt": True}}},
-                          voices_available=lambda: set())
+                          voices_available=set)
     assert g2.reply_script_combo.currentData() == "devanagari"
     assert g2.hinglish_prompt_box.isChecked() and g2.english_only_box.isChecked()
 

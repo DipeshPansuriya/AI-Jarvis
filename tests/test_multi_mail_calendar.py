@@ -76,7 +76,7 @@ class _FrozenDateTime(dt.datetime):
 def calendar_today(monkeypatch):
     """Freeze 'today' in the calendar and agent layers to the fixture day."""
     import jarvis.agent as agent
-    import jarvis.calendar as calendar
+    from jarvis import calendar
 
     monkeypatch.setattr(calendar, "datetime", _FrozenDateTime)
     monkeypatch.setattr(agent, "datetime", _FrozenDateTime)

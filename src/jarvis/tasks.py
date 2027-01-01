@@ -49,7 +49,6 @@ MAX_NOTES = 4000
 MAX_TAGS = 10
 MAX_TAG = 30
 _ALL_DAY = dtime(23, 59, 59)
-_UNSET = object()
 
 
 class TaskError(ValueError):

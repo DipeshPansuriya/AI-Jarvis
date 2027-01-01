@@ -188,7 +188,7 @@ def test_notification_passes_text_as_arguments_not_script(tmp_path):
 
 
 def test_started_poller_notifies_by_default(tmp_path, monkeypatch):
-    import jarvis.reminders as rem
+    from jarvis import reminders as rem
 
     seen = []
     monkeypatch.setattr(rem, "notify_fired", lambda text, r: seen.append(text))

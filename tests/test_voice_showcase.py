@@ -451,7 +451,7 @@ def test_sarvam_preview_uses_the_target_model_and_persona(merged, monkeypatch, t
 
 def test_kokoro_stage_cache_reuses_the_loaded_pipeline(merged, monkeypatch):
     """A second voice must not re-load the Kokoro pipeline (latency)."""
-    import jarvis.voice_showcase as vs
+    from jarvis import voice_showcase as vs
 
     class FakeKokoroTts:
         made: list["FakeKokoroTts"] = []

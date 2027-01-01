@@ -188,9 +188,6 @@ class PresetProcessor:
         return out
 
 
-_NON_LATIN = None
-
-
 def _speaks_hindi(text: str) -> bool:
     """True when any sentence of `text` would go to the Hindi voice."""
     from .lang_route import detect_script, is_romanized_hindi

@@ -134,7 +134,7 @@ def test_install_preset_writes_valid_config_and_refuses_overwrite(tmp_path):
 
 def test_install_preset_validates_before_writing(tmp_path, monkeypatch):
     # A broken overlay must fail before any file appears.
-    import jarvis.presets as presets_module
+    from jarvis import presets as presets_module
 
     original = presets_module.PRESETS["chat-simple"]
     broken = original.__class__(

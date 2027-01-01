@@ -240,7 +240,6 @@ def cmd_trial(args: argparse.Namespace) -> int:
         from .server import fake_engine_factory
 
         factory = fake_engine_factory()
-        settings = None
         card = "fake card"
         reference = "fake-reference.wav"
     else:

@@ -92,7 +92,6 @@ from .memory_store import Memory, forget_one, memory_config
 
 log = logging.getLogger(__name__)
 
-ROW = 2494
 
 #: Default store, the same path ``memory.backend_from_config`` writes.
 DEFAULT_DB_PATH = "~/.jarvis/memory.db"

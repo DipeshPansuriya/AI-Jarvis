@@ -291,7 +291,6 @@ def test_read_document_caps_text_read_and_hashes_whole_file(tmp_path):
 
 
 def test_docx_zip_bomb_is_refused(tmp_path):
-    import zipfile
 
     import pytest
 

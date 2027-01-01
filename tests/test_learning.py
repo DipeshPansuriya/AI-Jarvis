@@ -259,7 +259,7 @@ def test_consolidate_expires_time_bound_and_keeps_history(svc, memory):
 
 
 def test_consolidate_decays_unconfirmed_and_pin_protects(svc):
-    a = svc.ingest("User likes green tea", user_text="a", mode="auto", now=NOW).fact
+    svc.ingest("User likes green tea", user_text="a", mode="auto", now=NOW).fact
     b = svc.ingest("User plays chess", user_text="a", mode="auto", now=NOW).fact
     svc.pin(b.id, True)
     out = svc.consolidate(now=NOW + timedelta(days=900))

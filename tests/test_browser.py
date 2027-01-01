@@ -945,7 +945,7 @@ def test_guard_confirm_executes_real_backend_perform(tmp_path):
     assert isinstance(session, BrowserSession)
     driver = FakeDriver()
     session.backend._driver = driver
-    page = session.open(EXAMPLE)
+    session.open(EXAMPLE)
     with pytest.raises(ApprovalRequired) as exc:
         session.act("click", target="#buy", intent="buy")
     assert ("perform" not in [call[0] for call in driver.calls])
