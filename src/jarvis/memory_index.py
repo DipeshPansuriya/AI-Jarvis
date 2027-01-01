@@ -40,9 +40,11 @@ TURN_SOURCE_PREFIX = "conversations"
 class _TurnIndexer(Protocol):
     """The MemoryService surface this module needs (duck-typed for tests)."""
 
-    def existing_turn_keys(self) -> set[str]: ...
+    def existing_turn_keys(self) -> set[str]:
+        """Keys of the turns already indexed."""
 
-    def index_turn(self, turn: Turn) -> bool: ...
+    def index_turn(self, turn: Turn) -> bool:
+        """Index one turn; True when it was stored."""
 
 
 @dataclass

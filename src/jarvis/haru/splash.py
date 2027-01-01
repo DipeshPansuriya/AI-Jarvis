@@ -37,7 +37,8 @@ class SplashResult:
 
 
 class Runner(Protocol):
-    def __call__(self, args: list[str], timeout_s: float = 10.0) -> subprocess.CompletedProcess: ...
+    def __call__(self, args: list[str], timeout_s: float = 10.0) -> subprocess.CompletedProcess:
+        """Run a command and return its result."""
 
 
 def _subprocess_runner(args: list[str], timeout_s: float = 10.0) -> subprocess.CompletedProcess:

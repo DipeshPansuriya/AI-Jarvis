@@ -63,7 +63,8 @@ class SourceUnavailable(ResearchError):
 
 
 class LLM(Protocol):
-    def __call__(self, prompt: str) -> str: ...
+    def __call__(self, prompt: str) -> str:
+        """Answer one prompt."""
 
 
 # ---------------------------------------------------------------------------
@@ -101,7 +102,8 @@ class SourceResult:
 class Source(Protocol):
     name: str
 
-    def fetch(self, query: str, limit: int = 5) -> SourceResult: ...
+    def fetch(self, query: str, limit: int = 5) -> SourceResult:
+        """Results for ``query``, at most ``limit``."""
 
 
 class LocalDocsSource:

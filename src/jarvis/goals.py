@@ -329,7 +329,7 @@ class GoalPlanner(Protocol):
     """Turns a goal sentence and an optional due date into concrete milestone titles."""
 
     def plan(self, goal_text: str, due: str | None) -> list[str]:
-        ...
+        """Milestone titles for ``goal_text``."""
 
 
 def _topic(goal_text: str) -> str:
