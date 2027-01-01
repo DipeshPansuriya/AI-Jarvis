@@ -9,20 +9,20 @@ dependencies = [
     "faster-whisper>=1.2,<2",
     "kokoro>=0.9.4,<0.10",
     "silero-vad>=6.2,<7",
-    "numpy>=1.26,<3",
-    "pyyaml>=6",
+    "numpy>=2.6.0,<3",
+    "pyyaml>=6.0.5",
     # fast_path date answers (row 2395): already installed (kokoro/misaki dependency, 0.5.14); declared
     # here because src/jarvis/fast_path.py imports it directly. License: LGPL (PyPI metadata); it is
     # already installed as a kokoro/misaki dependency, so this adds no new package.
     "num2words>=0.5.13,<0.6",
     # torch 2.16 removed torch.jit.script, which spaCy (English speech) and Silero VAD still call.
-    "torch<2.16",
+    "torch<2.17",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 # PDF reading in file intelligence (optional extra).
-pdf = ["pypdf>=3"]
+pdf = ["pypdf>=7.4.2"]
 # Mic capture mode (record-then-process). License checked 2026-12-12: MIT
 # (PyPI metadata license_expression=MIT). Needs system PortAudio: brew install portaudio.
 mic = ["sounddevice>=0.5,<1"]
@@ -34,7 +34,7 @@ wakeword = [
     # tflite-runtime dependency with no cp312 wheels, so a universal lock is
     # unsatisfiable. Runtime: ai-edge-litert (LiteRT, Apache-2.0).
     "openwakeword>=0.6,<0.7 ; sys_platform == 'darwin'",
-    "ai-edge-litert>=2.1,<2.2 ; sys_platform == 'darwin'",
+    "ai-edge-litert>=2.5.0,<2.6 ; sys_platform == 'darwin'",
 ]
 # Live browser backend (phase 3.2 WP4a): browser-use 1.0.12 (MIT) drives a
 # local Chrome/Chromium over CDP through browser-harness (MIT). No LLM, no
@@ -55,7 +55,7 @@ mcp = ["mcp>=2,<3"]
 # Phone dashboard pairing QR (row 2368, Lane H4): `qrcode` 8.3, BSD-3-Clause, pure Python
 # (no dependencies on macOS; colorama only on Windows). License checked 2026-12-16 against the
 # PyPI metadata. Dipesh approved exactly this install 2026-12-16. See LICENSES.md "Lane H4".
-phone = ["qrcode>=8,<9"]
+phone = ["qrcode>=8.3.1,<9"]
 # macOS bridges (all MIT): the microphone permission request (AVFoundation via Cocoa) and Apple Calendar
 # (EventKit). Exact versions: the ones the tests run with.
 macos = [
