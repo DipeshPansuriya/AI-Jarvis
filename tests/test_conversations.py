@@ -29,14 +29,16 @@ def test_title_is_taken_from_first_user_message_and_truncated(store):
     title = store.open(cid).title
     assert title.startswith("xxx") and len(title) <= 61
     cid2 = store.create()
-    assert store.open(cid2).title == "New conversation"
+    got = store.open(cid2)
+    assert got.title == "New conversation"
 
 
 def test_title_not_overwritten_after_manual_rename(store):
     cid = store.create()
     store.rename(cid, "Trip plan")
     store.append(cid, "user", "hello there")
-    assert store.open(cid).title == "Trip plan"
+    got = store.open(cid)
+    assert got.title == "Trip plan"
 
 
 def test_list_newest_first_with_counts_and_preview(store):
@@ -54,10 +56,12 @@ def test_list_newest_first_with_counts_and_preview(store):
 def test_rename_delete_and_unknown_ids(store):
     cid = store.create("old")
     store.rename(cid, "  new name  ")
-    assert store.open(cid).title == "new name"
+    got = store.open(cid)
+    assert got.title == "new name"
     store.append(cid, "user", "hi")
     store.delete(cid)
-    assert store.open(cid) is None
+    got = store.open(cid)
+    assert got is None
     assert store.list() == []
     with pytest.raises(ConversationError):
         store.rename(cid, "x")
@@ -101,7 +105,8 @@ def test_trace_is_stored_as_json_and_returned(store):
     cid = store.create()
     trace = [{"name": "add_reminder", "ok": True, "duration_ms": 12}]
     store.append(cid, "assistant", "done", trace=trace)
-    assert store.open(cid).messages[0].trace == trace
+    got = store.open(cid)
+    assert got.messages[0].trace == trace
 
 
 def test_persists_across_instances(tmp_path):
@@ -109,7 +114,8 @@ def test_persists_across_instances(tmp_path):
     cid = first.create("keep")
     first.append(cid, "user", "remember me")
     second = ConversationStore(tmp_path / "p.db")
-    assert second.open(cid).messages[0].text == "remember me"
+    got = second.open(cid)
+    assert got.messages[0].text == "remember me"
 
 
 def test_to_dict_is_json_serialisable_for_the_ui(store):
@@ -133,7 +139,8 @@ def test_n3_inline_secrets_never_land_on_disk_not_even_in_the_trace(tmp_path):
     for secret in (b"abcdefghijklmnop1234567890", b"hunter2hunter2", b"abcdefghijklmnopqrstuvwxyz0123",
                    b"abcd1234efgh", b"abcdefghijklmnopqrstuv1234"):
         assert secret not in raw
-    assert json.loads(json.dumps(store.open(cid).messages[1].trace))  # still valid JSON
+    got = store.open(cid)
+    assert json.loads(json.dumps(got.messages[1].trace))  # still valid JSON
 
 
 def test_e_db_is_private_0600_even_if_it_existed_world_readable(tmp_path):

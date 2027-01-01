@@ -64,7 +64,6 @@ from PySide6.QtGui import (
     QPixmap,
     QRadialGradient,
     QShortcut,
-    QTextCharFormat,
     QTextCursor,
 )
 from PySide6.QtWidgets import (
@@ -78,15 +77,12 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QFrame,
     QGraphicsDropShadowEffect,
-    QGridLayout,
     QGroupBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
-    QListWidget,
     QListWidgetItem,
     QMainWindow,
-    QMenu,
     QMessageBox,
     QPlainTextEdit,
     QProgressBar,
@@ -233,23 +229,8 @@ def mic_state_of(payload: dict) -> str:
 
 
 BG = TOKENS["bg"]
-BG_ALT = TOKENS["surface"]
-BG_INPUT = TOKENS["surface_alt"]
-BG_RAIL = TOKENS["bg_rail"]
-BG_HOVER = TOKENS["bg_hover"]
-FG = TOKENS["text"]
 FG_MUTED = TOKENS["text_dim"]
-FG_DIM = TOKENS["text_faint"]
 ACCENT = TOKENS["accent"]
-ACCENT_TEXT = TOKENS["accent_ink"]
-ACCENT_FAINT = TOKENS["accent_faint"]
-CYAN = TOKENS["accent2"]
-OK = TOKENS["success"]
-BAD = TOKENS["danger"]
-WARN = TOKENS["warn"]
-BORDER = TOKENS["border"]
-BORDER_SOFT = TOKENS["border_soft"]
-BORDER_GLOW = TOKENS["border_glow"]
 
 
 def _colour(role: str, alpha: int | None = None) -> QColor:
@@ -278,7 +259,6 @@ def _colour(role: str, alpha: int | None = None) -> QColor:
 THEME_NAMES: tuple[str, ...] = design.THEME_NAMES
 DEFAULT_THEME = design.DEFAULT_THEME
 
-MIC_MIN_HOLD_S = 0.35  # shorter than this counts as a click (latch mode)
 METER_FULL_SCALE = 0.2  # a 0.2 peak fills the bar
 METER_INTERVAL_MS = 200
 
@@ -620,12 +600,12 @@ def system_snapshot() -> dict:
         count = os.cpu_count() or 1
         out["cpu"] = max(0.0, min(1.0, float(os.getloadavg()[0]) / count))
     except (OSError, AttributeError):
-        pass
+        pass  # reading is optional; keep the default
     try:
         usage = shutil.disk_usage(str(Path.home()))
         out["disk"] = (usage.used / usage.total) if usage.total else 0.0
     except OSError:
-        pass
+        pass  # reading is optional; keep the default
     try:
         out["mem"] = _macos_memory_fraction()
     except Exception:  # noqa: BLE001 - a gauge may be blank, never fatal
@@ -640,7 +620,6 @@ def _macos_memory_fraction() -> float:
     Monitor shows. Summing every `Pages *` line over-counts (free/inactive/
     speculative are also listed), which is what made the RAM gauge read 100%.
     """
-    import re
 
     proc = subprocess.run(["/usr/bin/vm_stat"], capture_output=True, text=True, timeout=2.0)
     if proc.returncode != 0:
@@ -945,7 +924,7 @@ def qt_safe(func):
                 else:
                     print(detail, file=sys.stderr)
             except BaseException:
-                pass
+                pass  # the error reporter itself must never raise
             return None
 
     return wrapper
@@ -1019,7 +998,7 @@ def _orphan_worker(worker: "FunctionWorker") -> None:
         try:
             signal.disconnect()
         except (RuntimeError, TypeError):
-            pass
+            pass  # the signal had no connection left
     worker.setParent(None)
     _ORPHAN_WORKERS.add(worker)
     worker.finished.connect(lambda w=worker: _ORPHAN_WORKERS.discard(w))
@@ -3890,7 +3869,7 @@ class DesktopWindow(QMainWindow):
                 stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 handle.write(f"[{stamp}] {message}\n")
         except OSError:
-            pass
+            pass  # logging is best effort
 
     def _write_voice_log(self, message: str) -> None:
         self._set_status(message)
@@ -5433,7 +5412,7 @@ class DesktopWindow(QMainWindow):
             try:
                 label.setText(reply)
             except RuntimeError:
-                label = None
+                pass  # Qt already deleted the row's widget
         if not reply.strip():
             if row is not None:
                 row.setParent(None)
@@ -7517,7 +7496,7 @@ class DesktopWindow(QMainWindow):
             marker.parent.mkdir(parents=True, exist_ok=True)
             marker.write_text(datetime.now().isoformat(timespec="seconds") + "\n")
         except OSError:
-            pass
+            pass  # without the marker the step is only offered again
 
         def done(result: dict) -> None:
             peak = result.get("peak")
@@ -9674,7 +9653,7 @@ class DesktopWindow(QMainWindow):
         try:
             subprocess.run(["/usr/bin/open", "-R", str(path)], check=False)
         except OSError:
-            pass
+            pass  # revealing the file is a convenience; the path is shown anyway
         self._set_settings_status(f"override file: {path}", ok=None)
 
     def _open_app_log(self) -> None:
@@ -9953,7 +9932,7 @@ class DesktopWindow(QMainWindow):
         try:
             self._wake_capture_stop.set()
         except BaseException:
-            pass
+            pass  # shutting down; the thread is joined below anyway
         thread = self._wake_thread
         if thread is not None and thread.is_alive():
             thread.join(timeout=1.0)

@@ -120,7 +120,8 @@ def test_an_old_facts_store_is_upgraded_in_place(tmp_path):
     conn.close()
     service = make(tmp_path)
     assert [f.text for f in service.facts_store.list()] == ["User likes tea"]
-    assert learning.LearningService(service.facts_store, service).delete(1) is True
+    got = learning.LearningService(service.facts_store, service).delete(1)
+    assert got is True
 
 
 def test_forget_everything_clears_every_note_and_chat_copy(tmp_path):

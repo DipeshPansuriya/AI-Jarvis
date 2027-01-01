@@ -3,11 +3,8 @@ persistence across restart, one-shot firing via the poll thread,
 interval recurrence rescheduling, and the reminder tools.
 """
 
-import threading
 import time
 from datetime import datetime, timedelta
-
-import pytest
 
 from jarvis.reminders import ReminderPoller, ReminderStore
 from jarvis.tools import ToolRegistry, build_reminder_tools

@@ -225,17 +225,17 @@ def teams_store(sandbox):
         "version: 99\nteams: []\n",
         "teams: nope\n",
         "teams:\n  - id: t\n    name: n\n    members: []\n",  # no lead
-        "teams:\n  - id: t\n    name: n\n    members:\n"
-        "      - {id: a, name: A, prompt: p, role: root, actions: []}\n",
-        "teams:\n  - id: t\n    name: n\n    extra: 1\n    members:\n"
-        "      - {id: a, name: A, prompt: p, role: lead, actions: []}\n",
-        "teams:\n  - id: t\n    name: n\n    members:\n"
-        "      - {id: a, name: A, prompt: p, role: lead, actions: ['rm -rf /']}\n",
-        "teams:\n  - id: 'a\\nb'\n    name: n\n    members:\n"
-        "      - {id: a, name: A, prompt: p, role: lead, actions: []}\n",
-        "teams:\n  - id: t\n    name: n\n    members:\n"
+        ("teams:\n  - id: t\n    name: n\n    members:\n"
+        "      - {id: a, name: A, prompt: p, role: root, actions: []}\n"),
+        ("teams:\n  - id: t\n    name: n\n    extra: 1\n    members:\n"
+        "      - {id: a, name: A, prompt: p, role: lead, actions: []}\n"),
+        ("teams:\n  - id: t\n    name: n\n    members:\n"
+        "      - {id: a, name: A, prompt: p, role: lead, actions: ['rm -rf /']}\n"),
+        ("teams:\n  - id: 'a\\nb'\n    name: n\n    members:\n"
+        "      - {id: a, name: A, prompt: p, role: lead, actions: []}\n"),
+        ("teams:\n  - id: t\n    name: n\n    members:\n"
         "      - {id: a, name: A, prompt: p, role: lead, actions: []}\n"
-        "      - {id: a, name: B, prompt: q, role: member, actions: []}\n",
+        "      - {id: a, name: B, prompt: q, role: member, actions: []}\n"),
     ],
 )
 def test_teams_hostile_files_are_refused(teams_store, body):

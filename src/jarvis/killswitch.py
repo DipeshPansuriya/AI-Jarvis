@@ -40,6 +40,7 @@ own try/except and its own thread, so one broken or hung part never stops the re
 from __future__ import annotations
 
 import logging
+import math
 import threading
 import time
 from datetime import datetime, timezone
@@ -200,7 +201,7 @@ class KillSwitch:
 
 
 def _window(value) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or (isinstance(value, float) and math.isnan(value)):
         return DEFAULT_WINDOW_S
     return min(MAX_WINDOW_S, max(MIN_WINDOW_S, float(value)))
 

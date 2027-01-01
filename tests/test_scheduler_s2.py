@@ -1,7 +1,5 @@
 """Row 2417 (lane S2): the scheduler itself boxes in jobs the assistant made, and scrubs failure text."""
 
-from datetime import timedelta
-
 import pytest
 
 from jarvis import scheduler as sch

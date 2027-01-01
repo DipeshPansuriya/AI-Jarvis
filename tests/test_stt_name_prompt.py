@@ -4,11 +4,6 @@ prompt. Fakes only: no model load, no audio."""
 
 from __future__ import annotations
 
-import os
-
-import pytest
-
-from jarvis.config import JarvisConfig
 from jarvis.stages import _stt_name_list, _stt_prompt_section, build_stt
 
 
@@ -26,7 +21,7 @@ def _cfg(tmp_path, name="Jarvis", **llm):
 
 
 def test_name_list_includes_app_projects_and_roster(monkeypatch, tmp_path):
-    import jarvis.stages as stages
+    from jarvis import stages
 
     monkeypatch.setattr(
         "jarvis.team_bridge.default_roster",

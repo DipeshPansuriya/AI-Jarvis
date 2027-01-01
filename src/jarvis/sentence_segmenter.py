@@ -36,7 +36,6 @@ _ABBREVIATIONS = frozenset(
 )
 # Devanagari abbreviations that end in a period: डॉ. शर्मा, प्रो. राव, श्री. / रु. 500.
 _DEVANAGARI_ABBREVIATIONS = frozenset({"डॉ", "प्रो", "रु", "श्री", "श्रीमती", "कु", "सं", "पृ"})
-_TOKEN_BEFORE = re.compile(r"([\w.]+)[.!?…]*$")
 
 
 def _is_abbreviation(before: str, terminator: str) -> bool:

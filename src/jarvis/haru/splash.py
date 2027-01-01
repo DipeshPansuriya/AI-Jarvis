@@ -18,8 +18,6 @@ already unloaded or for someone who does not want the app touching it.
 
 from __future__ import annotations
 
-import os
-import shutil
 import socket
 import subprocess
 import time
@@ -62,7 +60,7 @@ class SplashController:
         self.relaunch = bool(relaunch)
         self.port = int(port)
         self._runner = runner or _subprocess_runner
-        self._port_open = port_open or (lambda port: _port_open(port))
+        self._port_open = port_open or _port_open
         self._logger = logger or (lambda _message: None)
         self._sleep = sleep
         self.app_path = app_path

@@ -138,7 +138,7 @@ def test_no_fallback_stays_on_the_primary_and_logs_once():
 
 def test_probe_checks_the_profile_model_is_listed(monkeypatch):
     """A stale server answering /models with another model is not healthy."""
-    import jarvis.stages.llm_router as router_module
+    from jarvis.stages import llm_router as router_module
 
     class _Response:
         def __enter__(self):
@@ -164,7 +164,7 @@ def test_probe_treats_a_404_listing_as_up(monkeypatch):
     """Ollama-style servers: a 404 on /models is not a dead endpoint."""
     import urllib.error
 
-    import jarvis.stages.llm_router as router_module
+    from jarvis.stages import llm_router as router_module
 
     calls = {"n": 0}
 
@@ -183,7 +183,7 @@ def test_probe_treats_a_404_listing_as_up(monkeypatch):
 
 
 def test_remote_endpoint_is_not_probed(monkeypatch):
-    import jarvis.stages.llm_router as router_module
+    from jarvis.stages import llm_router as router_module
 
     def boom(*args, **kwargs):
         raise AssertionError("remote endpoint must not be probed")

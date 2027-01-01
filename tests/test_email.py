@@ -543,7 +543,7 @@ def test_module_has_no_smtp_logging_or_body_prints():
 
 def test_email_module_imports_without_network_dependency():
     # Import must not require any third-party package.
-    import jarvis.mail as mod
+    from jarvis import mail as mod
 
     assert mod.imaplib is imaplib
 

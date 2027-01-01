@@ -44,7 +44,8 @@ def test_system_audit_lines_link_to_the_previous_hash(tmp_path):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
     for n in range(3):
-        assert log.append({"action": "x", "n": n})
+        got = log.append({"action": "x", "n": n})
+        assert got
 
     rows = rows_of(path)
     assert len(rows) == 3
@@ -63,7 +64,8 @@ def test_edited_line_is_reported_as_the_first_broken_line(tmp_path, capsys):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
     for n in range(4):
-        assert log.append({"action": "fs_copy", "n": n, "phase": "result"})
+        got = log.append({"action": "fs_copy", "n": n, "phase": "result"})
+        assert got
 
     rows = rows_of(path)
     rows[1]["phase"] = "tampered"
@@ -84,7 +86,8 @@ def test_removed_line_is_detected_at_the_next_link(tmp_path):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
     for n in range(3):
-        assert log.append({"action": "x", "n": n})
+        got = log.append({"action": "x", "n": n})
+        assert got
 
     rows = rows_of(path)
     del rows[1]
@@ -100,7 +103,8 @@ def test_stripping_chain_fields_after_the_chain_started_is_detected(tmp_path):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
     for n in range(3):
-        assert log.append({"action": "x", "n": n})
+        got = log.append({"action": "x", "n": n})
+        assert got
 
     rows = rows_of(path)
     del rows[-1]["hash"]
@@ -117,7 +121,8 @@ def test_corrupted_hash_field_is_not_quietly_treated_as_legacy(tmp_path):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
     for n in range(2):
-        assert log.append({"action": "x", "n": n})
+        got = log.append({"action": "x", "n": n})
+        assert got
 
     rows = rows_of(path)
     rows[0]["hash"] = "not-a-sha256"
@@ -155,7 +160,8 @@ def test_appending_after_a_legacy_line_links_to_its_bytes(tmp_path):
     path.write_bytes(legacy)
 
     log = sa.AuditLog(path)
-    assert log.append({"event": "team.updated"})
+    got = log.append({"event": "team.updated"})
+    assert got
 
     rows = rows_of(path)
     assert len(rows) == 2
@@ -172,7 +178,8 @@ def test_rotation_keeps_one_chain_across_files(tmp_path):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path, max_bytes=1200, keep=50)
     for n in range(30):
-        assert log.append({"action": "fill", "n": n, "detail": "y" * 40})
+        got = log.append({"action": "fill", "n": n, "detail": "y" * 40})
+        assert got
     rotated = tmp_path / "system-audit.jsonl.1"
     assert rotated.exists()
 
@@ -188,12 +195,14 @@ def test_append_after_a_rotation_crash_heals_the_chain(tmp_path):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
     for n in range(2):
-        assert log.append({"action": "x", "n": n})
+        got = log.append({"action": "x", "n": n})
+        assert got
     # Simulate a crash after the rename and before the first write in the new file.
     last = rows_of(path)[-1]
     path.replace(tmp_path / "system-audit.jsonl.1")
 
-    assert log.append({"action": "after-crash"})
+    got = log.append({"action": "after-crash"})
+    assert got
     rows = rows_of(path)
     assert rows[0]["prev"] == last["hash"]
     assert audit_chain.verify_path(path).ok
@@ -203,7 +212,8 @@ def test_tamper_in_a_rotated_file_is_found(tmp_path):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path, max_bytes=1200, keep=50)
     for n in range(10):
-        assert log.append({"action": "fill", "n": n, "detail": "y" * 40})
+        got = log.append({"action": "fill", "n": n, "detail": "y" * 40})
+        assert got
     rotated = tmp_path / "system-audit.jsonl.1"
     assert rotated.exists()
 
@@ -285,7 +295,8 @@ def test_cli_main_dispatches_audit_verify(tmp_path, capsys):
 
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
-    assert log.append({"action": "x"})
+    got = log.append({"action": "x"})
+    assert got
 
     assert cli.main(["audit", "verify", str(path)]) == 0
     assert "ok" in capsys.readouterr().out
@@ -301,7 +312,8 @@ def test_verify_json_output_names_the_broken_line(tmp_path, capsys):
     path = tmp_path / "system-audit.jsonl"
     log = sa.AuditLog(path)
     for n in range(2):
-        assert log.append({"action": "x", "n": n})
+        got = log.append({"action": "x", "n": n})
+        assert got
     rows = rows_of(path)
     rows[0]["n"] = 99
     write_rows(path, rows)

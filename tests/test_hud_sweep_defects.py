@@ -17,7 +17,7 @@ from __future__ import annotations
 import pytest
 from PySide6.QtWidgets import QApplication, QLabel, QLineEdit, QPushButton, QWidget
 
-from jarvis.ui import hud, hud_calendar, hud_command, hud_jobs, hud_projects_team, hud_workspace
+from jarvis.ui import hud, hud_calendar, hud_command, hud_jobs, hud_projects_team
 
 FORBIDDEN = ("JARVIS", "HEY JARVIS", "hey jarvis")
 DASH = "\u2014"
@@ -64,7 +64,7 @@ def _pump(qapp, page, refresh=True, width=1016, height=800):
         try:
             page.refresh()
         except Exception:
-            pass
+            pass  # the sweep checks layout; a failing refresh is not its subject
     page.resize(width, height)
     page.show()
     for _ in range(6):

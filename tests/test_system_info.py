@@ -37,7 +37,6 @@ class Fake:
     def __call__(self, argv, timeout=20.0):
         argv = list(argv)
         self.calls.append(argv)
-        key = " ".join(argv[:3]) if argv[0] != "osascript" else "osascript"
         for k, v in self.over.items():
             if " ".join(argv).startswith(k):
                 return v if isinstance(v, CommandResult) else CommandResult(argv, 0, v)

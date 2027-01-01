@@ -14,7 +14,7 @@ stdlib (and yaml for that one read); pure functions (``now`` is injectable).
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 
 DEFAULT_MAX_AGE_MIN = 30
 _FMT = "%Y-%m-%d %H:%M %z"
@@ -80,7 +80,7 @@ def _autoload() -> float:
             if isinstance(sec, dict) and "max_age_minutes" in sec:
                 limit = sec["max_age_minutes"]
     except ImportError:
-        pass
+        pass  # no YAML library: keep the default
     return configure({"freshness": {"max_age_minutes": limit}} if limit is not None else {})
 
 

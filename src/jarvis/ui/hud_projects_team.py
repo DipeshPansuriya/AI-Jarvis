@@ -137,7 +137,6 @@ _CHIP_ORDER: tuple[tuple[str, tuple[str, ...], str], ...] = (
     ("done", ("done", "dropped", "closed", "complete", "completed"), "ok"),
 )
 _STATE_KEYS = {word: key for key, words, _tone in _CHIP_ORDER for word in words}
-_CHIP_TONE = {key: tone for key, _words, tone in _CHIP_ORDER}
 
 _ROSTER_ORDER = ("working", "review", "idle")
 _WORKING_WORDS = frozenset({"working", "busy", "active", "in progress", "on task"})

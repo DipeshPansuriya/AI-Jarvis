@@ -96,7 +96,7 @@ class WeatherConnector:
                 f"chance of rain {float(daily['precipitation_probability_max'][0]):.0f}%."
             )
         except (KeyError, IndexError, TypeError, ValueError):
-            pass
+            pass  # no forecast block; report the current weather only
         out = mark_untrusted("weather (Open-Meteo)", "\n".join(lines))
         self.cache.put(key, out)
         return out

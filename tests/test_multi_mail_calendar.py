@@ -9,7 +9,6 @@ var name.
 
 from __future__ import annotations
 
-import os
 import datetime as dt
 from pathlib import Path
 
@@ -22,7 +21,6 @@ from jarvis.calendar import (
     CalendarQuery,
     build_calendar_manager,
     build_calendar_tools,
-    CalendarInfo,
 )
 from jarvis.config import ConfigError, JarvisConfig
 from jarvis.mail import (
@@ -78,7 +76,7 @@ class _FrozenDateTime(dt.datetime):
 def calendar_today(monkeypatch):
     """Freeze 'today' in the calendar and agent layers to the fixture day."""
     import jarvis.agent as agent
-    import jarvis.calendar as calendar
+    from jarvis import calendar
 
     monkeypatch.setattr(calendar, "datetime", _FrozenDateTime)
     monkeypatch.setattr(agent, "datetime", _FrozenDateTime)

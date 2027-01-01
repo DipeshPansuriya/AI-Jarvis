@@ -33,7 +33,6 @@ import time
 import unicodedata
 import zipfile
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Callable
 
 from .shell_policy import PolicyError, _has_bad_chars
@@ -209,7 +208,7 @@ def _is_under(real: str, root: str) -> bool:
             if os.path.samestat(os.stat(cur), root_st):
                 return True
         except OSError:
-            pass
+            pass  # cannot stat this level; keep walking up
         parent = os.path.dirname(cur)
         if parent == cur:
             return False

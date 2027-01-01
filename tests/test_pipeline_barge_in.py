@@ -257,7 +257,7 @@ def test_config_rejects_a_non_boolean(shipped_cfg):
 
 
 def test_from_config_reads_the_flag(shipped_cfg, monkeypatch):
-    import jarvis.pipeline as pl
+    from jarvis import pipeline as pl
     from jarvis.config import JarvisConfig
 
     for name in ("build_wake", "build_vad", "build_stt", "build_tts", "build_llm"):

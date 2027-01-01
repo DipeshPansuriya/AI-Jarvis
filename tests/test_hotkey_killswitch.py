@@ -103,7 +103,7 @@ def test_quartz_escape_keycode_is_translated():
         CGPreflightListenEventAccess=lambda: True, kCGEventKeyDown=10, kCGEventKeyUp=11,
         kCGSessionEventTap=1, kCGHeadInsertEventTap=2, kCGEventTapOptionListenOnly=3,
         CGEventTapCreate=lambda *a: object(), CFMachPortCreateRunLoopSource=lambda *a: object(),
-        CFRunLoopGetCurrent=lambda: object(), CFRunLoopAddSource=lambda *a: None, kCFRunLoopCommonModes=0,
+        CFRunLoopGetCurrent=object, CFRunLoopAddSource=lambda *a: None, kCFRunLoopCommonModes=0,
         CGEventTapEnable=lambda tap, on: calls.enabled.append(on), CFRunLoopRun=lambda: None,
         CFRunLoopStop=lambda loop: None,
         kCGKeyboardEventKeycode=9, kCGKeyboardEventAutorepeat=8,

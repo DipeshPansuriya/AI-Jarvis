@@ -8,8 +8,6 @@ import json
 import stat
 from datetime import datetime, timezone
 
-import pytest
-
 from jarvis import skill_suggestions as ss
 from jarvis.trace import TraceRecorder
 

@@ -84,5 +84,5 @@ def schedule_words(expression: str, tz: str = "", language: str = "en") -> str:
                 return _at(language, "sched.daily", min(plan.hours), min(plan.minutes), tz)
             return _cron(plan, text, tz, language)
     except (scheduler.ScheduleError, ValueError):
-        pass
+        pass  # unreadable schedule: use the generic wording
     return i18n.t("sched.custom", language)

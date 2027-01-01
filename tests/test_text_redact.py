@@ -90,7 +90,7 @@ def test_text_that_needed_no_redaction_keeps_its_exact_bytes():
 
 
 def test_the_limits_are_stated_in_the_docstrings():
-    import jarvis.text_redact as tr
+    from jarvis import text_redact as tr
 
     doc = (tr.__doc__ + tr.redact_free_text.__doc__ + tr.scrub.__doc__).lower()
     for word in ("best-effort", "not", "email", "base64"):

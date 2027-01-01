@@ -8,8 +8,6 @@ system message, never a fake user/assistant turn.
 
 import copy
 
-import pytest
-
 from jarvis import dashboard_data
 from jarvis.config import JarvisConfig
 from jarvis.session_compression import (

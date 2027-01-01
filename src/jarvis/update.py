@@ -144,7 +144,7 @@ def save_state(update: dict, state_path=None) -> None:
         try:
             os.unlink(tmp)
         except OSError:
-            pass
+            pass  # best-effort cleanup; the original error is re-raised
         raise
 
 
@@ -229,7 +229,7 @@ def check(repo, *, remote: str = "origin", branch: str = "main", state_path=None
         save_state({"last_checked": res.checked_at, "behind": behind, "commits": res.commits, "latest": res.latest,
                     "remote": remote, "branch": branch}, state_path)
     except OSError:
-        pass
+        pass  # the state file is only a record; the result still stands
     return res
 
 
@@ -324,7 +324,7 @@ def _go_back(repo: Path, previous: str, why: str, state_path, *, deps_runner: De
     try:
         save_state({"last_result": "rolled_back", "last_result_at": _now(), "applied": ""}, state_path)
     except OSError:
-        pass
+        pass  # the state file is only a record; the result still stands
     message = f"{why} I went back to {previous[:9]}; nothing is lost."
     if deps_differ:  # the code is old again but the installed packages may still be the new ones
         command = list(deps_command or DEFAULT_DEPS_COMMAND)
@@ -380,7 +380,7 @@ def apply(repo, *, remote: str = "origin", branch: str = "main", state_path=None
         save_state({"applied": applied, "last_result": "updated", "last_result_at": _now(), "behind": 0, "commits": []},
                    state_path)
     except OSError:
-        pass
+        pass  # the state file is only a record; the result still stands
     msg = f"Updated to {applied[:9]}."
     if synced:
         msg += " Dependencies were updated too."

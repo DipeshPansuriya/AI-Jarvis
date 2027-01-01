@@ -17,14 +17,12 @@ import pytest
 import yaml
 
 from jarvis import cli, email_setup
-from jarvis.config import JarvisConfig
 from jarvis.email_setup import (
     ImapSettings,
     run_check,
     run_setup,
     write_email_settings,
 )
-from jarvis.mail import EmailError, ImapEmailBackend
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = REPO_ROOT / "config" / "jarvis.yaml"
@@ -286,3 +284,33 @@ def test_write_email_settings_never_writes_secret_looking_keys(tmp_path):
     forbidden = {"password", "pass", "secret", "token", "api_key"}
     assert not (forbidden & set(data["email"]))
     assert not (forbidden & set(data["email"]["imap"]))
+
+
+def test_a_rejected_env_var_name_is_not_echoed_back(tmp_path):
+    typed = "abcd efgh ijkl mnop"  # a password pasted into the NAME prompt
+    lines: list[str] = []
+    code = run_setup(
+        config_path=CONFIG_PATH,
+        host="imap.example.com",
+        username="me@example.com",
+        password_env=typed,
+        write_path=tmp_path / "user.yaml",
+        assume_yes=True,
+        check=False,
+        out=lines.append,
+    )
+    assert code == 1
+    assert "invalid password env-var name" in "\n".join(lines)
+    assert typed not in "\n".join(lines)
+
+
+@pytest.mark.parametrize("typed", ["abcdefghijklmnop", "Hunter2_x", "ABCDEFGHIJKL"])
+def test_a_password_that_looks_like_an_identifier_is_not_accepted_as_a_name(typed):
+    with pytest.raises(email_setup.SetupError) as err:
+        email_setup.validate_env_name(typed)
+    assert typed not in str(err.value)
+
+
+@pytest.mark.parametrize("name", ["JARVIS_EMAIL_PASSWORD", "MAIL_PASS_WORK_V2", "_MAIL_PW"])
+def test_usual_env_var_names_are_accepted(name):
+    assert email_setup.validate_env_name(name) == name

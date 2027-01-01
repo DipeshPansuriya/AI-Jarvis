@@ -129,7 +129,6 @@ def _probe_models(profile: Mapping, timeout_s: float) -> tuple[bool, str]:
     paths.append("/models")
     model = str(profile.get("model") or "").strip()
     last_error = ""
-    saw_listing = False
     for path in paths:
         url = f"{base}{path}"
         request = urllib.request.Request(url, method="GET", headers={"Accept": "application/json"})
@@ -147,12 +146,9 @@ def _probe_models(profile: Mapping, timeout_s: float) -> tuple[bool, str]:
         try:
             payload = json.loads(raw.decode() or "{}")
         except ValueError:
-            last_error = "unparseable models payload"
             continue
         if isinstance(payload, dict) and "data" not in payload and "models" not in payload:
-            last_error = "unexpected models payload"
             continue
-        saw_listing = True
         entries = payload.get("data") or payload.get("models") or []
         if model and isinstance(entries, list) and entries:
             ids = []
@@ -164,8 +160,6 @@ def _probe_models(profile: Mapping, timeout_s: float) -> tuple[bool, str]:
             if ids and model not in ids:
                 return False, f"model {model} not listed on this endpoint"
         return True, "ok"
-    if saw_listing:
-        return True, last_error or "ok"
     # Every path 404'd: the server answered, so it is up (no listing to check).
     return True, "no models listing (assumed up)"
 

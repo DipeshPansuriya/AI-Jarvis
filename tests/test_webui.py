@@ -930,7 +930,7 @@ def test_chat_non_string_message_is_400_and_oversize_is_413(ui):
     try:
         conn.sock.sendall(big)
     except OSError:
-        pass
+        pass  # the server may close before the whole body is sent
     assert conn.getresponse().status == 413
     conn.close()
 

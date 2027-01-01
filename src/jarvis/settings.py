@@ -217,7 +217,6 @@ KOKORO_VOICES: tuple[str, ...] = (
 # voice_selection.sarvam.tts.model) but offers ONE control instead of two.
 # The alias never appears in the config file.
 TTS_MODEL_KEY = "voice_selection.tts.model"
-SARVAM_TTS_MODEL = "bulbul:v3"
 
 
 def _speaker_allowed(model_id: str, persona: str) -> bool:
@@ -427,12 +426,6 @@ def field_groups(merged: dict, *, keychain_backend=None) -> list[Group]:
     if active not in (llm.get("profiles") or {}):
         active = "splash"
     base = f"llm.profiles.{active}"
-    wake_word = ((merged.get("wake") or {}).get("wake_word") or {})
-    stt = ((merged.get("stt") or {}).get("faster_whisper") or {})
-    tts = ((merged.get("tts") or {}).get("kokoro") or {})
-    imap = ((merged.get("email") or {}).get("imap") or {})
-    caps = ((merged.get("media") or {}).get("caps") or {})
-    per_req = (caps.get("per_request_usd") or {})
     voice_selection = merged.get("voice_selection") or {}
     sarvam = voice_selection.get("sarvam") or {}
     api_env = str(sarvam.get("api_key_env") or "SARVAM_API_KEY")

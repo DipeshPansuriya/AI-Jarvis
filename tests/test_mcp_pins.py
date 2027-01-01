@@ -267,7 +267,6 @@ def test_cli_accept_requires_a_server_name(monkeypatch, capsys):
 
 import fcntl  # noqa: E402
 import threading  # noqa: E402
-import time  # noqa: E402
 from types import SimpleNamespace  # noqa: E402
 
 

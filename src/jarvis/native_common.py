@@ -80,7 +80,7 @@ def play_wav(path: str | Path, timeout_s: float = 120.0,
             try:
                 proc_holder.remove(proc)
             except ValueError:
-                pass
+                pass  # already removed
     detail = (err or b"").decode("utf-8", "replace").strip()
     return int(proc.returncode), detail
 

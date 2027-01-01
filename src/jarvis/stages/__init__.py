@@ -7,7 +7,7 @@ stage at module load except through these registries.
 import warnings
 import sys
 
-from ..config import ConfigError
+from ..config import ConfigError, name_wake_cfg, voice_selection_cfg
 from .base import (
     AudioClip,
     ChatMessage,

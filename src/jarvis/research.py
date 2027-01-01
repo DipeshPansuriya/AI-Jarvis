@@ -396,8 +396,8 @@ class ResearchResult:
                 f"- unsupported: {sum(f.status == 'unsupported' for f in self.findings)}",
                 f"- stages: {', '.join(s['stage'] for s in self.steps)}",
                 "",
-                "_Confidence is heuristic support (claim words found in cited text), "
-                "not a model probability. Unsupported claims are shown, not hidden._",
+                ("_Confidence is heuristic support (claim words found in cited text), "
+                "not a model probability. Unsupported claims are shown, not hidden._"),
                 "",
             ]
         )

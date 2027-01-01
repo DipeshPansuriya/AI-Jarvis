@@ -10,7 +10,6 @@ pytest.importorskip("PySide6")
 
 from PySide6.QtWidgets import QPushButton  # noqa: E402
 
-from jarvis import desktop_qt  # noqa: E402
 from jarvis.ui import orb as orb_mod  # noqa: E402
 from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 
@@ -145,8 +144,6 @@ def test_advanced_toggle_hides_paths_and_raw_numbers_by_default(qapp, win, tmp_p
 
     win.show()
     pump(qapp)
-    hidden = [win.meter_label, win.input_label, win.voice_model, win.voice_device,
-              win.core_readout, win.override_path_label, win.command_memory_detail]
     # Advanced defaults on (config advanced: true): the rows are not explicitly
     # hidden. Turning Advanced off hides them; turning it back on shows them.
     assert not win.meter_label.isHidden()

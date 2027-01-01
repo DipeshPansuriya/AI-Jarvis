@@ -10,7 +10,6 @@ from datetime import UTC, datetime
 
 import pytest
 
-from jarvis import scheduler as sch
 from jarvis.scheduler import FakeClock, Job, ScheduleError, Scheduler, ScheduleStore
 
 BAD_SQL = (

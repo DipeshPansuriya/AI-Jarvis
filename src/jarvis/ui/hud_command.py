@@ -40,6 +40,7 @@ forward theme and Reduce-motion changes to it.
 from __future__ import annotations
 
 import logging
+import math
 import threading
 from collections.abc import Callable, Sequence
 from datetime import datetime, timedelta
@@ -133,7 +134,7 @@ def _number(value) -> float | None:
         number = float(value)
     except (TypeError, ValueError):
         return None
-    return number if number == number and abs(number) != float("inf") else None
+    return number if math.isfinite(number) else None
 
 
 def _mapping(value: Any) -> dict:
@@ -1060,7 +1061,7 @@ class HudCommandPage(QWidget):
         try:
             self._toast.show_message("Done", message)
         except RuntimeError:
-            pass
+            pass  # the toast widget was already deleted
         self._tell_window(message, bad=False)
         refresh = getattr(getattr(self.window_ref, "panels", {}).get("hud-calendar"), "refresh", None)
         if kind == "event" and callable(refresh):

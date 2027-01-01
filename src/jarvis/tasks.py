@@ -49,7 +49,6 @@ MAX_NOTES = 4000
 MAX_TAGS = 10
 MAX_TAG = 30
 _ALL_DAY = dtime(23, 59, 59)
-_UNSET = object()
 
 
 class TaskError(ValueError):
@@ -76,7 +75,7 @@ def local_zone():
         if "zoneinfo/" in real:
             return ZoneInfo(real.split("zoneinfo/", 1)[1])
     except (ZoneInfoNotFoundError, ValueError, OSError):
-        pass
+        pass  # fall back to the current UTC offset below
     return datetime.now().astimezone().tzinfo or timezone.utc
 
 

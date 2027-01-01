@@ -205,7 +205,7 @@ def test_36_authed_trickle_sockets_do_not_make_a_second_paired_phone_fail(env):
                 try:
                     sock.sendall(b"x")  # one byte, the trickle
                 except OSError:
-                    pass
+                    pass  # the server already closed this socket
             try:
                 status, _, _ = env.request("GET", "/phone/api/status", token=token_b)
             except OSError:

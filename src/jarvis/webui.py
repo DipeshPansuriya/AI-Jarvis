@@ -54,7 +54,6 @@ import binascii
 import contextlib
 import ipaddress
 import json
-import os
 import re
 import secrets
 import shutil
@@ -67,7 +66,7 @@ import tempfile
 import threading
 import time
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime
 from email import policy as _email_policy
 from email.parser import BytesParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -77,7 +76,6 @@ from urllib.parse import parse_qs, quote, unquote
 from . import phone as phone_module, presets as presets_module, proactive, scheduler, skills, tls_util
 from .config import ConfigError, JarvisConfig
 from .io import read_wav, write_wav
-from .memory import MemoryHit, search_memory_fts
 from .stages.base import StageError
 
 from .dashboard_data import (  # noqa: F401 - re-exported for callers/tests
@@ -245,11 +243,7 @@ class JarvisApp(DashboardData):
     """Web dashboard: the shared collectors plus the browser push-to-talk turn."""
 
     def __init__(self, config_path: str | Path = DEFAULT_CONFIG, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT):
-        self.config_path = str(config_path)
-        self.host = host
-        self.port = int(port)
-        self._cached: JarvisConfig | None = None
-        self._cached_mtime: float | None = None
+        super().__init__(config_path, host, port)
         # Voice stages load lazily (Whisper/Kokoro are heavy) and can be
         # replaced by tests; the audio dir is created on first TTS write.
         self._stt_stage = None
@@ -312,7 +306,7 @@ class JarvisApp(DashboardData):
             for old in files[: max(0, len(files) - keep)]:
                 old.unlink(missing_ok=True)
         except OSError:
-            pass
+            pass  # pruning old files is best effort
 
     def voice_audio_path(self, name: str) -> Path | None:
         """Resolve a served wav id; None for anything outside the audio dir."""
@@ -749,7 +743,7 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             self._route_get()
         except (BrokenPipeError, ConnectionResetError):
-            pass
+            pass  # the client went away; nothing to answer
         except Exception as exc:  # noqa: BLE001 - the page must not die
             if not self._sent:
                 self.log_message("%s internal error: %s: %s", self.command, type(exc).__name__, exc)
@@ -900,7 +894,7 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             self._route_post()
         except (BrokenPipeError, ConnectionResetError):
-            pass
+            pass  # the client went away; nothing to answer
         except Exception as exc:  # noqa: BLE001 - the server must not die
             if not self._sent:
                 self.log_message("%s internal error: %s: %s", self.command, type(exc).__name__, exc)
@@ -1392,7 +1386,7 @@ class _PhoneHandler(_Handler):
         try:
             route()
         except (BrokenPipeError, ConnectionResetError, TimeoutError, ssl.SSLError):
-            pass
+            pass  # the client went away; nothing to answer
         except Exception as exc:  # noqa: BLE001 - the phone server must not die
             if not self._sent:
                 self.log_message("%s internal error: %s", self.command, type(exc).__name__)

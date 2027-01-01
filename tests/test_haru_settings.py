@@ -5,12 +5,7 @@ import socket
 import pytest
 
 from jarvis.haru.errors import HaruUnavailable
-from jarvis.haru.settings import (
-    DEFAULT_MAX_RSS_MB,
-    HaruSettings,
-    helper_running,
-    settings_from_config,
-)
+from jarvis.haru.settings import DEFAULT_MAX_RSS_MB, helper_running, settings_from_config
 
 
 def _enabled(**overrides):

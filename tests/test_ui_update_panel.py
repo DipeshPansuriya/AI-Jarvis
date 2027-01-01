@@ -10,7 +10,6 @@ import pytest
 
 pytest.importorskip("PySide6")
 
-from jarvis import i18n  # noqa: E402
 from jarvis import update as upd  # noqa: E402
 from jarvis.ui.update_panel import UpdateController, UpdatePanel  # noqa: E402
 from test_desktop_qt import qapp  # noqa: E402,F401

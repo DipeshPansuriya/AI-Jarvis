@@ -1,6 +1,5 @@
 """Proactive layer: quiet hours, cool-down (no looping alerts), system checks, briefing."""
 
-import json
 import os
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
@@ -9,7 +8,11 @@ import pytest
 
 from jarvis import proactive
 from jarvis.proactive import (
-    AlertCooldown, ProactiveConfig, ProactiveEngine, QuietHours, check_battery, check_disk, check_load,
+    AlertCooldown,
+    QuietHours,
+    check_battery,
+    check_disk,
+    check_load,
     parse_pmset,
 )
 

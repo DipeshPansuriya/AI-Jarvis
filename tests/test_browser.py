@@ -463,7 +463,8 @@ def test_build_browser_backend_disabled_unknown_and_fake():
         {"enabled": True, "backend": "fake", "fake": {"pages": {EXAMPLE: {"title": "x"}}}}
     )
     assert isinstance(fake, FakeBrowserBackend)
-    assert fake.open(EXAMPLE).title == "x"
+    got = fake.open(EXAMPLE)
+    assert got.title == "x"
 
 
 # ---------- domain policy ----------
@@ -910,7 +911,8 @@ def test_build_browser_session_disabled_and_fake(tmp_path):
     assert session.tracker.caps.max_pages == 2
     assert session.tracker.caps.max_steps == 3
     assert session.text_char_limit == 123
-    assert session.open(EXAMPLE).title == "Built"
+    got = session.open(EXAMPLE)
+    assert got.title == "Built"
 
 
 def test_build_browser_session_browser_use_wires_live_backend(tmp_path):
@@ -943,7 +945,7 @@ def test_guard_confirm_executes_real_backend_perform(tmp_path):
     assert isinstance(session, BrowserSession)
     driver = FakeDriver()
     session.backend._driver = driver
-    page = session.open(EXAMPLE)
+    session.open(EXAMPLE)
     with pytest.raises(ApprovalRequired) as exc:
         session.act("click", target="#buy", intent="buy")
     assert ("perform" not in [call[0] for call in driver.calls])

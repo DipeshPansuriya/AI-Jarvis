@@ -100,7 +100,7 @@ def _ring_pixels(widget, ring, edge_only=True):
     w, h = img.width(), img.height()
     for x in range(w):
         for y in range(h):
-            if x > 22 and 2 < y < h - 3 and 2 < x < w - 3:
+            if x > 22 and 2 < y < h - 3 and x < w - 3:
                 continue  # only the outline band (and the left indicator column)
             if img.pixelColor(x, y).rgb() == want:
                 return True

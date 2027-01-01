@@ -92,7 +92,6 @@ from .memory_store import Memory, forget_one, memory_config
 
 log = logging.getLogger(__name__)
 
-ROW = 2494
 
 #: Default store, the same path ``memory.backend_from_config`` writes.
 DEFAULT_DB_PATH = "~/.jarvis/memory.db"
@@ -1225,7 +1224,7 @@ class HudMemoryPage(QWidget):
         self.recall_hint.setWordWrap(True)
         self.recall_card.body.addWidget(self.recall_hint)
         self.recall_rows: list[QLabel] = []
-        for _query in RECALL_QUERIES:
+        for _ in RECALL_QUERIES:
             row = QLabel(DASH)
             row.setObjectName("hudDetail")
             row.setWordWrap(True)
@@ -2192,7 +2191,7 @@ class FactsCard(QFrame):
             try:
                 conn.close()
             except sqlite3.Error:
-                pass
+                pass  # already closed or broken; nothing to release
 
     def close(self) -> None:  # noqa: A003 - Qt API
         self._close_conn()

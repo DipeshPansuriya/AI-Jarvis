@@ -39,6 +39,7 @@ every phrase table below is our own.
 from __future__ import annotations
 
 import itertools
+import math
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -486,7 +487,7 @@ def _say(value) -> str:
         num = float(value)
     except (TypeError, ValueError):
         return ""
-    if num != num:  # NaN from a damaged probe
+    if math.isnan(num):  # NaN from a damaged probe
         return ""
     num = round(num, 1)
     return str(int(num)) if num == int(num) else f"{num:.1f}"
@@ -543,7 +544,7 @@ def _cpu_text(data, lang: str) -> str | None:
             continue
         name = str(row.get("name") or "").strip()
         pct = row.get("cpu_percent")
-        if not name or isinstance(pct, bool) or not isinstance(pct, (int, float)) or pct != pct:
+        if not name or isinstance(pct, bool) or not isinstance(pct, (int, float)) or (isinstance(pct, float) and math.isnan(pct)):
             continue
         rows.append((name[:60], float(pct)))
     if not rows:
@@ -647,7 +648,7 @@ class FastPath:
 
         def number(key: str, default: float) -> float:
             value = section.get(key, default)
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or value < 0:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or (isinstance(value, float) and math.isnan(value)) or value < 0:
                 return default
             return float(value)
 

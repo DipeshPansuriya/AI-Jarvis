@@ -315,7 +315,7 @@ class DesktopApp:
                 stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 handle.write(f"[{stamp}] {message}\n")
         except OSError:
-            pass
+            pass  # logging is best effort
 
     # -- banners -----------------------------------------------------------
 
@@ -378,7 +378,7 @@ class DesktopApp:
         self._overview_note = tk.StringVar(value="")
         tk.Label(bar, textvariable=self._overview_note, bg=BG, fg=FG_MUTED,
                  font=("Helvetica", 10), anchor="w").pack(side="left")
-        ttk.Button(bar, text="Refresh", command=lambda: self._refresh_overview()).pack(side="right")
+        ttk.Button(bar, text="Refresh", command=self._refresh_overview).pack(side="right")
 
         self._panel_refresh["overview"] = self._refresh_overview
         if self._meter_after is None and self._running:
@@ -748,7 +748,7 @@ class DesktopApp:
             marker.parent.mkdir(parents=True, exist_ok=True)
             marker.write_text(datetime.now().isoformat(timespec="seconds") + "\n")
         except OSError:
-            pass
+            pass  # without the marker the step is only offered again
 
         def work() -> dict:
             return doctor.run_mic_check(request=True, timeout_s=60.0,
@@ -1617,7 +1617,7 @@ class DesktopApp:
                 try:
                     label.configure(text=f"{float(variable.get()):g}")
                 except (tk.TclError, ValueError):
-                    pass
+                    pass  # half-typed value: keep the old label
 
             var.trace_add("write", _sync)
             widget.configure(command=_sync)
@@ -1779,7 +1779,7 @@ class DesktopApp:
         try:
             subprocess.run(["/usr/bin/open", "-R", str(path)], check=False)
         except OSError:
-            pass
+            pass  # revealing the file is a convenience; the path is shown anyway
         self._set_config_status(f"override file: {path}", bad=False)
 
     def _set_config_status(self, message: str, bad: bool = False) -> None:
@@ -1787,7 +1787,7 @@ class DesktopApp:
             self.config_status.set(message)
             self.config_status_label.configure(fg=BAD if bad else OK)
         except AttributeError:
-            pass
+            pass  # the settings tab is not built
 
     # -- lifecycle ---------------------------------------------------------
 
@@ -1837,13 +1837,13 @@ def main(argv: list[str] | None = None) -> int:
         try:
             root.destroy()
         except tk.TclError:
-            pass
+            pass  # the window is already gone
         return 1
 
     try:
         root.mainloop()
     except KeyboardInterrupt:
-        pass
+        pass  # Ctrl-C is a normal way to quit
     return 0
 
 

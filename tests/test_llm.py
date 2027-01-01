@@ -50,7 +50,6 @@ class _FakeLlmServer(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         REQUESTS.append((self.path, body))
         if body.get("stream"):
-            chunks = ["Hello, ", "how ", "are", " you?"]
             if _STREAM_FAIL["truncate"] and self.path.endswith("/chat/completions"):
                 # 200 + one SSE event, then cut the connection mid-stream
                 self.send_response(200)

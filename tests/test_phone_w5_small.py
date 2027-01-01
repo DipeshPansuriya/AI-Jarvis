@@ -22,7 +22,7 @@ def test_expect_100_continue_is_not_answered_with_100(env):
             while chunk := sock.recv(65536):
                 reply += chunk
         except (OSError, ssl.SSLError):
-            pass
+            pass  # the server may drop the connection; the reply so far is checked
         assert b"100 Continue" not in reply and status_of(reply) == 417
     finally:
         sock.close()
@@ -39,7 +39,7 @@ def test_odd_http_versions_get_a_real_status_line_and_security_headers(env, vers
             while chunk := sock.recv(65536):
                 reply += chunk
         except (OSError, ssl.SSLError):
-            pass
+            pass  # the server may drop the connection; the reply so far is checked
         assert reply.startswith(b"HTTP/1."), reply[:60]
         assert b"x-content-type-options" in reply.lower()
     finally:

@@ -9,7 +9,6 @@ these tests exercise.
 import base64
 import io
 import json
-import sys
 import wave
 
 import numpy as np

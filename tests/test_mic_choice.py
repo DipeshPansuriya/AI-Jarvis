@@ -7,7 +7,6 @@ import pytest
 
 from jarvis import doctor, mic
 from jarvis.config import JarvisConfig
-from jarvis.stages.base import AudioClip
 
 DEVICES = [{"index": 0, "name": "MacBook Pro Microphone"}, {"index": 3, "name": "Wireless Microphone"}]
 

@@ -431,7 +431,7 @@ class GoalStore:
             try:
                 os.chmod(self.path, 0o600)
             except OSError:
-                pass
+                pass  # best effort: the filesystem may refuse the mode change
             return copy.deepcopy(goals)
 
     def save(self) -> None:
@@ -460,7 +460,7 @@ class GoalStore:
                     try:
                         os.unlink(tmp)
                     except OSError:
-                        pass
+                        pass  # best-effort cleanup of the temp file
 
     @staticmethod
     def _fsync_dir(parent: Path) -> None:
@@ -471,7 +471,7 @@ class GoalStore:
         try:
             os.fsync(dir_fd)
         except OSError:
-            pass
+            pass  # not every filesystem can fsync a folder
         finally:
             os.close(dir_fd)
 

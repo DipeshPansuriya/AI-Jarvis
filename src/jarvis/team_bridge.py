@@ -29,6 +29,7 @@ wrapper does not blind the agent to a ledger file that is right there.
 
 from __future__ import annotations
 
+import math
 import os
 import re
 import shutil
@@ -255,7 +256,7 @@ def _timeout(value) -> float:
         seconds = float(value)
     except (TypeError, ValueError):
         return DEFAULT_TIMEOUT_S
-    if seconds != seconds or seconds <= 0:  # NaN or non-positive
+    if math.isnan(seconds) or seconds <= 0:  # NaN or non-positive
         return DEFAULT_TIMEOUT_S
     return min(max(seconds, MIN_TIMEOUT_S), MAX_TIMEOUT_S)
 

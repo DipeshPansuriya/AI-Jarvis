@@ -148,7 +148,8 @@ def test_security_keychain_uses_the_documented_commands():
     assert backend.get(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT) == "sk-from-keychain"
     assert runner.calls[2] == runner.calls[1]
 
-    assert backend.delete(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT) is True
+    got = backend.delete(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT)
+    assert got is True
     assert runner.calls[3] == [
         "/usr/bin/security",
         "delete-generic-password",
@@ -168,7 +169,8 @@ def test_security_keychain_not_found_is_none_and_idempotent_delete():
     )
     backend = SecurityKeychain(runner=runner)
     assert backend.get(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT) is None
-    assert backend.delete(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT) is True
+    got = backend.delete(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT)
+    assert got is True
 
 
 def test_security_keychain_real_errors_raise_without_leaking_the_secret():

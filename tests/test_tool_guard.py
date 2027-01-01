@@ -3,8 +3,6 @@
 No network, no audio: a scripted fake LLM and a counting tool.
 """
 
-import pytest
-
 from jarvis.stages.base import ChatMessage, LlmReply, ToolCall
 from jarvis.tool_guard import LoopGuard, RateLimiter
 from jarvis.tools import ToolRegistry, ToolSpec, build_tool_registry, run_tool_loop

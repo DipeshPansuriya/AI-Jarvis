@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-import pytest
-
 from jarvis import agent_turn
 from jarvis.session_compression import SUMMARY_PREFIX
 from test_desktop_qt import qapp, win  # noqa: F401

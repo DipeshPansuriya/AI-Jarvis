@@ -15,7 +15,6 @@ from jarvis.config import ConfigError, JarvisConfig
 from jarvis.stages import Maya2Tts, MayaTranscribeStt, build_stt, build_tts
 from jarvis.stages import maya_tts
 from jarvis.stages.base import AudioClip, Transcript
-from jarvis.stages.stt import FasterWhisperStt
 from jarvis.stages.tts import KokoroTts, TtsError
 
 

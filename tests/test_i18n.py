@@ -6,6 +6,7 @@ missing key can never crash a panel.
 """
 
 import copy
+from pathlib import Path
 
 import pytest
 import yaml
@@ -18,7 +19,7 @@ BASE = "config/jarvis.yaml"
 
 
 def _raw(language: str) -> dict:
-    raw = copy.deepcopy(yaml.safe_load(open(BASE, encoding="utf-8").read()))
+    raw = copy.deepcopy(yaml.safe_load(Path(BASE).read_text(encoding="utf-8")))
     raw.setdefault("app", {})["language"] = language
     return raw
 

@@ -4,7 +4,6 @@ No real process is ever started: the runner takes an injected ``popen`` that ret
 backed by os.pipe() (so output cap and hang handling are real code paths), and ``killpg`` is a recorder.
 """
 
-import io
 import os
 import sys
 import threading
@@ -55,7 +54,7 @@ class FakeProc:
                 if not hang and not flood:
                     self._rc = self._final
             except (BrokenPipeError, ValueError, OSError):
-                pass
+                pass  # the reader closed the pipe first
             finally:
                 self._close_writers()
 
@@ -67,7 +66,7 @@ class FakeProc:
             try:
                 w.close()
             except OSError:
-                pass
+                pass  # already closed
 
     def poll(self):
         return self._rc

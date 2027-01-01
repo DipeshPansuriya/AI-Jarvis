@@ -170,7 +170,7 @@ class ComfyUIBackend(ImageBackend):
                 if entry:
                     return self._collect_output(entry, output_path)
             except (urllib.error.URLError, OSError, TimeoutError, json.JSONDecodeError):
-                pass
+                pass  # not ready yet; poll again
             time.sleep(self.poll_interval_s)
         raise ImageError(f"ComfyUI generation timed out after {self.timeout_s}s")
 

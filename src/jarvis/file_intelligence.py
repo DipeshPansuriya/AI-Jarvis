@@ -364,7 +364,7 @@ def summarize_document(
     max_sentences: int = 5,
 ) -> Summary:
     extractive = extractive_summary(document.text, max_sentences=max_sentences)
-    if llm is None:
+    if not callable(llm):
         return extractive
     prompt = (
         f"Summarize this document in at most {max_sentences} sentences. "

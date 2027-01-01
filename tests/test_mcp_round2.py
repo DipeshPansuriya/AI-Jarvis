@@ -1,6 +1,5 @@
 """Round-2 review F8, F9, F13, F14, F23 (MCP client hardening). No real server is started."""
 
-import time
 from types import SimpleNamespace
 
 import pytest

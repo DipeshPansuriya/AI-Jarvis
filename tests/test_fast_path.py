@@ -262,7 +262,7 @@ def test_gate_thresholds_come_from_config():
 
 
 def test_handle_never_raises_it_logs_the_type_and_returns_none(monkeypatch):
-    import jarvis.fast_path as mod
+    from jarvis import fast_path as mod
 
     def boom(now):
         raise ImportError("num2words is gone")

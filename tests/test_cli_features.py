@@ -147,7 +147,7 @@ def test_cli_control_reads_and_confirmation(monkeypatch, capsys):
                 action="wifi_power", ok=True, verified=True, detail="ok", data={"on": on}
             )
 
-    import jarvis.desktop_control as dc
+    from jarvis import desktop_control as dc
 
     monkeypatch.setattr(dc, "DesktopController", FakeController)
 

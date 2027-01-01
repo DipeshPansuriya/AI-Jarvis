@@ -15,8 +15,6 @@ The real wake-word slot (openWakeWord etc.) is kept in config and is a
 later phase per the ADR; enabling it raises NotImplementedError.
 """
 
-from pathlib import Path
-
 from .base import AudioClip, StageError
 
 

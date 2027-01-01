@@ -918,7 +918,7 @@ class MemoryService:
                     if datetime.fromisoformat(started_at) > datetime.fromisoformat(forgotten_at):
                         continue  # said again after the forget
                 except (TypeError, ValueError):
-                    pass
+                    pass  # unreadable timestamp: treat the fact as still forgotten
                 return True
         return False
 

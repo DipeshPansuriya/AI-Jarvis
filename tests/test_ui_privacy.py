@@ -9,7 +9,6 @@ import pytest
 pytest.importorskip("PySide6")
 
 from jarvis import egress, i18n  # noqa: E402
-from jarvis.ui import privacy_panel  # noqa: E402
 from jarvis.ui.privacy_panel import PrivacyPanel, describe  # noqa: E402
 from test_desktop_qt import win, qapp, pump, _fake_keychain, _fresh_mic_session  # noqa: E402,F401
 

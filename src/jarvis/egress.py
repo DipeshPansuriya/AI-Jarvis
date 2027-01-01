@@ -243,7 +243,7 @@ class EgressLog:
             try:
                 os.unlink(tmp)
             except OSError:
-                pass
+                pass  # best-effort cleanup; the original error is re-raised
             raise
 
     # -- reading ---------------------------------------------------------
@@ -360,7 +360,9 @@ def check_connect_host(host: str, port: int = 443, *, resolver=None, allow=None)
 def _dial_tls(ip: str, port: int, host: str, timeout) -> socket.socket:
     raw = socket.create_connection((ip, port), timeout=timeout)
     try:
-        return ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+        context = ssl.create_default_context()
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        return context.wrap_socket(raw, server_hostname=host)
     except BaseException:
         raw.close()
         raise

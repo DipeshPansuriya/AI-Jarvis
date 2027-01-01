@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from . import agent, teams, team_plan
 from .team_plan import MAX_PLAN_STEPS

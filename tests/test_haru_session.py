@@ -1,9 +1,7 @@
 """Session state machine with a scripted client: no model, no socket, no Qt."""
 
 import numpy as np
-import pytest
 
-from jarvis.haru.errors import HaruResourceGuard
 from jarvis.haru.session import HaruSession, HaruState
 
 FRAME = np.zeros(3200, dtype=np.float32)

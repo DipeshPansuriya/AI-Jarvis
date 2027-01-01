@@ -677,11 +677,7 @@ def run_full_check(
     cache = Path(hf_cache_dir) if hf_cache_dir is not None else _hf_cache_dir()
     env = os.environ if env is None else env
     secrets_backend = None  # None = the real Keychain backend; an injected probe becomes a fake one
-    if key_in_keychain is None:
-        from . import keychain
-
-        key_in_keychain = lambda name: keychain.key_available(name)  # noqa: E731
-    else:
+    if key_in_keychain is not None:
         secrets_backend = _KeychainProbe(key_in_keychain)
     raw = cfg.raw
 
