@@ -59,8 +59,10 @@ def test_session_allows_public_peer_and_missing_peer(tmp_path):
         def open(self, url):
             return Page(url=url, text="hello world content")
 
-    assert _session(Ok(), tmp_path).open("https://example.com/").text
-    assert _session(NoInfo(), tmp_path).open("https://example.com/").text
+    got = _session(Ok(), tmp_path).open("https://example.com/")
+    assert got.text
+    got = _session(NoInfo(), tmp_path).open("https://example.com/")
+    assert got.text
 
 
 def test_real_backend_reads_peer_ip_from_cdp_response_events(tmp_path):

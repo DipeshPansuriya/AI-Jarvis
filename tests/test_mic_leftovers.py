@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from jarvis import cli, doctor, mic
@@ -16,7 +18,7 @@ def fresh_session():
 
 def test_doctor_mic_probes_the_configured_microphone(tmp_path, monkeypatch, capsys):
     config = tmp_path / "jarvis.yaml"
-    config.write_text(open("config/jarvis.yaml").read())
+    config.write_text(Path("config/jarvis.yaml").read_text())
     from jarvis.config import JarvisConfig
 
     raw = JarvisConfig.load(config).raw

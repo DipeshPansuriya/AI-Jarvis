@@ -1350,7 +1350,7 @@ def test_every_hud_nav_label_is_translated_in_both_languages():
         en = i18n.t(f"nav.{key}", "en")
         hi = i18n.t(f"nav.{key}", "hi_en")
         assert en != key and hi != key, key
-        assert hi == en != key, key  # UX 14: English labels in both modes
+        assert hi == en, key  # UX 14: English labels in both modes
         assert i18n.t(f"panel.{key}", "hi_en") != f"panel.{key}"
 
 

@@ -1486,7 +1486,7 @@ def test_voice_switches_are_in_the_settings_schema():
 
     from jarvis.settings import field_groups
 
-    raw = yaml.safe_load(open(BASE, encoding="utf-8"))
+    raw = yaml.safe_load(Path(BASE).read_text(encoding="utf-8"))
     general = next(group for group in field_groups(raw) if group.title == "General")
     keys = {spec.key: spec for spec in general.fields}
     assert keys["app.speak_replies"].kind == "bool"

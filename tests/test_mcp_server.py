@@ -226,7 +226,7 @@ def test_calendar_and_reminder_arguments_are_capped():
     response = call(protocol, "calendar_read", {"days": 999, "limit": 999})
     assert response["result"]["isError"] is False
     assert backend.calls[-1] == ("calendar_read", mcp_server.MAX_CALENDAR_DAYS, mcp_server.MAX_CALENDAR_EVENTS)
-    response = call(protocol, "calendar_read", {"days": 0, "limit": 0})
+    call(protocol, "calendar_read", {"days": 0, "limit": 0})
     assert backend.calls[-1] == ("calendar_read", 1, 1)
     response = call(protocol, "reminders_list", {"status": "all"})
     assert backend.calls[-1] == ("reminders_list", "all")
@@ -402,7 +402,7 @@ def test_http_can_bind_the_ipv6_loopback_when_the_host_has_it():
     try:
         server = mcp_server.make_http_server(settings(transport="http", host="::1", port=0), FakeBackend())
     except OSError:
-        pytest.skip("this host has no IPv6 loopback")
+        raise pytest.skip.Exception("this host has no IPv6 loopback") from None
     try:
         assert server.server_address[0] == "::1"
     finally:

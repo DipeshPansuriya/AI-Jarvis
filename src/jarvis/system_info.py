@@ -254,8 +254,8 @@ def running_apps(runner: Runner | None = None) -> ControlResult:
     """Apps the person can see running (not background helpers)."""
     runner = runner or run_command
     res = _run(runner, ["osascript", "-e",
-                        'tell application "System Events" to get name of every application process '
-                        "whose background only is false"], 15.0)
+                        ('tell application "System Events" to get name of every application process '
+                        "whose background only is false")], 15.0)
     if not res.ok:
         why = (res.stderr or res.error or "unknown error").strip()[:160]
         return _fail("running_apps", f"cannot list apps (Automation permission for System Events may be missing): {why}")

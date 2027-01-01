@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import difflib
 import functools
+import math
 import os
 import re
 import subprocess
@@ -668,7 +669,7 @@ def configure_acting(section: dict | None) -> None:
 
     def number(key: str, default: float, low: float) -> float:
         value = section.get(key, default)
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or value < low:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or (isinstance(value, float) and math.isnan(value)) or value < low:
             return default
         return float(value)
 
@@ -831,8 +832,8 @@ class DesktopController:
     def _running_apps(self) -> list[str] | None:
         result = self._execute(
             ["osascript", "-e",
-             'tell application "System Events" to get name of every application process '
-             "whose background only is false"]
+             ('tell application "System Events" to get name of every application process '
+             "whose background only is false")]
         )
         if not result.ok:
             return None

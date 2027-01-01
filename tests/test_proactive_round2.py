@@ -5,6 +5,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
+import math
 import pytest
 
 from jarvis import proactive
@@ -18,7 +19,7 @@ UTC = timezone.utc
 @pytest.mark.parametrize("bad", [float("nan"), float("inf"), -float("inf"), "nan"])
 def test_nan_cooldown_does_not_refire_after_one_second(tmp_path, bad):
     cd = AlertCooldown(tmp_path / "s.json", cooldown_minutes=bad, max_per_day=10)
-    assert cd.cooldown_s == cd.cooldown_s and cd.cooldown_s < float("inf")  # finite
+    assert math.isfinite(cd.cooldown_s)
     cd.record("battery", at(10))
     assert not cd.allow("battery", at(10, 0) + timedelta(seconds=1))
 

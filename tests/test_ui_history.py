@@ -66,7 +66,8 @@ def test_history_panel_search_open_rename_delete(qapp, win):
     panel.list.setCurrentRow(0)
     panel.ask_title = lambda current: "Dentist plan"
     panel.rename_selected()
-    assert store.open(a).title == "Dentist plan"
+    got = store.open(a)
+    assert got.title == "Dentist plan"
     panel.open_selected()
     pump(qapp)
     assert "plan the dentist visit" in _bubbles(win)
@@ -79,7 +80,8 @@ def test_history_panel_search_open_rename_delete(qapp, win):
     sel = panel.selected_id()
     panel.confirm_delete = lambda title: True
     panel.delete_selected()
-    assert store.open(sel) is None
+    got = store.open(sel)
+    assert got is None
     if sel == a:
         assert win._conversation_id is None
 

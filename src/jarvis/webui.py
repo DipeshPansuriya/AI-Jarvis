@@ -245,11 +245,7 @@ class JarvisApp(DashboardData):
     """Web dashboard: the shared collectors plus the browser push-to-talk turn."""
 
     def __init__(self, config_path: str | Path = DEFAULT_CONFIG, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT):
-        self.config_path = str(config_path)
-        self.host = host
-        self.port = int(port)
-        self._cached: JarvisConfig | None = None
-        self._cached_mtime: float | None = None
+        super().__init__(config_path, host, port)
         # Voice stages load lazily (Whisper/Kokoro are heavy) and can be
         # replaced by tests; the audio dir is created on first TTS write.
         self._stt_stage = None

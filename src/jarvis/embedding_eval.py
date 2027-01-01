@@ -530,14 +530,14 @@ def render_markdown(
         "",
         "## Limitations",
         "",
-        "- The judge is a deterministic answer-term rubric, not a semantic LLM judge; "
-        "it can under-credit correct paraphrases and over-credit copied strings.",
-        "- `no_content_overlap` is a proxy for \"only embeddings could recover this\", "
-        "not proof: a human could still answer from context.",
-        "- Criterion 3 (user-reported misses) needs Dipesh's own log; it is not derivable "
-        "from the fixture set.",
-        "- Fixture corpus is synthetic and small; re-run against the live DB once real "
-        "memory use accumulates.",
+        ("- The judge is a deterministic answer-term rubric, not a semantic LLM judge; "
+        "it can under-credit correct paraphrases and over-credit copied strings."),
+        ("- `no_content_overlap` is a proxy for \"only embeddings could recover this\", "
+        "not proof: a human could still answer from context."),
+        ("- Criterion 3 (user-reported misses) needs Dipesh's own log; it is not derivable "
+        "from the fixture set."),
+        ("- Fixture corpus is synthetic and small; re-run against the live DB once real "
+        "memory use accumulates."),
     ]
     for note in notes or []:
         lines.append(f"- {note}")

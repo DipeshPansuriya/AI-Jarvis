@@ -331,7 +331,8 @@ def test_create_tasks_rejects_an_adapter_without_add(tmp_path):
 def test_deleted_goal_is_gone(tmp_path):
     store = make_store(tmp_path)
     goal = store.add_goal("Temporary")
-    assert store.delete(goal.id).id == goal.id
+    got = store.delete(goal.id)
+    assert got.id == goal.id
     assert store.get(goal.id) is None
     assert store.list_goals() == []
 

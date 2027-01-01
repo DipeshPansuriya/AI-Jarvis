@@ -44,12 +44,6 @@ def test_stop_unloads_splash_and_restores():
     def port_open_after_restore(_port):
         return opened["value"]
 
-    controller2 = SplashController(
-        action="quit",
-        runner=runner,
-        port_open=port_open_after_restore,
-        sleep=lambda _seconds: None,
-    )
     def restore_runner(args, timeout_s=10.0):
         result = runner(args, timeout_s=timeout_s)
         if args[:2] == ["open", "-a"]:

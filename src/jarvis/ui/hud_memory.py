@@ -1225,7 +1225,7 @@ class HudMemoryPage(QWidget):
         self.recall_hint.setWordWrap(True)
         self.recall_card.body.addWidget(self.recall_hint)
         self.recall_rows: list[QLabel] = []
-        for _query in RECALL_QUERIES:
+        for _ in RECALL_QUERIES:
             row = QLabel(DASH)
             row.setObjectName("hudDetail")
             row.setWordWrap(True)

@@ -55,7 +55,7 @@ def _tk_root():
     try:
         root = tk.Tk()
     except Exception as exc:  # noqa: BLE001 - no display / no window server
-        pytest.skip(f"Tk cannot open a display here: {exc}")
+        raise pytest.skip.Exception(f"Tk cannot open a display here: {exc}") from None
     root.withdraw()
     return tk, root
 

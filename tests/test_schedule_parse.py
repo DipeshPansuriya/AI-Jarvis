@@ -1,5 +1,7 @@
 """Row 2399 (lane K3) item 4: natural-language schedules (English, Hinglish, a little Devanagari)."""
 
+from pathlib import Path
+
 import pytest
 
 from jarvis import schedule_parse
@@ -121,6 +123,6 @@ def test_describe_interval_units():
 
 
 def test_module_has_no_network_or_model_calls():
-    source = open(schedule_parse.__file__, encoding="utf-8").read()
+    source = Path(schedule_parse.__file__).read_text(encoding="utf-8")
     for word in ("requests", "urllib", "socket", "subprocess", "httpx"):
         assert word not in source

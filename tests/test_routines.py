@@ -268,4 +268,5 @@ def test_routine_round_trips_through_the_store(tmp_path):
     assert loaded.to_dict() == routine.to_dict()
     assert json.loads(json.dumps(loaded.to_dict()))["steps"][0]["tool"] == "file_write"
     assert [r.id for r in store.routines()] == [routine.id]
-    assert store.delete(routine.id) is True and store.get(routine.id) is None
+    got = store.delete(routine.id)
+    assert got is True and store.get(routine.id) is None

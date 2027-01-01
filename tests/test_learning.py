@@ -214,7 +214,9 @@ def test_edit_rejects_secrets_and_blank(svc):
 
 def test_delete(svc, memory):
     f = svc.ingest("User plays chess", user_text="a", mode="auto", now=NOW).fact
-    assert svc.delete(f.id) is True and svc.delete(f.id) is False
+    got1 = svc.delete(f.id)
+    got2 = svc.delete(f.id)
+    assert got1 is True and got2 is False
     assert "chess" not in mem_text(memory)
 
 

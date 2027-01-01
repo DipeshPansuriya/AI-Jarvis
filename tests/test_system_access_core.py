@@ -266,12 +266,14 @@ def test_the_model_has_no_way_to_confirm_itself():
 def test_audit_log_is_private_scrubbed_and_rotates(tmp_path):
     path = tmp_path / "d" / "audit.jsonl"
     log = sa.AuditLog(path, max_bytes=3000)
-    assert log.append({"action": "x", "detail": "api_key=sk-abcdefghijklmnop1234567 ok", "args": {"token": "ghp_" + "a" * 30}})
+    got = log.append({"action": "x", "detail": "api_key=sk-abcdefghijklmnop1234567 ok", "args": {"token": "ghp_" + "a" * 30}})
+    assert got
     assert stat.S_IMODE(os.stat(path).st_mode) == 0o600 and stat.S_IMODE(os.stat(path.parent).st_mode) == 0o700
     text = path.read_text()
     assert "sk-abcdefghijklmnop1234567" not in text and "ghp_" not in text
     for i in range(80):
-        assert log.append({"action": "fill", "n": i, "detail": "y" * 100})
+        got = log.append({"action": "fill", "n": i, "detail": "y" * 100})
+        assert got
     assert os.path.exists(str(path) + ".1") and os.path.getsize(path) <= 3000 + 600
     assert [r["n"] for r in log.tail(3)] == [77, 78, 79]
 
@@ -282,8 +284,10 @@ def test_audit_log_refuses_symlinks_and_never_raises(tmp_path):
     link = tmp_path / "audit.jsonl"
     link.symlink_to(target)
     log = sa.AuditLog(link)
-    assert log.append({"a": 1}) is False and target.read_text() == "keep"
-    assert sa.AuditLog(tmp_path).append({"a": 1}) is False  # a directory
+    got = log.append({"a": 1})
+    assert got is False and target.read_text() == "keep"
+    got = sa.AuditLog(tmp_path).append({"a": 1})
+    assert got is False  # a directory
     assert sa.AuditLog(link).tail() == [] or isinstance(sa.AuditLog(link).tail(), list)
 
 
@@ -706,7 +710,8 @@ def test_audit_rotation_is_numbered_and_keeps_history(tmp_path):
     path = tmp_path / "d" / "audit.jsonl"
     log = sa.AuditLog(path, max_bytes=1500, keep=3)
     for i in range(120):
-        assert log.append({"action": "fill", "n": i, "detail": "y" * 100})
+        got = log.append({"action": "fill", "n": i, "detail": "y" * 100})
+        assert got
     names = sorted(p.name for p in path.parent.iterdir())
     assert names == ["audit.jsonl", "audit.jsonl.1", "audit.jsonl.2", "audit.jsonl.3"]
     def ns(p):

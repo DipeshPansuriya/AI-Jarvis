@@ -292,7 +292,7 @@ def answer_from_ocr(
             note="OCR returned no text; the region may be an image/photo or capture failed.",
         )
     relevant = _relevant_lines("\n".join(lines), question, limit=max_evidence)
-    if llm is not None and relevant:
+    if callable(llm) and relevant:
         excerpt = "\n".join(line for line, _ in relevant[:max_evidence])
         prompt = (
             "Answer the question using ONLY the screen text below. "

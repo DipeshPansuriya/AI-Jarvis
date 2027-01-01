@@ -30,6 +30,7 @@ House rules (see docs/SYSTEM-ACCESS.md):
 
 from __future__ import annotations
 
+import math
 import os
 import re
 import shlex
@@ -205,7 +206,7 @@ class Template:
 
 
 def _number(value, default, low, high, *, integer=False):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or (isinstance(value, float) and math.isnan(value)):
         return default
     value = int(value) if integer else float(value)
     return max(low, min(high, value))

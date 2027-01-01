@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import threading
@@ -71,7 +72,7 @@ def _flag(section: dict, key: str, default: bool) -> bool:
 
 def _clamp(section: dict, key: str, default, low, high, *, integer=True):
     value = section.get(key, default)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or (isinstance(value, float) and math.isnan(value)):
         return default
     value = int(value) if integer else float(value)
     return max(low, min(high, value))
