@@ -117,7 +117,7 @@ def validate_env_name(value: str) -> str:
     name = str(value or "").strip()
     if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", name):
         raise SetupError(
-            f"invalid password env-var name {value!r}: use a NAME such as "
+            f"invalid password env-var name: use a NAME such as "
             f"JARVIS_EMAIL_PASSWORD (not the password itself)"
         )
     return name

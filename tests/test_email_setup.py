@@ -286,3 +286,21 @@ def test_write_email_settings_never_writes_secret_looking_keys(tmp_path):
     forbidden = {"password", "pass", "secret", "token", "api_key"}
     assert not (forbidden & set(data["email"]))
     assert not (forbidden & set(data["email"]["imap"]))
+
+
+def test_a_rejected_env_var_name_is_not_echoed_back(tmp_path):
+    typed = "abcd efgh ijkl mnop"  # a password pasted into the NAME prompt
+    lines: list[str] = []
+    code = run_setup(
+        config_path=CONFIG_PATH,
+        host="imap.example.com",
+        username="me@example.com",
+        password_env=typed,
+        write_path=tmp_path / "user.yaml",
+        assume_yes=True,
+        check=False,
+        out=lines.append,
+    )
+    assert code == 1
+    assert "invalid password env-var name" in "\n".join(lines)
+    assert typed not in "\n".join(lines)
